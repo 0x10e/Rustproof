@@ -1,0 +1,165 @@
+# hareket|web/cizim ve assets/cizim içindeki Everkinetic çizimi
+Bench press|0042
+Eğimli bench press|0043
+Ters eğimli bench press|0051
+Geniş tutuş bench press|0082
+Dambıl bench press|0055
+Eğimli dambıl press|0061
+Ters eğimli dambıl press|0052
+Nötr tutuş eğimli press|0059
+Tek kol dambıl bench press|0068
+Smith bench press|0078
+Makinede göğüs press|0066
+Makinede eğimli press|0084
+Makinede ters eğimli press|0085
+Dips|0054
+Cable fly|0048
+Lastikle fly|0050
+Dambıl fly|0056
+Eğimli dambıl fly|0062
+Ters eğimli dambıl fly|0053
+Tek kol dambıl fly|0071
+Kablo ile sehpa fly|0057
+Eğimli kablo fly|0060
+Pec deck|0047
+Şınav|0077
+Ayaklar yüksekte şınav|0301
+Dar şınav|0188
+Ayaklar topta şınav|0076
+Dambıl pullover|0046
+Düz kol pullover|0079
+Halter pullover|0045
+Lastikle eğimli press|0044
+Barfiks|0091
+Orta tutuş barfiks|0087
+Ters tutuş barfiks|0089
+Nötr tutuş barfiks|0090
+Ters row|0086
+Lat pulldown|0097
+Ters tutuş lat pulldown|0095
+V bar pulldown|0096
+Düz kol pulldown|0092
+Ters tutuş row|0026
+Cable row|0025
+Hyperextension|0103
+Superman|0105
+Good morning|0101
+Smith good morning|0102
+Oturarak halter press|0011
+Dambıl omuz press|0012
+Tek kol omuz press|0038
+Arnold press|0006
+Eğimli omuz press|0031
+Makinede omuz press|0003
+Yana açış|0018
+Ön omuz açış|0033
+Dönüşümlü ön açış|0010
+Halter ön açış|0007
+Kablo ön açış|0008
+Arka omuz açış|0040
+Yüzüstü arka omuz açış|0023
+Arka omuz halter row|0028
+Dik çekiş|0014
+Dambıl dik çekiş|0016
+Kablo dik çekiş|0015
+Smith dik çekiş|0013
+Omuz silkme|0030
+Dambıl omuz silkme|0005
+Kablo omuz silkme|0009
+Smith omuz silkme|0041
+Barbell curl|0211
+Dar tutuş barbell curl|0219
+Geniş tutuş barbell curl|0250
+EZ bar curl|0226
+Drag curl|0222
+Dambıl curl|0224
+Dönüşümlü dambıl curl|0223
+Oturarak dambıl curl|0243
+Eğimli dambıl curl|0214
+Hammer curl|0227
+Dönüşümlü hammer curl|0213
+Çapraz hammer curl|0221
+Halat hammer curl|0216
+Kablo curl|0212
+Tek kol kablo curl|0247
+Lastikle curl|0261
+Preacher curl|0239
+Tek kol preacher curl|0237
+Preacher hammer curl|0240
+Kablo preacher curl|0217
+Makine curl|0236
+Konsantrasyon curl|0220
+Spider curl|0245
+Eğimli yüzüstü dambıl curl|0225
+Yatarak kablo curl|0232
+Zottman curl|0251
+Ters dambıl curl|0257
+Plaka ters curl|0241
+Triceps pushdown|0205
+Halat pushdown|0206
+V bar pushdown|0207
+Ters tutuş pushdown|0189
+Baş üstü kablo extension|0167
+Tek kol baş üstü kablo extension|0199
+Tek kol baş üstü extension|0200
+Baş üstü halter extension|0201
+Eğimli triceps extension|0174
+Skull crusher|0183
+Dambıl skull crusher|0184
+Tek kol skull crusher|0187
+Ters eğimli skull crusher|0170
+Kablo skull crusher|0165
+Dar tutuş bench press|0049
+Smith dar tutuş press|0195
+JM press|0175
+Tate press|0203
+Triceps dips|0172
+Bench dips|0162
+Triceps kickback|0204
+Çift kol kickback|0197
+Squat|0122
+Ön squat|0138
+Dar duruş squat|0146
+Geniş duruş squat|0160
+Sumo dambıl squat|0152
+Dambıl squat|0130
+Smith squat|0124
+Kutu squat|0133
+Baş üstü squat|0151
+Zercher squat|0161
+Lastikle squat|0155
+Hack squat|0145
+Leg press|0127
+Dar leg press|0143
+Leg extension|0142
+Sissy squat|0158
+Lunge|0115
+Halter lunge|0114
+Geri lunge|0129
+Halter geri lunge|0128
+Yürüyerek lunge|0121
+Halter yana squat|0131
+Step up|0137
+Halter step up|0134
+İç bacak makinesi|0157
+Kablo iç bacak|0135
+Deadlift|0099
+Dambıl deadlift|0107
+Romanian deadlift|0118
+Leg curl|0117
+Oturarak leg curl|0119
+Ayakta leg curl|0120
+Glute bridge|0109
+Kablo kickback|0112
+Dış bacak makinesi|0156
+Calf raise|0282
+Halter calf raise|0281
+Oturarak calf raise|0279
+Halterle oturarak calf raise|0272
+Leg press calf raise|0273
+Yan plank|0113
+Crunch|0291
+Eğimli mekik|0292
+Eğimli çapraz mekik|0293
+Ters crunch|0287
+Yana eğilme|0294

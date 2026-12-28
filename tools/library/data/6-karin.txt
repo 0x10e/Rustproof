@@ -1,0 +1,204 @@
+Plank|Forearm Plank|karin|bel,omuz|Vücut ağırlığı|sn|plank()
+Dirseklerini omuzlarının altına koy, ayak uçlarında dur. / Baştan topuğa düz bir çizgi oluştur. / Karnını ve kalçanı sık. / Nefes almaya devam ederek bekle.
+! Kalçan düşer ya da havaya kalkarsa seti bitir.
+Yüksek plank|High Plank|karin|omuz,gogus|Vücut ağırlığı|sn|plank(True)
+Ellerini omuzlarının altına koy, kollarını uzat. / Vücudunu düz tut. / Karnını ve kalçanı sık. / Yeri iterek bekle.
+! Omuzların arasına çökme.
+Yan plank|Side Plank|karin|kalca,omuz|Vücut ağırlığı|sn|yanplank()
+Yanına uzan, dirseğin omzunun altında olsun. / Ayaklarını üst üste koy. / Kalçanı kaldır, vücudun düz bir çizgi olsun. / Bekle, sonra taraf değiştir.
+! Kalçan aşağı düşmesin, öne devrilme.
+Uzun kol yan plank|High Side Plank|karin|kalca,omuz|Vücut ağırlığı|sn|yanplank(False)
+Yan dur, elin omzunun tam altında, kolun düz olsun. / Ayaklarını üst üste koy. / Kalçanı kaldır. / Düz çizgiyi koruyarak bekle.
+! Bileğin ağrırsa dirsek üstünde yap.
+Crunch|Crunch|karin||Vücut ağırlığı|tekrar|crunch()
+Sırtüstü uzan, dizlerini bük, ellerin başının yanında olsun. / Belini yere hafifçe bastır. / Kürek kemiklerini yerden kaldır, kaburgalarını kalçana yaklaştır. / Yavaşça in.
+! Boynunu ellerinle çekme.
+Mekik|Sit Up|karin|onbacak|Vücut ağırlığı|tekrar|crunch('situp')
+Sırtüstü uzan, dizlerini bük, ayakların yerde olsun. / Karnını sıkarak omurganı yuvarlaya yuvarlaya kalk. / Gövden dizlerine yaklaşsın. / Yavaşça geri in.
+! Bel ağrın varsa crunch ya da plank seç.
+Eğimli mekik|Decline Crunch|karin||Diğer|tekrar|egikmekik()
+Ayaklarını eğimli sehpaya sabitle, uzan. / Ellerini başının yanına koy. / Üst gövdeni kıvırarak kaldır. / Yavaşça in.
+! Belini yay gibi gererek inme.
+Eğimli çapraz mekik|Decline Oblique Crunch|karin||Diğer|tekrar|egikmekik(30)
+Ayaklarını sabitle, uzan. / Kalkarken gövdeni bir yana çevir. / Kısa bekle, yavaşça in. / Diğer tarafa tekrar et.
+! Dirseğini değil göğsünü çevir.
+Bisiklet mekik|Bicycle Crunch|karin||Vücut ağırlığı|tekrar|crunch('bisiklet')
+Sırtüstü uzan, bacaklarını havaya kaldır, ellerin başının yanında olsun. / Bir dizini çekerken diğer bacağını uzat. / Göğsünü çekilen dize doğru çevir. / Yavaş tempoda taraf değiştir.
+! Hız değil kontrol önemli, boynunu çekme.
+Ters crunch|Reverse Crunch|karin||Vücut ağırlığı|tekrar|crunch('tersmekik')
+Sırtüstü uzan, dizlerin kalçanın üstünde bükük olsun. / Ellerini yanlarına koy. / Kalçanı yerden kaldırarak dizlerini göğsüne çek. / Yavaşça indir.
+! Bacaklarını savurarak kalkma.
+Yatarak bacak kaldırma|Lying Leg Raise|karin||Vücut ağırlığı|tekrar|crunch('bacak')
+Sırtüstü uzan, bacaklarını düz uzat. / Belini yere bastır. / Bacaklarını dik olana kadar kaldır. / Yere değdirmeden yavaşça indir.
+! Belin yerden kalkıyorsa daha az indir ya da dizlerini bük.
+Asılarak diz çekme|Hanging Knee Raise|karin|onkol|Vücut ağırlığı|tekrar|aski()
+Barda asıl, omuzlarını hafif aşağı çek. / Dizlerini göğsüne doğru çek. / Üstte kalçanı hafifçe öne kıvır. / Sallanmadan indir.
+! Hız almak için bacaklarını geriye savurma.
+Asılarak bacak kaldırma|Hanging Leg Raise|karin|onkol|Vücut ağırlığı|tekrar|aski('bacak')
+Barda asıl, karnını sık. / Bacaklarını düz tutarak kalça hizasına kaldır. / Kısa bekle. / Yavaşça indir.
+! Sallanıyorsan diz çekmeye dön.
+Toes to bar|Toes to Bar|karin|sirt,onkol|Vücut ağırlığı|tekrar|aski('bar')
+Barda asıl, omuzlarını aşağı çek. / Karnını sıkarak bacaklarını yukarı kaldır. / Ayak uçlarını bara değdir. / Kontrollü indir.
+! Önce asılarak bacak kaldırmada güçlen.
+Kaptan koltuğu diz çekme|Captain's Chair Knee Raise|karin||Makine|tekrar|kaptan()
+Ön kollarını yastıklara, sırtını arkalığa yasla. / Bacaklarını serbest bırak. / Dizlerini göğsüne doğru çek. / Yavaşça indir.
+! Omuzlarının arasına çökme.
+Kaptan koltuğu bacak kaldırma|Captain's Chair Leg Raise|karin||Makine|tekrar|kaptan(True)
+Ön kollarını yastıklara koy, sırtını yasla. / Bacaklarını düz tut. / Kalça hizasına kaldır. / Yavaşça indir.
+! Sırtın yastıktan ayrılmasın.
+Kablo crunch|Kneeling Cable Crunch|karin||Kablo|tekrar|kablocrunch()
+Yüksek makaranın önünde diz çök, ipi başının yanında tut. / Kalçanı sabit tut. / Omurganı kıvırarak göğsünü kalçana yaklaştır. / Yavaşça geri açıl.
+! Kalçana oturarak çekme, hareket karından gelsin.
+Karın makinesi|Ab Crunch Machine|karin||Makine|tekrar|crunchmak()
+Otur, sırtını yasla, tutamakları tut. / Nefes vererek göğsünü kalçana doğru yuvarla. / Karnını sık, bir an dur. / Yavaşça geri dön.
+! Kollarınla çekme, hareket karnından gelsin.
+V up|V Up|karin||Vücut ağırlığı|tekrar|crunch('v')
+Sırtüstü uzan, kollar ve bacaklar uzun olsun. / Kollarını ve bacaklarını aynı anda kaldır. / Ellerini ayaklarına yaklaştır. / Yavaşça in.
+! Zor geliyorsa dizlerini bükerek yap.
+Hollow hold|Hollow Body Hold|karin||Vücut ağırlığı|sn|crunch('hollow')
+Sırtüstü uzan, belini yere yapıştır. / Kürek kemiklerini ve bacaklarını yerden hafifçe kaldır. / Kollarını başının arkasına uzat. / Belin yerde kalarak bekle.
+! Belin kalkarsa bacaklarını yükselt.
+Makas|Scissor Kicks|karin||Vücut ağırlığı|tekrar|crunch('makas')
+Sırtüstü uzan, bacaklarını biraz kaldır. / Belini yere bastır. / Bacaklarını yana aç, sonra çapraz kapat. / Tempoyu koru.
+! Belin yerden kalkmasın.
+Bacak çırpma|Flutter Kicks|karin||Vücut ağırlığı|sn|crunch('cirpma')
+Sırtüstü uzan, bacaklarını yerden biraz kaldır. / Belini yere bastır. / Bacaklarını sırayla küçük küçük yukarı aşağı hareket ettir. / Nefesini tutma.
+! Bacaklar ne kadar alçaksa o kadar zordur.
+Rus dönüşü|Russian Twist|karin||Sağlık topu|tekrar|crunch('rus')
+Otur, dizlerini bük, gövdeni geriye yatır. / Topu göğsünün önünde tut. / Göğsünü bir yandan diğerine çevir. / Hareketi yavaş yap.
+! Sırtını yuvarlama, yalnız kollarını sallama.
+Ölü böcek|Dead Bug|karin||Vücut ağırlığı|tekrar|crunch('bocek')
+Sırtüstü uzan, kolların havada, dizlerin 90 derece bükük olsun. / Belini yere bastır. / Bir kolunu ve ters bacağını yere yaklaştır. / Geri dön, taraf değiştir.
+! Belin yerden kalkıyorsa daha az uzat.
+Topuk dokunuşu|Heel Touch|karin||Vücut ağırlığı|tekrar|crunch('topuk')
+Sırtüstü uzan, dizlerini bük. / Omuzlarını yerden biraz kaldır. / Yana doğru uzanıp bir topuğuna dokun. / Diğer tarafa geç.
+! Çeneni göğsüne bastırma.
+Karın tekerleği|Ab Wheel Rollout|karin|sirt,omuz|Ab tekerleği|tekrar|teker()
+Dizlerinin üstünde dur, tekerleği iki elinle tut. / Karnını ve kalçanı sık. / Belini düz tutarak öne doğru uzan. / Karnınla kendini geri çek.
+! Belin çökmeye başladığı noktadan ileri gitme.
+Pallof press|Pallof Press|karin|omuz|Kablo|tekrar|don('pallof')
+Makarayı göğüs hizasına ayarla, makaraya yan dur. / Tutamağı iki elinle göğsünde tut. / Kollarını öne uzat, dönmeye karşı koy. / İki saniye bekle, geri çek.
+! Gövden makaraya doğru dönmesin.
+Kablo oduncu|High to Low Woodchop|karin|omuz|Kablo|tekrar|don('yukari')
+Makarayı yukarıya ayarla, yan dur. / Tutamağı iki elinle tut. / Gövdeni çevirerek çapraz aşağı çek. / Yavaşça geri dön.
+! Hareket kollardan değil gövdeden gelsin.
+Aşağıdan yukarı oduncu|Low to High Woodchop|karin|omuz|Kablo|tekrar|don('asagi')
+Makarayı en alta al, yan dur. / Tutamağı iki elinle tut. / Gövdeni çevirerek çapraz yukarı kaldır. / Yavaşça indir.
+! Arka ayağının topuğunun dönmesine izin ver, dizin burkulmasın.
+Kablo gövde dönüşü|Cable Rotation|karin|omuz|Kablo|tekrar|don('yatay')
+Makarayı göğüs hizasına ayarla, yan dur. / Kollarını önünde uzat. / Göğsünü ve kollarını birlikte çevir. / Yavaşça geri dön.
+! Kalçan olabildiğince sabit kalsın.
+Yana eğilme|Dumbbell Side Bend|karin||Dambıl|tekrar|yanbuk()
+Dambılı bir elinle tut, dik dur. / Dambıl tarafına doğru yana eğil. / Karşı yan karnınla doğrul. / Taraf değiştir.
+! Öne ya da arkaya eğilme. İki elde dambıl tutarsan ağırlıklar birbirini dengeler, tek dambılla çalış.
+L sit|L Sit|karin|triceps,onbacak|Vücut ağırlığı|sn|lsit()
+Yere otur, ellerini kalçanın yanına koy. / Yeri iterek omuzlarını aşağı bastır. / Kalçanı ve bacaklarını yerden kaldır. / Bacakların düzken bekle.
+! Zor geliyorsa önce tek bacağını kaldır.
+Dragon flag|Dragon Flag|karin|sirt,kalca|Vücut ağırlığı|tekrar|ejder()
+Sehpaya uzan, başının arkasından sehpayı tut. / Vücudunu omuzlarının üstünde dik kaldır. / Vücudunu tek parça tutarak yavaşça indir. / Sehpaya değmeden geri kaldır.
+! İleri seviye harekettir, boynuna değil omuzlarına yüklen.
+Dağcı|Mountain Climber|karin|omuz,onbacak|Vücut ağırlığı|sn|dagci()
+Yüksek plank duruşu al, eller omuz altında olsun. / Bir dizini göğsüne çek. / Hızla bacak değiştir. / Kalçan alçakta kalsın.
+! Omuzların ellerinin üstünde kalsın.
+Halterle karın tekerleği|Barbell Rollout|karin|sirt,omuz|Halter|tekrar|barteker()
+Diz çök, küçük plakalı barı omuz genişliğinde tut. / Karnını sık, barı öne yuvarla. / Belin çökmeden gidebildiğin kadar git. / Karnınla geri çek.
+! Belin çöktüğü an dur, daha kısa git.
+Topta crunch|Stability Ball Crunch|karin||Diğer|tekrar|topcrunch()
+Belini topun üstüne yerleştir, ayakların yerde geniş. / Eller başının yanında, geriye uzan. / Karnını sıkarak kaburganı kalçana yaklaştır. / Yavaşça geri in.
+! Boynundan çekme.
+Topla diz çekme|Stability Ball Knee Tuck|karin|onbacak,omuz|Diğer|tekrar|topcek()
+Eller yerde, ayak bileklerin topun üstünde plank dur. / Topu yuvarlayarak dizlerini göğsüne çek. / Bir an sık. / Yavaşça düz gövdeye dön.
+! Belin çökmesin, omuzların ellerinin üstünde kalsın.
+Sehpada diz çekme|Seated Bench Knee Tuck|karin|onbacak|Vücut ağırlığı|tekrar|sehpacek()
+Sehpanın ucuna otur, ellerinle arkandan tutun. / Geriye yaslan, bacaklarını uzat. / Dizlerini göğsüne çekerken gövdeni yaklaştır. / Yavaşça uzat.
+! Ayakların yere değmesin, belin yuvarlanıp ağrımasın.
+Bacaklar yukarıda crunch|Legs Up Crunch|karin||Vücut ağırlığı|tekrar|crunch('kalkik')
+Sırtüstü uzan, dizlerin kalçanın üstünde 90 derece kırık. / Eller başının yanında. / Omuzlarını yerden kaldır, karnını sık. / Yavaşça in.
+! Çeneni göğsüne bastırma.
+Çapraz crunch|Cross Body Crunch|karin||Vücut ağırlığı|tekrar|caprazcrunch()
+Sırtüstü uzan, dizlerin kırık. / Bir omzunu karşı dizine doğru kaldır. / Aynı anda o dizini yaklaştır. / Yavaşça in, taraf değiştir.
+! Dirseğini değil, omzunu yaklaştır.
+Ağırlıklı mekik|Weighted Sit Up|karin||Plaka|tekrar|agirmekik()
+Plakayı göğsüne bastır, dizlerin kırık. / Omurganı yuvarlayarak yavaşça doğrul. / Yukarıda durma, kontrollü in. / Ayaklarını gerekirse sabitle.
+! Belin ağrıyorsa ağırlıklı crunch yap.
+Ağırlıklı crunch|Weighted Crunch|karin||Plaka|tekrar|agirmekik('crunch')
+Sırtüstü uzan, plakayı göğsünün üstünde tut. / Kaburganı kalçana yaklaştırarak omuzlarını kaldır. / Bir an sık. / Yavaşça in.
+! Belin yerden kalkmasın.
+Landmine dönüşü|Landmine 180|karin|omuz,kalca|Halter|tekrar|lmine180()
+Barın ucunu iki elinle önünde tut, ayakların geniş. / Barı kavis çizerek bir kalçana indir. / Karnınla durdur, yukarıdan diğer tarafa geçir. / Kolların neredeyse düz kalsın.
+! Belinle değil, göğsün ve kalçanla dön.
+Plankta omuz dokunuşu|Plank Shoulder Tap|karin|omuz|Vücut ağırlığı|tekrar|omuzdokun()
+Yüksek plank dur, ayaklarını geniş aç. / Bir elinle karşı omzuna dokun. / Kalçan sallanmasın. / Elini indir, diğeriyle tekrarla.
+! Yavaş yap, gövden dönmesin.
+Örümcek dağcı|Spider Climber|karin|onbacak,omuz|Vücut ağırlığı|tekrar|orumcek()
+Yüksek plank dur. / Bir dizini aynı taraftaki dirseğinin dışına çek. / Ayağın yere değmeden geri uzat. / Diğer bacakla tekrarla.
+! Kalçanı havaya kaldırma.
+Kablo yana eğilme|Cable Side Bend|karin||Kablo|tekrar|kabloyan()
+Alt makaranın yanında dur, kulpu yakın elinle tut. / Kabloya doğru yavaşça yana eğil. / Karşı yan karnını sıkarak doğrul. / Tarafını bitirince dön.
+! Öne ya da arkaya eğilme.
+Ters plank|Reverse Plank|kalca|arkabacak,karin,omuz|Vücut ağırlığı|sn|tersplank()
+Otur, ellerini arkana koy, bacaklarını uzat. / Kalçanı kaldır, omuzdan topuğa düz ol. / Kalçanı ve karnını sık. / Nefes alarak bekle.
+! Omzun ağrırsa parmaklarını dışa çevir.
+Gövde dönüş makinesi|Torso Rotation Machine|karin||Makine|tekrar|govdemak()
+Dik otur, kulpları göğüs hizasında tut. / Kalçan sabit, gövdeni bir yana döndür. / Yan karnını sık. / Yavaşça geri dön.
+! Hızla savurma, ağırlığı düşük tut.
+Ayı plankı|Bear Plank|karin|omuz,onbacak|Vücut ağırlığı|sn|ayiplank()
+Ellerin omuzlarının, dizlerin kalçanın altında dört ayak üstünde dur. / Dizlerini yerden birkaç santim kaldır. / Sırtın düz, nefes alarak bekle.
+! Kalçan yukarı kalkmasın, dizlerin yere yakın kalsın.
+Plank jack|Plank Jacks|karin|omuz,kalca|Vücut ağırlığı|sn|plankjack()
+Yüksek plank duruşu al, ayakların bitişik olsun. / Ayaklarını sıçrayarak yana aç. / Yine sıçrayarak kapat.
+! Kalçan inip kalkmasın. Zıplamak istemezsen adım atarak aç.
+Yan plank kalça indirme|Side Plank Hip Dip|karin|kalca,omuz|Vücut ağırlığı|tekrar|yanplank()
+Dirseğinin üstünde yan plank duruşu al. / Kalçanı yere yaklaştır. / Yan karnını sıkarak düz çizgiye kaldır.
+! Dirseğin omzunun tam altında olsun.
+Dirsekten ele plank|Plank Up Down|karin|triceps,omuz|Vücut ağırlığı|tekrar|dirsekel()
+Dirsek plankı duruşu al. / Önce bir elini, sonra öbürünü yere koyup yüksek planka çık. / Aynı sırayla dirseklerine in.
+! Kalçan sağa sola sallanmasın, ayaklarını açarsan kolaylaşır.
+Plankta bacak kaldırma|Plank Leg Lift|karin|kalca,omuz|Vücut ağırlığı|tekrar|plankbacak()
+Yüksek plank duruşu al. / Bir bacağını düz şekilde kalça hizasına kaldır. / Yavaşça indirip bacak değiştir.
+! Belini kavislendirme, bacağını fazla yükseltme.
+Topta plank çevirme|Stir the Pot|karin|omuz|Diğer|tekrar|topkaristir()
+Ön kollarını pilates topuna koyup plank duruşu al. / Dirseklerinle topun üstünde küçük daireler çiz. / Yarısında yön değiştir.
+! Belin çökerse daireyi küçült ya da dizlerinin üstüne in.
+Topla rollout|Stability Ball Rollout|karin|sirt,omuz|Diğer|tekrar|toprollout()
+Topun önünde diz çök, ellerini üstüne koy. / Topu ileri yuvarlayarak gövdeni uzat. / Karnını sıkıp geri çek.
+! Belin çukurlaşmadan önce dur.
+Ayakta karın tekerleği|Standing Ab Wheel Rollout|karin|sirt,omuz|Ab tekerleği|tekrar|ayaktateker()
+Ayaktayken eğil ve tekerleği ayaklarının önüne koy. / Vücudun düzelene kadar tekerleği ileri sür. / Karnını sıkarak geri çek.
+! Çok zordur. Önce diz üstünde 15 düzgün tekrar yapabilmelisin.
+Topta pike|Stability Ball Pike|karin|omuz,onbacak|Diğer|tekrar|toppike()
+Ellerin yerde, ayakların topun üstünde plank duruşu al. / Bacakların düz, kalçanı yukarı kaldırıp topu kendine çek. / Yavaşça planka dön.
+! Belin aşağı düşmesin.
+Cam silecek|Windshield Wipers|karin|kalca|Vücut ağırlığı|tekrar|silecek()
+Sırtüstü uzan, kollarını yana aç, bacaklarını dik kaldır. / Bacaklarını birlikte bir yana indir. / Karnınla geri kaldırıp öbür yana indir.
+! Omuzların yerden kalkmasın. Zorsa dizlerini bük.
+Tuck up|Tuck Up|karin||Vücut ağırlığı|tekrar|tuckup()
+Sırtüstü uzan, kollarını başının üstüne, bacaklarını öne uzat. / Aynı anda gövdeni kaldır ve dizlerini göğsüne çek. / Yere tam değmeden yeniden uzan.
+! Belin yerden kalkıyorsa bacaklarını daha yüksekte tut.
+Kelebek mekik|Butterfly Sit Up|karin||Vücut ağırlığı|tekrar|kelebekmekik()
+Sırtüstü uzan, ayak tabanlarını birleştir, dizlerini yana aç. / Kollarını öne savurmadan doğrul ve ayaklarına dokun. / Yavaşça geri uzan.
+! Belinin altına küçük bir havlu koyabilirsin.
+Asılarak çapraz diz çekme|Hanging Oblique Knee Raise|karin|onkol|Vücut ağırlığı|tekrar|askicapraz()
+Bara asıl, omuzlarını aşağı çek. / Dizlerini kalçanı çevirerek bir yana doğru kaldır. / İndir, öbür yana yap.
+! Sallanarak yapma.
+Ayakta kablo crunch|Standing Cable Crunch|karin||Kablo|tekrar|ayaktakablocrunch()
+Yüksek makaraya sırtın ya da yüzün dönük dur, halatı başının yanında tut. / Kalçan sabit, kaburgalarını kalçana doğru kıvır. / Yavaşça doğrul.
+! Kollarınla çekme, yalnız gövden kıvrılsın.
+Ayakta çapraz crunch|Standing Cross Crunch|karin|onbacak|Vücut ağırlığı|tekrar|ayaktacapraz()
+Dik dur, ellerini başının yanına koy. / Bir dizini kaldırırken karşı dirseğini ona yaklaştır. / Dik duruşa dön ve öbür tarafa yap.
+! Boynunu ellerinle çekme.
+Karın vakumu|Stomach Vacuum|karin||Vücut ağırlığı|sn|vakum()
+Dik dur, ellerini beline koy ve nefesini tamamen ver. / Göbeğini omurgana doğru içeri çek. / 10-20 saniye bekle, sonra nefes al.
+! Aç karnına daha rahattır. Tansiyonun yüksekse ya da hamileysen yapma.
+Sehpada bacak kaldırma|Bench Leg Raise|karin|onbacak|Vücut ağırlığı|tekrar|sehpabacak()
+Sehpaya sırtüstü uzan, başının yanından ya da kalçanın yanından tutun. / Bacaklarını düz şekilde dik olana kadar kaldır. / Sehpa hizasına kadar yavaşça indir.
+! Belin sehpadan kalkmaya başladığında dur.
+Ayak ucuna crunch|Toe Touch Crunch|karin||Vücut ağırlığı|tekrar|ayakdokun()
+Sırtüstü uzan, bacaklarını dik kaldır. / Omuzlarını yerden kaldırıp ellerini ayak uçlarına uzat. / Yavaşça indir.
+! Hız almak için kollarını savurma.
+Sağlık topuyla gövde dönüşü|Standing Medicine Ball Twist|karin|omuz|Sağlık topu|tekrar|toptadonus()
+Dizlerin hafif bükük dur, topu göğüs hizasında önünde tut. / Gövdeni bir yana çevir. / Ortadan geçip öbür yana dön.
+! Kalçan öne baksın, dönüş gövdenin üst kısmından gelsin.
+Pelvik tilt|Pelvic Tilt|karin|bel,kalca|Vücut ağırlığı|tekrar|pelvik()
+Sırtüstü uzan, dizlerini bük. / Karnını sıkıp belini yere bastır, kalçan hafifçe dönsün. / 3-5 saniye bekle ve gevşet.
+! Hareket çok küçüktür, kalçanı yerden kaldırma.

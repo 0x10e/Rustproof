@@ -1,0 +1,260 @@
+# Kütüphanedeki ad: insanların yazdığı başka adlar (küçük harf, Türkçe harf farkı önemsiz)
+Bench press: bench, flat bench, duz bench, duz bench press, barbell bench, halter gogus press, gogus press, yatay bench press, sehpada press
+Eğimli bench press: incline bench, incline bench press, incline barbell press, ust gogus bench, incline press
+Ters eğimli bench press: decline bench, decline bench press, decline press
+Dambıl bench press: dumbbell press, dumbbell bench, dumbbell bench press, dumbell press, dambil press, dambil gogus press, flat dumbbell press
+Eğimli dambıl press: incline dumbbell press, incline dumbell press, incline dumbbell bench press, incline dambil press, egimli dumbbell press, ust gogus dambil press
+Dambıl fly: dumbbell fly, fly, dumbbell flyes, dambil acis, sehpada acis
+Pec deck: butterfly, kelebek, pec fly, machine fly, chest fly, peck deck, pec dec
+Cable fly: cable crossover, crossover, cable cross, kablo fly, kablo acis, kablo crossover
+Makinede göğüs press: chest press, machine chest press, chest press machine, makine gogus press
+Dips: dip, paralel bar, paralel, dalis
+Şınav: sinav, push up, push ups, pushup, pushups
+Barfiks: genis barfiks
+Ters tutuş barfiks: chin up, chin ups, chinup, chinups
+Lat pulldown: pulldown, lat pull down, lat pull, lat cekis, lat makinesi, onden lat cekis, wide lat pulldown
+Cable row: seated row, seated cable row, low row, kablo row, oturarak kablo cekis, oturarak row, kurek cekis
+Barbell row: bent over row, bent over barbell row, barbell bent over row, row, halter row, halter cekis
+Tek kol dambıl row: dumbbell row, one arm dumbbell row, single arm dumbbell row, dambil row, tek kol row, one arm row, single arm row
+T-bar row: t bar, t bar row, tbar row
+Makinede row: machine row, makine row
+Düz kol pulldown: straight arm pulldown, straight arm pull down, pullover kablo
+Face pull: facepull, face pulls, yuze cekis
+Deadlift: olu kaldiris, dead lift, conventional deadlift
+Romanian deadlift: rdl, romen deadlift, romanya deadlift, barbell rdl
+Dambıl Romanian deadlift: dumbbell rdl, dambil rdl, dumbbell romanian deadlift
+Omuz press: overhead press, ohp, military press, shoulder press barbell, standing press, barbell shoulder press, military, strict press
+Dambıl omuz press: shoulder press, dumbbell shoulder press, dumbell shoulder press, seated dumbbell press, seated shoulder press, omuz dambil press, dambil shoulder press
+Makinede omuz press: machine shoulder press, shoulder press machine, makine omuz press
+Yana açış: lateral raise, lateral raises, side raise, side lateral raise, dumbbell lateral raise, yan acis, lateral, yan omuz acis, omuz yana acis
+Kablo yana açış: cable lateral raise, cable lateral
+Ön omuz açış: front raise, one acis, on acis, dumbbell front raise
+Arka omuz açış: rear delt fly, rear delt, reverse fly, rear delt raise, rear lateral raise, arka omuz
+Ters pec deck: reverse pec deck, reverse butterfly, rear delt machine, reverse machine fly, ters kelebek
+Omuz silkme: shrug, shrugs, barbell shrug, trapez silkme
+Dambıl omuz silkme: dumbbell shrug, dumbbell shrugs, dambil shrug
+Barbell curl: biceps curl, bicep curl, curl, halter curl, barbell biceps curl, bb curl
+Dambıl curl: dumbbell curl, dumbell curl, dumbbell bicep curl, dambil biceps, dumbbell biceps curl
+Hammer curl: hammer, cekic curl, hammer curls, dumbbell hammer curl
+Preacher curl: scott curl, larry scott, larry scott curl, scott
+Konsantrasyon curl: concentration curl, konsantre curl
+Triceps pushdown: pushdown, tricep pushdown, push down, triceps push down, cable pushdown, triceps kablo, triceps asagi itis
+Halat pushdown: rope pushdown, rope triceps pushdown, triceps rope pushdown, halat triceps
+Baş üstü kablo extension: overhead cable extension, cable overhead triceps extension, overhead triceps extension cable, overhead extension
+Baş üstü dambıl extension: overhead triceps extension, overhead tricep extension, triceps extension, dumbbell overhead extension, french press
+Skull crusher: skullcrusher, skull crushers, lying triceps extension, alna indirme, ez bar skull crusher
+Dar tutuş bench press: close grip bench, close grip bench press, dar tutus bench, cgbp
+Triceps kickback: kickback, kick back, tricep kickback
+Bench dips: bench dip, sehpada dips
+Squat: back squat, barbell squat, halter squat, skuat, comelme, high bar squat, low bar squat
+Ön squat: front squat, on squat
+Goblet squat: goblet
+Hack squat: hack, hack squat machine
+Leg press: legpress, bacak press, bacak itis
+Leg extension: leg extensions, bacak acma, quad extension, on bacak makinesi
+Leg curl: leg curls, lying leg curl, hamstring curl, bacak curl, arka bacak makinesi, bacak bukme
+Oturarak leg curl: seated leg curl
+Lunge: lunges, dumbbell lunge, dumbbell lunges, dambil lunge, hamle
+Yürüyerek lunge: walking lunge, walking lunges
+Bulgar split squat: bulgarian split squat, bulgarian, bulgarian squat, bulgar squat
+Hip thrust: hipthrust, barbell hip thrust, hip thrusts, kalca itis
+Glute bridge: bridge, kopru, kalca koprusu
+İç bacak makinesi: adductor, hip adduction, adduction, ic bacak
+Dış bacak makinesi: abductor, hip abduction, abduction, dis bacak
+Calf raise: calf raises, calf, standing calf raise, calves, baldir, kalf
+Oturarak calf raise: seated calf raise, seated calf, oturarak baldir
+Hyperextension: back extension, hyperextensions, hiper ekstansiyon, sirt mekigi, ters mekik
+Mekik: sit up, sit ups, situp, situps
+Crunch: crunches, karin mekigi, yarim mekik
+Asılarak bacak kaldırma: hanging leg raise, hanging leg raises, asilarak bacak
+Asılarak diz çekme: hanging knee raise, knee raise, knee raises
+Yatarak bacak kaldırma: leg raise, leg raises, bacak kaldirma, lying leg raise
+Kablo crunch: cable crunch, cable crunches, rope crunch
+Rus dönüşü: russian twist, russian twists
+Karın tekerleği: ab wheel, ab roller, karin tekeri, ab rollout
+Dağcı: mountain climber, mountain climbers, dag tirmanisi
+Plank: planks, front plank
+Yan plank: side plank
+Koşu bandı: treadmill, kosu bandi
+Tempolu yürüyüş: yuruyus, walk, walking
+Kondisyon bisikleti: bisiklet, bike, stationary bike
+Eliptik: elliptical, eliptik bisiklet
+İp atlama: ip atla, jump rope, skipping
+Farmer's walk: farmer walk, farmers walk, farmers carry, ciftci yuruyusu
+Kettlebell swing: swing, kb swing, kettlebell swings
+Orta tutuş barfiks: pull up, pullup, pullups, barfiks cekme
+Makinede göğüs press: machine bench press, iso lateral chest press, chest press makinesi, gogus makinesi
+Makinede row: iso lateral row, machine high row, low row machine
+Kettlebell clean: one arm kettlebell clean
+Kettlebell snatch: one arm kettlebell snatch
+Kettlebell row: one arm kettlebell row
+Kettlebell press: one arm kettlebell press, kettlebell shoulder press
+Smith dar tutuş press: smith close grip bench press
+Oturarak halter press: seated barbell shoulder press, seated barbell military press, seated overhead press, seated military press
+Kablo omuz press: seated cable shoulder press
+Kablo oduncu: woodchop, cable woodchop, cable wood chop, odun kirma, high to low woodchopper
+Alt makara fly: low cable crossover, low to high cable fly, low pulley fly
+Cable fly: high cable fly, high to low cable fly, cable fly crossover, cable chest fly
+Tek bacak extension: single leg leg extension, tek bacak leg extension, one leg leg extension
+Tek bacak leg curl: single leg leg curl, tek bacak curl
+Yüksek makara curl: overhead cable curl, overhead curl, cift makara curl
+Medicine ball slam: overhead slam, ball slam, top vurma
+Kürek makinesi: rowing, rower, rowing stationary, row machine, kurek, ergometer, concept2
+Merdiven makinesi: stairmaster, step mill, stair master, merdiven, stepper, stair machine
+Hava bisikleti: assault bike, fan bike, airbike, echo bike
+Kondisyon bisikleti: bicycling stationary, cycling, dikey bisiklet
+İp atlama: rope jumping, jumping rope, ip
+Battle rope: battling ropes, halat dalga, halat
+Koşu: running, run, outdoor running, running outdoor, disarida kosu, tempo run
+Koşu bandı: running treadmill, jogging treadmill, bantta kosu, jog
+Tempolu yürüyüş: walking treadmill, treadmill walk
+Eğimli koşu bandı yürüyüşü: egimli yuruyus, incline walk, incline treadmill, 12 3 30
+Yan plank: side bridge
+Kablo gövde dönüşü: cable russian twist, cable twist, kablo donus
+Nötr tutuş barfiks: v bar pull up
+Enseye lat pulldown: wide grip pulldown behind the neck, enseye cekis, arkaya cekis, lat cekis enseye
+Push jerk: power jerk, jerk
+Sıçramalı lunge: jump lunge, split jump, scissor jump, scissors jump, split squat jump, alternating split squat jump
+Patenci sıçrayışı: skater, skaters, lateral bound, ice skater
+Tek kol baş üstü extension: one arm triceps extension, one arm dumbbell triceps extension, tek kol triceps extension
+Göğüs destekli row: incline dumbbell row, chest supported dumbbell row, incline bench row, prone row
+Göğüs destekli T-bar row: chest supported t bar row
+Oturarak öne uzanma: seated hamstring stretch, seated toe touch
+Ayakta öne uzanma: toe touch, standing toe touch
+Kedi deve: cat stretch, cat camel
+Kalça bükücü esnetme: runners stretch, hip flexor stretch, standing hip flexor, kneeling hip flexor stretch
+Köpük rulo, ön bacak: quadriceps smr, quad foam roll
+Köpük rulo, arka bacak: hamstring smr, hamstring foam roll
+Köpük rulo, baldır: calves smr, calf foam roll
+Köpük rulo, sırt: upper back smr, rhomboids smr, thoracic foam roll
+Köpük rulo, kalça: glute smr, piriformis smr
+Bilek curl: seated barbell wrist curl, seated palms up wrist curl, on kol curl
+Ters bilek curl: seated reverse wrist curl, seated palms down wrist curl
+Dambıl bilek curl: seated dumbbell wrist curl
+Ters dambıl bilek curl: seated dumbbell reverse wrist curl
+Çapraz crunch: oblique crunch
+Örümcek dağcı: spider crawl, spiderman plank, spiderman
+Yana açış: dumbbell raise, yan omuz
+Ayaklar yüksekte şınav: push up feet elevated, push up with feet elevated, elevated push up
+Ayaklar topta şınav: push up with feet on an exercise ball
+Dar şınav: push up close triceps position, triceps push up
+Diz çekme: hug knees to chest, one knee to chest, knee to chest
+Pec deck: chest fly machine, machine chest fly, seated fly machine, fly makinesi, gogus kelebek
+Ters pec deck: rear delt fly machine, reverse fly machine, rear delt reverse fly machine, arka omuz makinesi
+Kablo arka omuz açış: rear delt fly cable, reverse fly cable, cable rear delt fly
+Kablo kickback: glute kickback, cable kickback, kalca kickback, glute kickback machine, machine kickback
+Aktif asılma: active hang
+Dips: chest dip, parallel bar dip, gogus dips
+Düz kol pulldown: lat pushdown, straight arm lat pulldown, cable pullover
+Leg press: seated leg press, leg press machine, oturarak leg press, horizontal leg press
+Karın makinesi: crunch machine, ab machine, machine crunch
+Diz çekerek sıçrama: knee tuck jump
+Topuk dokunuşu: heel toucher, alternate heel touch
+Kobra: cobra, cobra pose
+Kazak squat: cossack
+Glute ham raise: ghr, ghd
+Yüksek çekiş: high pull, clean pull
+Eller yüksekte şınav: elevated hand push up
+Dambıl hip thrust: hip thrust dumbbell
+Goblet squat: dumbbell goblet squat
+Gövde dönüş makinesi: rotary torso, twist machine, bel dondurme makinesi
+Hyperextension: roman chair, lower back extension, bel makinesi, bel extension
+Alt makara fly: low cable fly crossover
+Destekli dips: assisted dip, assisted chest dip, machine assisted dip
+Ağırlıklı dips: weighted dip, weighted chest dip
+Kablo yana açış: single arm cable lateral raise, tek kol kablo yana acis
+V bar pulldown: close grip lat pulldown, dar tutus lat pulldown, close grip pulldown
+Cable row: seated cable row v grip, v bar row, close grip cable row, dar tutus cable row
+Göğüs destekli row: chest supported incline dumbbell row
+Eğimli dambıl curl: seated incline dumbbell curl, seated incline curl
+Skull crusher: barbell skull crusher, halter skull crusher
+Çapraz geri lunge: dumbbell curtsy lunge
+Leg press calf raise: calf press, calf press machine
+Rus dönüşü: weighted russian twist
+Eğimli dambıl fly: egimli acis
+Leg curl: yatarak leg curl
+Tempolu yürüyüş: kosu bandinda yuruyus, bantta yuruyus
+Ters tutuş row: reverse grip bent over row, reverse grip row, underhand row, reverse grip barbell row, ters tutus barbell row
+Duvarda amuda şınav: handstand push up, amuda sinav
+Kızak çekme: backward drag, sled drag, sled pull
+Pasif asılma: hang, barda asilma, asilma, bar hang, passive hang
+Dar tutuş barfiks: narrow grip pull up, dar barfiks
+Spinning: indoor cycling, spin
+Açık hava yürüyüşü: walking outdoor, walk outside, disarida yuruyus
+Ters tutuş bench press: reverse bench press, underhand bench press
+Nötr tutuş dambıl press: hammer press, hammer grip dumbbell press
+Dambıl squeeze press: squeeze press, hex press
+Duraklamalı bench press: pause bench, pause bench press
+Duraklamalı squat: pause squat
+Duvarda şınav: wall pushup, duvar sinavi
+Okçu şınav: archer pushup
+Hindu şınav: hindu pushup, dive bomber push up
+Ağırlıklı şınav: plakali sinav
+Lastikle şınav: resistance band push up
+Negatif barfiks: eccentric pull up, negatif pull up
+Göğüsten bara barfiks: c2b, c2b pull up
+Diz üstünde lat pulldown: kneeling cable pulldown
+Lastikle lat pulldown: resistance band pulldown
+Lastikle eğilerek row: resistance band bent over row
+Ters kar meleği: reverse angel, prone snow angel
+Yüzüstü T kaldırma: t raise
+Yüzüstü W kaldırma: w raise
+Yerde yüzücü: swimmers, swimmer exercise
+Halka row: gymnastic ring row
+Diz üstünde dambıl press: half kneeling press
+Nötr tutuş ön açış: hammer front raise
+Kettlebell halo: halo
+Ters kettlebell press: bottom up press
+Kürek kemiği şınavı: scapula push up, scap push up
+Plaka direksiyon: bus driver, bus drivers
+Plakalı boyun fleksiyonu: weighted neck curl, neck flexion plate
+Plakalı boyun ekstansiyonu: weighted neck extension
+21 curl: 21s, 21s curl, 21ler
+Garson curl: waiters curl
+Oturarak French press: seated french press
+Vücut ağırlığıyla triceps extension: bodyweight skull crusher
+Topuk yüksek squat: heels elevated squat, heel elevated squat
+Goblet geri lunge: goblet reverse lunges
+Patenci squat: shrimp squat
+Tek bacak kutu squat: single leg squat to box
+Lastikle hip thrust: resistance band hip thrust
+Lastikle glute bridge: resistance band glute bridge
+Lastikle midye: band clamshell, resistance band clamshell
+Kablo diz kaldırma: cable knee raise, cable hip flexor raise
+Ayakta diz kaldırma: standing knee lift
+Kaydırmalı leg curl: slider leg curl, hamstring slide
+Köprüde yürüyüş: glute bridge walkout, hamstring walkouts
+Bilekten sıçrama: pogo jump, pogos, ankle hops
+Kopenhag plank: copenhagen, copenhagen side plank, kopenhag
+Topla iç bacak sıkma: adductor squeeze
+Baş üstü kettlebell swing: overhead kettlebell swing, american swing
+Yıldız sıçrayışı: star jumps
+Kurbağa sıçrayışı: frog jumps
+Ayı plankı: bear hold
+Yan plank kalça indirme: side plank dip, side plank hip dips
+Dirsekten ele plank: up down plank, plank to push up, commando plank
+Topla rollout: swiss ball rollout
+Ayakta karın tekerleği: standing ab rollout, standing ab wheel
+Topta pike: swiss ball pike
+Cam silecek: windshield wiper, silecek
+Kelebek mekik: butterfly situp
+Karın vakumu: vacuum, vakum
+Sehpada bacak kaldırma: bench leg raises
+Ayak ucuna crunch: toe touches crunch, toe touch crunches
+Pelvik tilt: pelvic tilts
+Sumo deadlift high pull: sdhp
+Ön raf taşıma: front rack walk
+Tek kol baş üstü taşıma: waiters walk, overhead carry one arm
+Yengeç yürüyüşü: crab walks
+Hızlı ayak: quick feet
+Yerinde yürüyüş: march in place, marching
+Yüzme: swimming, swim, serbest yuzme
+Kum torbası: punching bag, boks torbasi, bag work
+Önde jumping jack: seal jack
+Yana lunge esnetme: adductor lunge stretch
+Kanepe esnetme: rear foot elevated hip flexor stretch
+İğneye iplik: thread needle
+Sfenks: sphinx, sphinx pose
+Duvarda bacak yukarı: legs up wall, viparita karani
+Ayak bileği duvar esnetmesi: ankle mobility, wall ankle stretch
+Savaşçı pozu: warrior, warrior 2, warrior ii

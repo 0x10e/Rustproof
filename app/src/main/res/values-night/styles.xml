@@ -1,0 +1,9 @@
+<resources>
+    <color name="window">#000000</color>
+    <style name="Theme.Rustproof" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:windowSplashScreenBackground">@color/window</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash</item>
+        <item name="android:windowSplashScreenAnimationDuration">860</item>
+    </style>
+</resources>

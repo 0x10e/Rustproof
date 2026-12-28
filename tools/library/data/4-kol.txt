@@ -1,0 +1,267 @@
+Barbell curl|Standing Barbell Curl|biceps|onkol|Halter|tekrar|curl('bar')
+Barı omuz genişliğinde, avuçların karşıya bakacak şekilde tut. / Dirseklerini gövdenin yanında sabitle. / Barı omuzlarına doğru kaldır, bicepsini sık. / Kolların uzayana kadar yavaşça indir.
+! Belini geriye atıp gövdenle sallama.
+Dar tutuş barbell curl|Close Grip Barbell Curl|biceps|onkol|Halter|tekrar|curl('bar',wide=-3)
+Barı omuzdan dar tut. / Dirseklerini gövdene yapıştır. / Barı kaldırıp üstte sık. / Yavaşça indir.
+! Bileklerin ağrırsa EZ bar kullan.
+Geniş tutuş barbell curl|Wide Grip Barbell Curl|biceps|onkol|Halter|tekrar|curl('bar',wide=8)
+Barı omuzdan biraz geniş tut. / Dirseklerin yanlarında sabit dursun. / Barı omuzlarına kaldır. / Yavaşça indir.
+! Dirseklerini öne kaydırma.
+EZ bar curl|EZ Bar Curl|biceps|onkol|EZ bar|tekrar|curl('ez')
+EZ barı kıvrımlı kısımlarından tut. / Dirseklerini gövdenin yanında tut. / Barı kaldır, bicepsini sık. / Yavaşça indir.
+! Bileklerini geriye kırma, düz tut.
+Drag curl|Barbell Drag Curl|biceps|onkol|Halter|tekrar|curl('bar',drag=True)
+Barı uyluklarının önünde tut. / Dirseklerini geriye çekerek barı gövdene sürterek kaldır. / Alt göğüs hizasında bicepsini sık. / Aynı yoldan indir.
+! Omuzlarını yukarı çekme.
+Dambıl curl|Dumbbell Biceps Curl|biceps|onkol|Dambıl|tekrar|curl()
+Dambılları yanlarında, avuçların karşıya bakacak şekilde tut. / Dirseklerini sabitle. / Dambılları omuzlarına kaldır. / Yavaşça tamamen indir.
+! Dirseklerin öne kayarsa omuz devreye girer.
+Dönüşümlü dambıl curl|Alternating Dumbbell Curl|biceps|onkol|Dambıl|tekrar|curl('db',side='alt')
+Dambılları yanlarında tut. / Bir kolunu kaldırırken avucunu yukarı çevir. / İndirirken diğer kolunu kaldır. / Gövden dik ve sabit kalsın.
+! Her tekrarda yana sallanma.
+Oturarak dambıl curl|Seated Dumbbell Curl|biceps|onkol|Dambıl|tekrar|curl('db','otur')
+Sehpanın ucuna dik otur. / Kolların yanlarında tamamen uzasın. / Dambılları omuzlarına kaldır. / Yavaşça indir.
+! Geriye yaslanıp hız alma.
+Eğimli dambıl curl|Incline Dumbbell Curl|biceps|onkol|Dambıl|tekrar|curl('db','egik')
+Sehpayı 50-60 dereceye ayarla, sırtını yasla. / Kollarını aşağı serbest bırak. / Dirseklerin geride kalırken dambılları kaldır. / Bicepsin gerilene kadar yavaşça indir.
+! Omzunun önü ağrırsa sehpayı biraz dikleştir.
+Hammer curl|Dumbbell Hammer Curl|biceps|onkol|Dambıl|tekrar|curl('notr')
+Dambılları avuçların birbirine bakacak şekilde tut. / Dirseklerini gövdende sabitle. / Bilek açını değiştirmeden kaldır. / Yavaşça indir.
+! Dambılları savurma.
+Dönüşümlü hammer curl|Alternating Hammer Curl|biceps|onkol|Dambıl|tekrar|curl('notr',side='alt')
+Dambılları nötr tutuşla yanlarında tut. / Bir kolunu kaldır. / İndirirken diğerini kaldır. / Dirseklerin sabit kalsın.
+! Omuzlarını öne düşürme.
+Çapraz hammer curl|Cross Body Hammer Curl|biceps|onkol|Dambıl|tekrar|caprazcurl()
+Dambılları nötr tutuşla yanlarında tut. / Bir dambılı ters omzuna doğru çapraz kaldır. / Yavaşça indir. / Diğer kola geç.
+! Gövdeni çevirme, yalnızca ön kolun hareket etsin.
+Halat hammer curl|Rope Hammer Curl|biceps|onkol|Kablo|tekrar|curl('rope')
+Alt makaraya ip tak, avuçlar birbirine baksın. / Dirseklerini sabitle. / İpi omuzlarına kaldır. / Yavaşça indir.
+! Kablo seni öne çekmesin, karnını sık.
+Kablo curl|Cable Biceps Curl|biceps|onkol|Kablo|tekrar|curl('cable')
+Alt makaradaki barı omuz genişliğinde tut. / Dirseklerin yanlarında sabit olsun. / Barı omuzlarına kaldır. / Yavaşça indir.
+! Makaraya çok yakın durursan kablo dikleşir, bir adım geride dur.
+Tek kol kablo curl|One Arm Cable Curl|biceps|onkol|Kablo|tekrar|curl('cable1',side='tek')
+Alt makaradaki tek tutamağı tut. / Dirseğini gövdende sabitle. / Elini omzuna doğru kaldır. / Yavaşça uzat.
+! Gövdeni makaraya döndürme.
+Arkadan kablo curl|Bayesian Cable Curl|biceps|onkol|Kablo|tekrar|bayes()
+Alt makaraya sırtını dön, tutamağı tek elinle tut. / Bir adım öne çık, kolun gövdenin gerisinde kalsın. / Dirseğini oynatmadan bük. / Kolun uzayana kadar yavaşça indir.
+! Omzunu öne yuvarlama.
+Yüksek makara curl|High Cable Curl|biceps|onkol|Kablo|tekrar|hicurl()
+İki yüksek makaranın ortasında dur, kollarını omuz hizasında yana aç. / Üst kolların yere paralel kalsın. / Ellerini kulaklarına doğru çek. / Yavaşça uzat.
+! Dirseklerin aşağı düşmesin.
+Lastikle curl|Band Biceps Curl|biceps|onkol|Direnç lastiği|tekrar|curl('band')
+Lastiğin ortasına bas, uçlarını tut. / Dirseklerini sabitle. / Ellerini omuzlarına kaldır. / Lastiği kontrol ederek indir.
+! Lastiğin ayağının altında tam ortada olduğundan emin ol.
+Preacher curl|EZ Bar Preacher Curl|biceps|onkol|EZ bar|tekrar|curl('ez','scott')
+Üst kollarını scott sehpasının yastığına tamamen yasla. / Barı omuz genişliğinde tut. / Barı kaldır, bicepsini sık. / Dirseğin hafif bükük kalana kadar yavaşça indir.
+! En altta kolu aniden bırakma, biceps kirişi zorlanır.
+Tek kol preacher curl|One Arm Dumbbell Preacher Curl|biceps|onkol|Dambıl|tekrar|curl('db','scott','tek')
+Üst kolunu yastığa yasla, dambılı tut. / Omzunu sabit tut. / Dambılı omzuna doğru kaldır. / Yavaşça indir.
+! Dirseğini yastıktan kaldırma.
+Preacher hammer curl|Preacher Hammer Curl|biceps|onkol|Dambıl|tekrar|curl('notr','scott')
+Üst kollarını yastığa yasla. / Dambılları avuçlar birbirine bakacak şekilde tut. / Kaldır ve sık. / Yavaşça indir.
+! Aşağıda dirseğini kilitleme.
+Kablo preacher curl|Cable Preacher Curl|biceps|onkol|Kablo|tekrar|curl('cable','scott')
+Scott sehpasını alt makaranın önüne koy. / Üst kollarını yastığa yasla, barı tut. / Omuzlarına doğru kaldır. / Yavaşça indir.
+! Sehpanın kaymadığından emin ol.
+Makine curl|Machine Preacher Curl|biceps|onkol|Makine|tekrar|makinecurl()
+Koltuğu üst kolların yastığa tam oturacak şekilde ayarla. / Dirseklerini makinenin dönme noktasıyla hizala. / Tutamakları kaldır. / Yavaşça indir.
+! Koltuktan kalkarak ağırlığı çekme.
+Konsantrasyon curl|Concentration Curl|biceps|onkol|Dambıl|tekrar|curl('db','kons','tek')
+Sehpaya otur, dirseğini uyluğunun iç yüzüne daya. / Kolunu aşağı uzat. / Dambılı omzuna doğru kaldır, bir saniye sık. / Yavaşça indir.
+! Omzunu kaldırarak yardım etme.
+Spider curl|Spider Curl|biceps|onkol|Halter|tekrar|curl('bar','orumcek')
+Eğimli sehpaya yüzüstü yaslan, kolların önde sarksın. / Barı omuz genişliğinde tut. / Üst kollarını yere dik ve sabit tutarak kaldır. / Yavaşça indir.
+! Kollarını öne arkaya sallama.
+Eğimli yüzüstü dambıl curl|Prone Incline Dumbbell Curl|biceps|onkol|Dambıl|tekrar|curl('db','orumcek')
+Eğimli sehpaya yüzüstü yaslan. / Dambılları kollar sarkarken tut. / Üst kollarını oynatmadan kaldır. / Yavaşça indir.
+! Göğsünü sehpadan ayırma.
+Yatarak kablo curl|Lying Cable Curl|biceps|onkol|Kablo|tekrar|curl('cable','yat')
+Alt makaranın önüne sırtüstü uzan, ayakların makaraya baksın. / Üst kolların yerde, gövdenin yanında kalsın. / Barı omuzlarına çek. / Yavaşça uzat.
+! Dirseklerini yerden kaldırma.
+Zottman curl|Zottman Curl|biceps|onkol|Dambıl|tekrar|zottman()
+Dambılları avuçların yukarı bakacak şekilde kaldır. / Üstte bileklerini çevir, avuçların aşağı baksın. / Bu tutuşla yavaşça indir. / Altta avuçlarını yeniden çevir.
+! İndirme kısmı zor olandır, kiloyu ona göre seç.
+Ters curl|Barbell Reverse Curl|onkol|biceps|Halter|tekrar|curl('bar',rev=True)
+Barı avuçların aşağı bakacak şekilde omuz genişliğinde tut. / Dirseklerini sabitle, bileklerini düz tut. / Barı omuzlarına kaldır. / Yavaşça indir.
+! Bileklerini aşağı bükme.
+Ters dambıl curl|Dumbbell Reverse Curl|onkol|biceps|Dambıl|tekrar|curl('db',rev=True)
+Dambılları avuçların geriye bakacak şekilde tut. / Dirseklerin yanında kalsın. / Dambılları kaldır. / Yavaşça indir.
+! Normal curl'den daha hafif çalış.
+Plaka ters curl|Plate Reverse Curl|onkol|biceps|Plaka|tekrar|curl('plaka')
+Tutma delikleri olan plakayı üst kenarından, avuçların aşağı bakacak şekilde tut. / Dirseklerini sabitle. / Plakayı göğsüne doğru kaldır. / Yavaşça indir.
+! Plakayı parmak uçlarınla değil tüm elinle kavra.
+Bilek curl|Barbell Wrist Curl|onkol||Halter|tekrar|bilek()
+Otur, ön kollarını uyluklarına yasla, avuçların yukarı baksın. / Bileklerin dizlerinin önünde serbest olsun. / Barı yalnız bileklerinle kaldır. / Bileklerini yavaşça aşağı bırak.
+! Hafif çalış, hareket küçüktür.
+Ters bilek curl|Reverse Wrist Curl|onkol||Halter|tekrar|bilek(True)
+Otur, ön kollarını uyluklarına yasla, avuçların aşağı baksın. / Barı bileklerinle yukarı kaldır. / Üstte kısa bekle. / Yavaşça indir.
+! Bilek curl'ün yarısı kadar kiloyla başla.
+Triceps pushdown|Cable Triceps Pushdown|triceps||Kablo|tekrar|pushdown()
+Yüksek makaradaki barı tut, hafif öne eğil. / Dirseklerini gövdenin yanında sabitle. / Barı kolların uzayana kadar aşağı bastır. / Ön kolların yere paralel olana kadar yavaşça bırak.
+! Dirseklerin öne gelmesin, omuzlarınla bastırma.
+Halat pushdown|Rope Pushdown|triceps||Kablo|tekrar|pushdown('rope')
+İpi iki ucundan tut, dirseklerini sabitle. / Aşağı bastır, sonda ipin uçlarını yanlara ayır. / Tricepsini bir saniye sık. / Yavaşça bırak.
+! Gövdeni ipin üstüne yığma.
+V bar pushdown|V Bar Pushdown|triceps||Kablo|tekrar|pushdown('v')
+V barı tut, dirseklerin gövdende dursun. / Barı aşağı bastır. / Kolların uzayınca sık. / Yavaşça bırak.
+! Bileklerini düz tut.
+Ters tutuş pushdown|Reverse Grip Pushdown|triceps||Kablo|tekrar|pushdown()
+Barı avuçların yukarı bakacak şekilde tut. / Dirseklerini sabitle. / Barı aşağı bastır. / Yavaşça bırak.
+! Kavrama zorlaşır, daha hafif çalış.
+Tek kol pushdown|One Arm Pushdown|triceps||Kablo|tekrar|pushdown(one=True)
+Tek tutamağı tut, dirseğini gövdende sabitle. / Kolunu tamamen aşağı uzat. / Tricepsini sık. / Yavaşça geri bırak.
+! Omzunu öne düşürme.
+Baş üstü kablo extension|Overhead Cable Extension|triceps||Kablo|tekrar|ustext('cable')
+Alt makaraya sırtını dön, ipi başının arkasında tut. / Dirseklerin yukarı, kulaklarına yakın olsun. / Kollarını yukarı uzat. / Tricepsin gerilene kadar yavaşça indir.
+! Belini geriye kırma, karnını sık.
+Tek kol baş üstü kablo extension|One Arm Low Pulley Extension|triceps||Kablo|tekrar|ustext('cable',one=True)
+Alt makaraya sırtını dön, tutamağı başının arkasında tut. / Dirseğin yukarı baksın. / Kolunu yukarı uzat. / Yavaşça başının arkasına indir.
+! Dirseğin yana kaçmasın.
+Baş üstü dambıl extension|Overhead Dumbbell Extension|triceps||Dambıl|tekrar|ustext()
+Dambılın bir ucunu iki elinle başının üstünde tut. / Dirseklerini kulaklarına yakın tut. / Dambılı başının arkasına indir. / Kollarını yukarı uzat.
+! Dirseklerin yanlara çok açılmasın, belini bükme.
+Oturarak baş üstü extension|Seated Two Arm Extension|triceps||Dambıl|tekrar|ustext('db1','otur')
+Sehpaya dik otur, dambılı iki elinle başının üstünde tut. / Karnını sık. / Dambılı başının arkasına indir. / Kollarını uzat.
+! Dambılın plakalarının sıkı olduğunu kontrol et.
+Tek kol baş üstü extension|One Arm Dumbbell Extension|triceps||Dambıl|tekrar|ustext(one=True)
+Dambılı tek elinle başının üstünde tut. / Üst kolunu kulağına yakın sabitle. / Dambılı başının arkasına indir. / Kolunu uzat.
+! Yana eğilme.
+Baş üstü halter extension|Overhead Barbell Extension|triceps||Halter|tekrar|ustext('bar')
+Barı omuzdan dar tut, başının üstünde uzat. / Dirseklerin öne baksın. / Barı başının arkasına indir. / Yukarı uzat.
+! Belin geriye kavisleniyorsa kiloyu azalt.
+Eğimli triceps extension|Incline Triceps Extension|triceps||EZ bar|tekrar|ustext('ez','egik')
+Sehpayı 45 dereceye ayarla, sırtını yasla. / Barı başının üstünde tut. / Dirseklerini sabitleyip barı başının arkasına indir. / Kollarını uzat.
+! Üst kolların olabildiğince sabit kalsın.
+Skull crusher|Lying Triceps Extension|triceps||EZ bar|tekrar|skull()
+Sehpaya uzan, barı omuz genişliğinde göğsünün üstünde tut. / Üst kollarını hafif geriye eğ ve sabitle. / Barı alnına ya da başının hemen arkasına indir. / Dirseklerden açılarak kollarını uzat.
+! Dirseklerin yanlara açılmasın. Bu isim boşuna değil, hafif başla.
+Dambıl skull crusher|Lying Dumbbell Extension|triceps||Dambıl|tekrar|skull('db')
+Sehpaya uzan, dambılları avuçlar birbirine bakacak şekilde göğsünün üstünde tut. / Üst kollarını sabitle. / Dambılları kulaklarının yanına indir. / Kollarını uzat.
+! Dambılları yüzüne değil başının yanına indir.
+Tek kol skull crusher|One Arm Lying Extension|triceps||Dambıl|tekrar|skull('db',one=True)
+Sehpaya uzan, dambılı tek elinle tut. / Boştaki elinle dirseğini destekle. / Dambılı kulağının yanına indir. / Kolunu uzat.
+! Hafif kilo seç, dirseğini oynatma.
+Ters eğimli skull crusher|Decline Triceps Extension|triceps||EZ bar|tekrar|skull('ez',-18)
+Ayaklarını sabitleyip ters eğimli sehpaya uzan. / Barı göğsünün üstünde tut. / Alnına doğru indir. / Kollarını uzat.
+! Barı sana verecek bir yardımcı iyi olur.
+Kablo skull crusher|Lying Cable Extension|triceps||Kablo|tekrar|skull('cable')
+Sehpayı baş tarafı makaraya gelecek şekilde koy ve uzan. / Barı göğsünün üstünde tut. / Alnına doğru indir. / Kollarını uzat.
+! Üst kollarını sabit tut.
+Dar tutuş bench press|Close Grip Bench Press|triceps|gogus,omuz|Halter|tekrar|bench_('bar',w=17)
+Sehpaya uzan, barı omuz genişliğinde tut. / Dirseklerini gövdene yakın tut. / Barı alt göğsüne indir. / Tricepsinle yukarı it.
+! Elleri birbirine çok yaklaştırma, bileklerin zorlanır.
+Smith dar tutuş press|Smith Close Grip Press|triceps|gogus,omuz|Smith|tekrar|bench_('smith',w=17)
+Sehpayı bar alt göğsüne inecek şekilde koy. / Barı omuz genişliğinde tut. / Dirsekler gövdeye yakın inerken kontrol et. / Yukarı it.
+! Emniyet pimlerini ayarla.
+JM press|JM Press|triceps|gogus|Halter|tekrar|jm()
+Dar bench press gibi uzan, barı omuz genişliğinde tut. / Dirseklerini öne yönlendirip bükerek barı çenenle üst göğsünün arasına doğru kontrollü indir. / Ön kolların üst kollarına yaklaşınca, bar sana değmeden dur. / Tricepsinle geri it.
+! İleri seviye bir harekettir, önce boş barla öğren.
+Tate press|Tate Press|triceps|gogus|Dambıl|tekrar|tate()
+Sehpaya uzan, dambılları göğsünün üstünde tut. / Dirseklerin yanlara baksın. / Dambılları göğsünün ortasına doğru indir. / Dirseklerden açarak kaldır.
+! Dirseğinde ağrı olursa hareketi bırak.
+Triceps dips|Triceps Dips|triceps|gogus,omuz|Vücut ağırlığı|tekrar|dips(True)
+Paralel barlarda kolların uzunken dur. / Gövdeni dik, dirseklerini geriye dönük tut. / Üst kolların yere paralel olana kadar in. / Kollarını uzatarak yüksel.
+! Omuzların kulaklarına çıkmasın.
+Bench dips|Bench Dips|triceps|omuz,gogus|Vücut ağırlığı|tekrar|benchdip()
+Ellerini arkandaki sehpanın kenarına koy, bacaklarını öne uzat. / Kalçan sehpaya yakın kalsın. / Dirseklerin 90 dereceye gelene kadar in. / Kollarını uzatarak yüksel.
+! Daha derine inmek omzun önünü zorlar.
+Makinede dips|Seated Dip Machine|triceps|gogus,omuz|Makine|tekrar|dipsmak()
+Sırtını yasla, tutamakları yanlarında tut. / Omuzlarını aşağıda tut. / Kolların düzleşene kadar aşağı it. / Yavaşça geri bırak.
+! Dirseklerin omuz hizasını geçecek kadar yükselmesin.
+Triceps kickback|Dumbbell Kickback|triceps||Dambıl|tekrar|kick()
+Bir elini ve dizini sehpaya koy, sırtın düz olsun. / Üst kolunu gövdene paralel tut. / Ön kolunu geriye doğru uzat, tricepsini sık. / Yavaşça geri bük.
+! Üst kolun aşağı düşmesin.
+Çift kol kickback|Two Arm Kickback|triceps||Dambıl|tekrar|kick(True)
+Kalçadan öne eğil, sırtın düz olsun. / Üst kollarını gövdenin yanında sabitle. / İki kolunu geriye uzat. / Yavaşça geri bük.
+! Dambılları sallama.
+Kablo kickback, triceps|Cable Triceps Kickback|triceps||Kablo|tekrar|kablokick()
+Alt makaranın karşısında kalçadan öne eğil. / Üst kolunu gövdene paralel sabitle. / Ön kolunu geriye uzat, tricepsini sık. / Yavaşça geri bük.
+! Omzunu sallama, yalnız dirseğin hareket etsin.
+Elmas şınav|Diamond Push Up|triceps|gogus,omuz|Vücut ağırlığı|tekrar|pushup(w=5,el='dar')
+Ellerini göğsünün altında baş ve işaret parmakların değecek şekilde koy. / Vücudunu düz tut. / Göğsünü ellerine indir. / Kollarını uzat.
+! Bilek ağrısı olursa ellerini omuz genişliğine doğru aç.
+Halterle preacher curl|Barbell Preacher Curl|biceps|onkol|Halter|tekrar|curl('bar','scott')
+Üst kollarını pede yasla, barı alttan tut. / Barı omuzlarına doğru kaldır. / Yukarıda bicepsini sık. / Kolların neredeyse düzelene kadar yavaşça indir.
+! Aşağıda dirseğini sertçe kilitleme.
+Oturarak hammer curl|Seated Hammer Curl|biceps|onkol|Dambıl|tekrar|curl('notr','otur')
+Sehpaya dik otur, avuçların birbirine baksın. / Dirseklerin gövdenin yanında, dambılları kaldır. / Yukarıda bir an sık. / Yavaşça indir.
+! Gövdeni sallama.
+Eğimli hammer curl|Incline Hammer Curl|biceps|onkol|Dambıl|tekrar|curl('notr','egik')
+Eğimli sehpaya yaslan, kolların aşağı sarksın. / Avuçlar birbirine bakarken dambılları kaldır. / Üst kolların yerinde kalsın. / Tam uzayana kadar yavaşça indir.
+! Dirseklerini öne itme.
+EZ bar ters curl|EZ Bar Reverse Curl|onkol|biceps|EZ bar|tekrar|curl('ez',rev=True)
+EZ barı üstten tut, avuçlar yere baksın. / Dirseklerin gövdene yakın, barı kaldır. / Bileklerin düz kalsın. / Yavaşça indir.
+! Bilek kırılıyorsa ağırlığı azalt.
+Kablo ters curl|Cable Reverse Curl|onkol|biceps|Kablo|tekrar|curl('cable',rev=True)
+Alt makaradaki barı üstten tut. / Dirseklerin sabit, barı göğsüne kaldır. / Bir an dur. / Kabloya karşı yavaşça indir.
+! Geriye yaslanma.
+Dambıl bilek curl|Dumbbell Wrist Curl|onkol||Dambıl|tekrar|dbbilek()
+Ön kollarını uyluklarına koy, avuçlar yukarı baksın. / Bileğini aşağı bırak, dambıllar sarksın. / Bileğini yukarı kır, ön kolunu sık. / Yavaşça indir.
+! Ön kolun yerinden kalkmasın.
+Ters dambıl bilek curl|Dumbbell Reverse Wrist Curl|onkol||Dambıl|tekrar|dbbilek(1)
+Ön kollarını uyluklarına koy, avuçlar yere baksın. / Elini aşağı bırak. / Elinin üstünü yukarı kaldır. / Yavaşça indir.
+! Hafif ağırlık seç, bilek zorlanmasın.
+Arkadan bilek curl|Behind the Back Wrist Curl|onkol||Halter|tekrar|arkabilek()
+Barı arkanda tut, avuçlar geriye baksın. / Kolların düz ve sabit. / Bileğini kırarak barı yukarı kaldır. / Yavaşça bırak.
+! Dirseğini kırma, omzunla çekme.
+Bilek rulosu|Wrist Roller|onkol|omuz|Diğer|tekrar|rulo()
+Çubuğu iki elinle önünde tut. / Bileklerini sırayla çevirerek ipi sar, ağırlık yükselsin. / Tepeye gelince ters yönde yavaşça indir. / Kolların mümkün olduğunca sabit kalsın.
+! Omzun yorulursa dirseklerini gövdene daya.
+Plaka tutma|Plate Pinch|onkol||Plaka|sn|plakatut()
+Her elinde bir plakayı parmak uçlarınla üst kenarından tut. / Dik dur, omuzların aşağıda. / Parmaklarını sıkarak tut. / Süre bitince yere kontrollü bırak.
+! Ayaklarını plakaların altında tutma.
+Ön kol çevirme|Dumbbell Pronation and Supination|onkol||Dambıl|tekrar|onkolcevir()
+Ön kolunu uyluğuna koy, hafif bir dambıl tut. / Avucun yukarı baksın. / Elini yavaşça çevir, avucun yere baksın. / Aynı yavaşlıkla geri dön.
+! Yalnızca ön kol dönsün, omzunla yardım etme.
+Lastikle pushdown|Band Pushdown|triceps||Direnç lastiği|tekrar|bantpushdown()
+Lastiği baş üstünde sağlam bir yere as. / Dirseklerin gövdene yapışık, ellerini aşağı bastır. / Kollar düzelince tricepsini sık. / Yavaşça geri gel.
+! Bağlantı noktasını önce çekerek dene.
+Lastikle baş üstü extension|Band Overhead Triceps Extension|triceps||Direnç lastiği|tekrar|ustext('band')
+Lastiğin bir ucuna bas, diğerini başının arkasında tut. / Dirsekler yukarı baksın, sabit kalsın. / Kollarını yukarı uzat. / Yavaşça başının arkasına indir.
+! Belini kavislendirme.
+Makinede triceps extension|Machine Triceps Extension|triceps||Makine|tekrar|makext()
+Üst kollarını pede yasla, kulpları tut. / Üst kolların kıpırdamadan ellerini öne aşağı it. / Kollar düzelince sık. / Yavaşça geri gel.
+! Dirseğin makinenin dönme noktasıyla aynı hizada olsun.
+Dambıl preacher curl|Dumbbell Preacher Curl|biceps|onkol|Dambıl|tekrar|curl('db','scott')
+Üst kollarını pede yasla, dambılları alttan tut. / İki dambılı birlikte omuzlarına doğru kaldır. / Yukarıda bicepsini sık. / Kolların neredeyse düzelene kadar yavaşça indir.
+! Üst kolların pedden kalkmasın.
+Ters preacher curl|Reverse Preacher Curl|onkol|biceps|EZ bar|tekrar|curl('ez','scott',rev=True)
+Üst kollarını pede yasla, barı üstten tut. / Bileklerin düz, barı kaldır. / Bir an dur. / Yavaşça indir.
+! Hafif başla, bilek kırılıyorsa ağırlığı azalt.
+Garson curl|Waiter Curl|biceps|onkol|Dambıl|tekrar|garson()
+Tek dambılı dik tut, üst başı iki avucunun üstünde dursun. / Dirseklerin sabit, dambılı göğsüne doğru kaldır. / Avuçların yukarı bakarken yavaşça indir.
+! Dambılın başları sağlam sıkılı olsun.
+21 curl|Barbell Curl 21s|biceps|onkol|Halter|tekrar|yirmibir()
+Barı alttan tut. 7 tekrar en alttan yarıya kadar kaldır. / 7 tekrar yarıdan omzuna kadar kaldır. / 7 tekrar da tam hareketi yap.
+! Normal curl ağırlığının yarısıyla başla, 21 tekrar bir set sayılır.
+Tek kol dambıl curl|One Arm Dumbbell Curl|biceps|onkol|Dambıl|tekrar|curl('db',side='tek')
+Dambılı tek elinle yanında tut. / Dirseğin sabit, avucunu yukarı çevirerek kaldır. / Yavaşça indir, sonra kol değiştir.
+! Gövdeni yana yatırma.
+Kettlebell curl|Kettlebell Curl|biceps|onkol|Kettlebell|tekrar|kbcurl()
+Kettlebell'leri yanlarında, avuçların birbirine bakacak şekilde tut. / Dirseklerin sabit, omzuna doğru kaldır. / Yavaşça indir.
+! Bileğini geriye bükme, kettlebell'in ağırlığı onu zorlar.
+Lastikle hammer curl|Band Hammer Curl|biceps|onkol|Direnç lastiği|tekrar|banthammer()
+Lastiğin ortasına bas, uçlarını avuçların birbirine bakacak şekilde tut. / Dirseklerin sabit, ellerini omzuna doğru kaldır. / Lastiğe direnerek indir.
+! Ayaklarını açarsan lastik daha sert olur.
+Çapraz kablo extension|Cross Cable Triceps Extension|triceps||Kablo|tekrar|caprazext()
+İki yüksek makaranın ortasında dur, sağ elinle sol kabloyu, sol elinle sağ kabloyu tut. / Dirseklerin sabit, kollarını aşağı ve yana doğru düzelt. / Yavaşça geri bırak.
+! Üst kolların oynamasın, yalnız dirsek açılsın.
+Kettlebell baş üstü extension|Kettlebell Overhead Extension|triceps||Kettlebell|tekrar|kbustext()
+Kettlebell'i kulpundan iki elle tutup başının üstüne kaldır. / Dirseklerini bükerek başının arkasına indir. / Kollarını düzelterek kaldır.
+! Dirseklerin yanlara açılmasın, belini çukurlaştırma.
+Halatla baş üstü extension|Overhead Rope Extension|triceps||Kablo|tekrar|halatustext()
+Alt makaraya halat tak, sırtını dön ve halatı başının arkasında tut. / Dirseklerin yukarı bakarken kollarını düzelt, uçta halatı ayır. / Triceps gerilene kadar yavaşça indir.
+! Bir ayağını öne al, dengen bozulmasın.
+Oturarak French press|Seated EZ Bar French Press|triceps||EZ bar|tekrar|ustext('ez','otur')
+Sehpaya dik otur, EZ barı başının üstünde tut. / Dirseklerini sabit tutup barı ensene doğru indir. / Kollarını düzelt.
+! Dirseğin ağrıyorsa dambıl ya da halat kullan.
+Eğimli skull crusher|Incline Skull Crusher|triceps||EZ bar|tekrar|skull('ez',32)
+Eğimli sehpaya uzan, EZ barı omuzlarının üstünde tut. / Yalnız dirseklerini bükerek barı alnının arkasına indir. / Kollarını düzelt.
+! Barı alnına değil biraz arkasına indir.
+Vücut ağırlığıyla triceps extension|Bodyweight Triceps Extension|triceps|karin,omuz|Vücut ağırlığı|tekrar|agirliksizext()
+Bel hizasındaki sabit barı dar tut, vücudun düz şekilde yaslan. / Dirseklerini bükerek başını barın altına indir. / Kollarını düzelterek geri it.
+! Bar ne kadar alçaksa o kadar zordur. Kalçan düşmesin.
+Kablo bilek curl|Cable Wrist Curl|onkol||Kablo|tekrar|kablobilek()
+Alt makaranın önünde otur, ön kollarını uyluğuna daya, barı avuçların yukarı bakacak şekilde tut. / Bileklerini yukarı kıvır. / Yavaşça aşağı bırak.
+! Ön kolların uyluğundan kalkmasın.

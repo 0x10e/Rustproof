@@ -1,0 +1,93 @@
+package com.rustproof.app
+
+import org.junit.Assert.*
+import org.junit.Test
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+class LogicTest {
+    private val mon = "2026-12-21"
+    private val w = Workout("A", PlateColor.RED, listOf(Exercise("Bench press", 3, 8, 60.0), Exercise("Dips", 2, 10, 0.0)))
+    private val base = AppState(last = mon, program = mapOf(1 to w, 3 to w.copy(name = "B")))
+    private fun AppState.all(d: String) = sets(d).filter { !it.done }.fold(this) { s, x -> s.tick(d, x) }
+    private fun ms(s: String) = LocalDateTime.parse(s).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+    @Test fun `yapilmayan gun paslanir, dinlenme gunu paslanmaz`() {
+        val s = base.roll(plus(mon, 2))
+        assertEquals(Status.MISSED, s.history[mon]!!.status); assertEquals(1, s.history.size)
+    }
+    @Test fun `ayni gun ikinci kez kapatmak bir sey degistirmez`() = assertSame(base, base.roll(mon))
+    @Test fun `yarisi yapilan antrenman kisa sayilir, azi paslanir`() {
+        fun n(k: Int) = base.sets(mon).take(k).fold(base) { s, x -> s.tick(mon, x) }.roll(plus(mon, 1)).history[mon]!!.status
+        assertEquals(Status.MISSED, n(2)); assertEquals(Status.SHORT, n(3))
+    }
+    @Test fun `tam antrenman plaka, hacim ve rekor kaydeder`() {
+        val s = base.all(mon).finish(mon)
+        val r = s.history[mon]!!
+        assertEquals(Status.DONE, r.status); assertEquals(5, r.sets); assertEquals(3 * 8 * 60.0, r.volume, 0.0)
+        assertEquals(60.0, s.best["Bench press"]!!.kg, 0.0); assertEquals(0, r.prs)
+    }
+    @Test fun `rekor yalnizca onceki en iyiyi gecince`() {
+        val s = base.all(mon).finish(mon); val d = plus(mon, 2)
+        val x = s.sets(d).first(); assertFalse(s.isRecord(d, x))
+        val h = s.adjust(d, x, kg = 62.5); assertTrue(h.isRecord(d, h.sets(d).first()))
+        val t = h.tick(d, h.sets(d).first()); assertTrue(t.sets(d).first().pr)
+        assertFalse("ayni agirlik ikinci sette rekor degil", t.isRecord(d, t.sets(d)[1]))
+        assertEquals(1, t.all(d).let { it.finish(d) }.history[d]!!.prs.coerceAtMost(1))
+    }
+    @Test fun `kilo degisikligi kalan setlere tasinir, bitenlere degil`() {
+        val a = base.tick(mon, base.sets(mon)[0]); val b = a.adjust(mon, a.sets(mon)[1], kg = 65.0)
+        assertEquals(listOf(60.0, 65.0, 65.0, 0.0, 0.0), b.sets(mon).map { it.kg })
+    }
+    @Test fun `gecen seferki kilo sonraki antrenmana gelir`() {
+        val a = base.adjust(mon, base.sets(mon)[0], kg = 70.0).all(mon).finish(mon)
+        assertEquals(70.0, a.sets(plus(mon, 7)).first().kg, 0.0)
+    }
+    @Test fun `telafi pasi temizler ve yalnizca ertesi gun acik`() {
+        val tue = plus(mon, 1); val s = base.roll(tue)
+        assertEquals(mon, s.rusty(tue)); assertNull(base.roll(plus(mon, 2)).rusty(plus(mon, 2)))
+        val r = s.recover(tue); assertEquals(5, r.sets(mon).size)
+        assertEquals(Status.DONE, r.all(mon).finish(mon).history[mon]!!.status)
+    }
+    @Test fun `bugun de antrenman varsa telafi kisa`() {
+        val tue = plus(mon, 1); val s = base.copy(program = base.program + (2 to w)).roll(tue).recover(tue)
+        assertEquals(4, s.sets(mon).size); assertEquals(Status.SHORT, s.all(mon).finish(mon).history[mon]!!.status)
+    }
+    @Test fun `yarina tasima`() {
+        val tue = plus(mon, 1); val s = base.move(mon, tue)
+        assertNull(s.planOn(mon)); assertEquals("A", s.planOn(tue)!!.name); assertNull(s.roll(tue).history[mon])
+        val back = s.move(tue, mon); assertEquals("A", back.planOn(mon)!!.name); assertNull(back.planOn(tue))
+    }
+    @Test fun `mola paslandirmaz ve orana girmez`() {
+        val s = base.pauseFor(mon, 7).roll(plus(mon, 8))
+        assertEquals(Status.PAUSED, s.history[mon]!!.status); assertNull(s.pause)
+        assertEquals(1, s.stats(plus(mon, 8)).planned)
+    }
+    @Test fun `kusursuz hafta serisi kacirmada kesilir`() {
+        fun rec(st: Status) = Record("A", PlateColor.RED, st, 5, 5, 0.0)
+        val t = "2026-12-23"
+        val h = mapOf(plus(mon, -7) to rec(Status.DONE), plus(mon, -14) to rec(Status.SHORT), plus(mon, -21) to rec(Status.MISSED), plus(mon, -28) to rec(Status.DONE))
+        assertEquals(2, base.copy(history = h).stats(t).perfectWeeks)
+    }
+    @Test fun `hatirlatma zamanlari`() {
+        val t = Reminders.nextTimes(base, mon, ms("2026-12-21T10:00:00"))
+        assertEquals(ms("2026-12-21T18:30:00"), t[Kind.TRAIN]); assertEquals(ms("2026-12-21T20:30:00"), t[Kind.LATE])
+        assertEquals(ms("2026-12-22T09:30:00"), t[Kind.RUST]); assertEquals(ms("2026-12-22T09:00:00"), t[Kind.CREATINE])
+        assertEquals(ms("2026-12-28T08:00:00"), t[Kind.WEIGH]); assertNull(t[Kind.PROTEIN]); assertNull(t[Kind.REST])
+    }
+    @Test fun `antrenman basladiysa bugun icin durtme yok`() {
+        val s = base.tick(mon, base.sets(mon)[0])
+        assertEquals(ms("2026-12-23T18:30:00"), Reminders.nextTimes(s, mon, ms("2026-12-21T10:00:00"))[Kind.TRAIN])
+    }
+    @Test fun `kendi hatirlatman gun secer ve erteleme one gecer`() {
+        val r = Reminder("Su", "14:00", setOf(2, 4), id = "x"); val s = base.copy(custom = listOf(r))
+        assertEquals(ms("2026-12-22T14:00:00"), Reminders.nextTimes(s, mon, ms("2026-12-21T10:00:00"))[Kind.CUSTOM])
+        val z = s.copy(snooze = mapOf("CUSTOM:x" to ms("2026-12-21T10:15:00")))
+        assertEquals(ms("2026-12-21T10:15:00"), Reminders.nextTimes(z, mon, ms("2026-12-21T10:00:00"))[Kind.CUSTOM])
+        assertNull(Reminders.nextTimes(s.copy(custom = listOf(r.copy(on = false))), mon, ms("2026-12-21T10:00:00"))[Kind.CUSTOM])
+    }
+    @Test fun `plaka hesabi`() {
+        assertEquals(listOf(20.0), platesPerSide(60.0)); assertEquals(listOf(25.0, 5.0, 2.5), platesPerSide(85.0))
+        assertEquals(emptyList<Double>(), platesPerSide(20.0)); assertNull(platesPerSide(61.0)); assertNull(platesPerSide(10.0))
+    }
+}

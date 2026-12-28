@@ -1,0 +1,309 @@
+"""Hareketin (library/anims.py) her karesi için 27 kemiğin dönüşünü ve ekipman parçalarını üretir."""
+import math
+import numpy as np
+import govde as G
+from govde import KEM,KI,birim,cevir,don
+import body as B
+V=lambda p:np.array([p[2],p[1],p[0]],float)
+def dik(v,u):return v-u*(v@u)
+def F(y,z):
+    """y kesin, z yaklaşık -> sütunları x,y,z olan dönüş"""
+    y=birim(y);z=birim(dik(z,y));return np.stack([np.cross(y,z),y,z],1)
+def yum(a,b,x):t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
+def orta(A,B_,t):
+    """iki dönüş arası"""
+    R=A.T@B_;c=np.clip((np.trace(R)-1)/2,-1,1);an=math.acos(c)
+    if an<1e-6:return A
+    v=np.array([R[2,1]-R[1,2],R[0,2]-R[2,0],R[1,0]-R[0,1]]);
+    if np.linalg.norm(v)<1e-6:return A
+    return A@don(v,an*t)
+def quat(R):
+    t=np.trace(R)
+    if t>0:s=math.sqrt(t+1)*2;q=[s/4,(R[2,1]-R[1,2])/s,(R[0,2]-R[2,0])/s,(R[1,0]-R[0,1])/s]
+    else:
+        i=int(np.argmax(np.diag(R)));j,k=(i+1)%3,(i+2)%3;s=math.sqrt(max(1e-12,1+R[i,i]-R[j,j]-R[k,k]))*2;q=[0]*4;q[0]=(R[k,j]-R[j,k])/s;q[i+1]=s/4;q[j+1]=(R[j,i]+R[i,j])/s;q[k+1]=(R[k,i]+R[i,k])/s
+    return birim(np.array(q))
+def tasi(C,D,d0):
+    """C[i]: aday yön, D[i]: güven, d0(i): hiç güvenilir kare yoksa varsayılan. eksenler U ile birlikte taşınır"""
+    def f(U):
+        n=len(U);m=max(D);o=[None]*n
+        if m<.35:i0=int(np.argmin([d0(i)[1] for i in range(n)]));o[i0]=d0(i0)[0];kes=[i0]
+        else:
+            kes=[i for i in range(n) if D[i]>.999] or [int(np.argmax(D))]
+            for i in kes:o[i]=C[i]
+        ks=set(kes)
+        for i in sorted(set(range(n))-ks,key=lambda i:min(abs(i-k) for k in ks)):
+            k=min(ks,key=lambda k:abs(i-k));v=o[k];st=1 if i>k else -1
+            for j in range(k,i,st):v=cevir(U[j],U[j+st])@v
+            if D[i]>0 and m>=.35:v=birim(D[i]*C[i]+(1-D[i])*birim(dik(v,U[i])))
+            o[i]=birim(dik(v,U[i]))
+        return o
+    return f
+class Iskelet:
+    def __init__(s,m):
+        s.m=m;J=s.J=m['J'];s.R={}
+        for q in 'LR':
+            u=birim(J['el'+q]-J['sh'+q]);f=birim(J['wr'+q]-J['el'+q]);c=birim(dik(f,u));h=np.cross(u,c);s.R['ua'+q]=F(u,c);s.R['fa'+q]=F(f,np.cross(h,f));s.R['el'+q]=np.stack([J['ey'+q],J['en'+q],J['er'+q]],1)
+            u=birim(J['kn'+q]-J['hi'+q]);v=birim(J['an'+q]-J['kn'+q]);z=np.array([0,0,1.]);h=np.cross(u,birim(dik(z,u)));s.R['th'+q]=F(u,z);s.R['sh'+q]=F(v,np.cross(h,v));fv=J['fv'+q];s.R['ft'+q]=F(np.array([0,1,0.]),fv)
+            # avuç içinde barın geçtiği yer
+            s.R['gc'+q]=J['wr'+q]+J['ey'+q]*8.4+J['en'+q]*2.6
+def kareler(a):
+    return [a.pose(i/a.n) if not a.bag else a.bag(a.pose(i/a.n),i/a.n) for i in range(a.n+1)]
+def yakin(p,a,b):
+    d=b-a;L=d@d;t=np.clip((p-a)@d/L,0,1) if L>1e-9 else 0;return np.linalg.norm(p-a-d*t)
+def parcalar(a,JJ):return [[pc for pf in a.props for _,pc in pf(J,i/a.n)] for i,J in enumerate(JJ)]
+def yumusat(v,dongu,g=1.2):
+    """kareler boyunca süzgeç; döngüde baş ve son birleşir"""
+    n=len(v)
+    if n<3:return v
+    w=np.exp(-.5*(np.arange(-3,4)/g)**2);w/=w.sum();ix=np.arange(n)[:,None]+np.arange(-3,4);ix=ix%(n-1) if dongu else np.clip(ix,0,n-1);return (v[ix]*w.reshape((1,7)+(1,)*(v.ndim-1))).sum(1)
+def ayir(isk,a,JJ,Q):
+    """Kolu bedenden ve yerden dışarı iter: dirsek omuz-bilek çizgisi çevresinde döner, bir şey tutmayan ve yere basmayan el derinin üstüne çıkar.
+    Yüzey, derinin seyreltilmiş halidir. -> değişen eklemler ya da None"""
+    n=len(JJ);KK=kareler(a);m=isk.m;W=m['W'];kol=W[:,[KI[k+q] for q in 'LR' for k in('ua1','ua2','fa1','fa2','el')]].sum(1);se=np.where(kol<.02)[0][::3];W=W[se];P0=m['P'][se];N0=m['N'][se]
+    PP=parcalar(a,JJ);zem=any(f==5 for pc in PP[0] for f,_ in pc);Y=[]
+    from scipy.spatial import cKDTree
+    for f in Q:
+        R=np.array([x for x,_ in f]);t=np.array([x for _,x in f]);X=np.einsum('vk,kij,vj->vi',W,R,P0,optimize=True)+W@t;Nn=np.einsum('vk,kij,vj->vi',W,R,N0,optimize=True);Y.append((cKDTree(X),X,Nn/(np.linalg.norm(Nn,axis=1,keepdims=True)+1e-9)))
+    def gir(i,p,r):
+        """p noktalarının (r yarıçaplı) yüzeye girme miktarı ve dışarı yönü"""
+        tr,X,Nn=Y[i];d,j=tr.query(p,k=5);sd=np.median(((p[:,None]-X[j])*Nn[j]).sum(2),1);nn=Nn[j].mean(1);nn/=np.linalg.norm(nn,axis=1,keepdims=True)+1e-9;v=np.where((d[:,0]<13)&(sd<r),r-sd,0)
+        if zem:z=np.maximum(0,r-p[:,1]);b=z>v;v=np.where(b,z,v);nn[b]=[0,1,0]
+        return v,nn
+    degis=False;yeni=[dict(J) for J in JJ]
+    for q in 'LR':
+        s=1 if q=='L' else -1;g=lambda k:np.array([V(J[k+q]) for J in JJ]);S,E,W_,A=g('sh'),g('el'),g('wr'),g('ha');duz=np.array([float(B.pr(s,k.get('duz',0)) or 0) for k in KK])
+        def tutar(i):
+            for pc in PP[i]:
+                for f,c in pc:
+                    if f==5:continue
+                    C=np.array([V(p) for p,_ in c]);r=max(x for _,x in c)
+                    if len(C)<=2 and yakin(A[i],C[0],C[-1])<r+3.5 or len(C)>2 and (np.linalg.norm(C-A[i],axis=1).min()<r+6 or np.linalg.norm(C.mean(0)-A[i])<6+np.linalg.norm(C-C.mean(0),axis=1).min()):return True
+            return False
+        bagli=np.mean([tutar(i) for i in range(n)])>.4 or getattr(a,'sabitel',False);yerde=(duz>.5)&(A[:,1]<9)
+        l1,l2=np.linalg.norm(E-S,axis=1),np.linalg.norm(W_-E,axis=1);fi=np.zeros(n);dd=np.zeros((n,3));u1=np.linspace(.5,1,4);u2=np.linspace(.12,1,6)
+        def kur(i):
+            """kaydırma ve dönüş uygulanmış dirsek, bilek"""
+            w=W_[i]+dd[i];d=w-S[i];L=np.linalg.norm(d);x=d/L;M_=l1[i]+l2[i]-.05
+            if L>M_:w=S[i]+x*M_;L=M_
+            c=(l1[i]**2+L*L-l2[i]**2)/(2*l1[i]*L);p=dik(E[i]-S[i],x)
+            if np.linalg.norm(p)<.6:
+                if abs(fi[i])<1e-3 and not dd[i].any():return E[i],W_[i],x,None
+                p=dik(np.array([.4*s,-.5,-1.]),x)
+            p=don(x,fi[i])@birim(p);return S[i]+x*l1[i]*c+p*l1[i]*math.sqrt(max(0,1-c*c)),w,x,p
+        for tur in range(9):
+            say=0;dfi=np.zeros(n);d2=np.zeros((n,3))
+            for i in range(n):
+                e,w,x,p=kur(i);h=birim(A[i]-W_[i]);elr=[2.4,2.2,1.6] if duz[i]>.3 else [2.8,3.2,2.4];ps=np.concatenate([S[i]+(e-S[i])*u1[:,None],e+(w-e)*u2[:,None],w+h*np.array([4,8,13 if duz[i]>.3 or not bagli else 9])[:,None]]);rs=np.array([4.3,4.2,4.1,4.]+[4.1,3.9,3.6,3.2,2.9,2.7]+elr)-np.array([1.6]*4+[1.]*6+[.4]*3)
+                v,nn=gir(i,ps,rs)
+                if v.max()<.25:continue
+                say+=1
+                if p is not None and np.linalg.norm(e-S[i]-x*((e-S[i])@x))>2.5:   # dirsek dönüşü
+                    ag=np.r_[u1,1-u2*.8];k=np.argmax(v[:10]*ag);tg=np.cross(x,p);y=np.linalg.norm(e-S[i]-x*((e-S[i])@x));z=nn[k]@tg
+                    if abs(z)<.2 and nn[k]@p<-.3:z=.5*(1 if tg@[s,0,0]>0 else -1)
+                    dfi[i]=np.clip(v[k]*ag[k]*z/y,-.22,.22)
+                if not bagli and not yerde[i]:
+                    k=4+np.argmax(v[4:]*np.r_[u2,1,1,1]);y=1. if k>9 else u2[k-4];d2[i]=nn[k]*min(v[k]*y,2.5)
+            if not say:break
+            degis=True;dfi=np.where(np.abs(yumusat(dfi,a.dongu))>np.abs(dfi)*.8,yumusat(dfi,a.dongu),dfi*.8);fi=np.clip(fi+dfi,-1.3,1.3);sm=yumusat(d2,a.dongu);dd=dd+np.where(np.linalg.norm(sm,axis=1)[:,None]>np.linalg.norm(d2,axis=1)[:,None]*.8,sm,d2*.8)
+        if n>4:
+            fi=yumusat(fi,a.dongu,.9);dd=yumusat(dd,a.dongu,.9)
+        if np.abs(fi).max()<.01 and np.abs(dd).max()<.1:continue
+        geri=lambda v:(float(v[2]),float(v[1]),float(v[0]))
+        for i in range(n):
+            e,w,_,_=kur(i);yeni[i]['el'+q]=geri(e);yeni[i]['wr'+q]=geri(w);yeni[i]['ha'+q]=geri(w+(A[i]-W_[i]))
+    return yeni if degis else None
+def coz(isk,a,JJ=None):
+    """-> Q [kare][kemik] (R,t), eller, ham eklemler"""
+    KK=kareler(a);JJ=JJ or [B.solve(k) for k in KK];n=len(KK);R=[{} for _ in KK];O=[{} for _ in KK];J0=isk.J;eld={}
+    P=parcalar(a,JJ)
+    for i,J in enumerate(JJ):
+        j=lambda k:V(J[k]);r,o=R[i],O[i];u1=birim(j('wai')-j('pel'));hx=j('hiL')-j('hiR');X=birim(dik(hx,u1));r['pel']=np.stack([X,u1,np.cross(X,u1)],1);o['pel']=j('pel')
+        u2=birim(j('nek')-j('wai'));X=birim(dik(j('shL')-j('shR'),u2));g=r['gov']=np.stack([X,u2,np.cross(X,u2)],1);o['gov']=o['bel']=j('wai');r['bel']=orta(r['pel'],g,.5)
+        hd=birim(j('ne2')-j('nek'));hf=birim(j('nos')-j('he1')-2.5*hd);r['kaf']=F(hd,hf);ch=j('nek')-3*u2;o['boy']=ch+u2*(J0['boy'][1]-137)+g[:,2]*J0['boy'][2];r['boy']=orta(g,r['kaf'],.5)
+        o['kaf']=o['boy']+r['boy']@(J0['kaf']-J0['boy'])
+    rest={'pel':np.array([0,89,0.]),'gov':np.array([0,109.16,0]),'bel':np.array([0,109.16,0]),'boy':J0['boy'],'kaf':J0['kaf']}
+    el_=getattr(a,'el',None) or {};kulplar=[]
+    for q in 'LR':
+        s=1 if q=='L' else -1;j=lambda i,k:V(JJ[i][k+q]);S=[j(i,'sh') for i in range(n)];E=[j(i,'el') for i in range(n)];W=[j(i,'wr') for i in range(n)];A=[j(i,'ha') for i in range(n)]
+        U=[birim(E[i]-S[i]) for i in range(n)];Fa=[birim(W[i]-E[i]) for i in range(n)];bk=[math.degrees(math.acos(np.clip(U[i]@Fa[i],-1,1))) for i in range(n)]
+        C=[birim(dik(Fa[i],U[i])) if bk[i]>1 else None for i in range(n)];D=[float(yum(6,17,b)) for b in bk]
+        def d0(i):
+            g=R[i]['gov'];d=-g[:,1];return birim(dik(cevir(d,U[i])@birim(g[:,2]-.25*s*g[:,0]),U[i])),math.acos(np.clip(d@U[i],-1,1))
+        C=tasi(C,D,d0)(U);ou=birim(J0['el'+q]-J0['sh'+q]);H=[np.cross(U[i],C[i]) for i in range(n)];rd=None
+        kls=G_kla(isk,q)
+        tau=[]
+        for i in range(n):
+            r,o,g=R[i],O[i],R[i]['gov'];r['ua2'+q]=F(U[i],C[i])@isk.R['ua'+q].T;Rs=cevir(g@ou,U[i])@g;d=Rs.T@r['ua2'+q];ax=ou;tau.append((Rs,math.atan2(np.array([d[2,1]-d[1,2],d[0,2]-d[2,0],d[1,0]-d[0,1]])@ax/2,np.clip((np.trace(d)-1)/2,-1,1))))
+        i0=int(np.argmin([math.acos(np.clip(U[i]@(R[i]['gov']@ou),-1,1)) for i in range(n)]));T=[t for _,t in tau]
+        for st in(1,-1):
+            for i in range(i0+st,n if st>0 else -1,st):T[i]+=2*math.pi*round((T[i-st]-T[i])/(2*math.pi))
+        for i in range(n):
+            r,o,g=R[i],O[i],R[i]['gov'];r['ua1'+q]=don(U[i],T[i]*.5)@tau[i][0];o['ua1'+q]=o['ua2'+q]=S[i]
+            ic=o['gov']+g@(kls-rest['gov']);k=cevir(g@(J0['sh'+q]-kls),S[i]-ic)@g;r['kla'+q]=orta(np.eye(3),cevir(g@ou,U[i]),.16)@k;o['kla'+q]=S[i]
+        # ---- el ----
+        hint=el_.get(q,el_.get('*'))
+        aday=[]
+        for i in range(n):
+            b={}
+            for a_,pc in enumerate(P[i]):
+                for b_,(f,c) in enumerate(pc):
+                    if f in(3,6) and len(c)==2 and .75<c[0][1]<2.3:
+                        x,y=V(c[0][0]),V(c[1][0]);d=yakin(A[i],x,y)
+                        if np.linalg.norm(y-x)>4 and d<2.6 and abs(birim(y-x)@Fa[i])<.86:b[a_,b_]=(d,birim(y-x))
+            aday.append(b)
+        say={};[say.setdefault(k,[]).append(v[0]) for b in aday for k,v in b.items()]
+        en=min(say,key=lambda k:(-len(say[k]),sum(say[k]))) if say else None   # el hareket boyunca aynı parçayı tutar
+        tut=[b[en][1] if en in b else None for b in aday]
+        kablo=sum(any(f==3 and len(c)==2 and c[0][1]<=.75 and min(np.linalg.norm(V(p)-A[i]) for p,_ in c)<1.2 for pc in P[i] for f,c in pc) for i in range(n))>n*.6 and not any(t is not None for t in tut)
+        if kablo and hint is None:hint='notr'
+        kulp=[]
+        kav=sum(t is not None for t in tut)>n*.5 or hint in('alt','ust','notr','kavra');duz=[float(B.pr(s,KK[i].get('duz',0)) or 0) for i in range(n)];eld[q]=0 if kav else 2 if max(duz)>.5 else 1
+        if hint=='gevsek':eld[q]=1;kav=False
+        rf=isk.R['fa'+q];mr=(1 if q=='L' else -1);son=None
+        RH=[F(Fa[i],np.cross(H[i],Fa[i]))@rf.T for i in range(n)];bur=[]
+        if kav and any(t is not None for t in tut):   # barın görünmediği karede eksen en yakın kareden ön kolla taşınır
+            dolu=[i for i in range(n) if tut[i] is not None]
+            for i in range(n):
+                if tut[i] is None:k=min(dolu,key=lambda v:abs(v-i));tut[i]=RH[i]@RH[k].T@tut[k]
+        for i in range(n):
+            r,o=R[i],O[i];h=H[i];cf=birim(np.cross(h,Fa[i]));Rh=RH[i];m=h*mr;y=birim(A[i]-W[i]);o['fa1'+q]=o['fa2'+q]=E[i]
+            sig=lambda v:math.degrees(math.atan2(v@cf,v@m))
+            yo=Rh@isk.R['el'+q]   # doğal: ön kolla birlikte
+            if kav:
+                ax=tut[i]
+                if ax is None:   # kulp ekseni avuç yönünden
+                    sg=math.radians({'alt':80,'ust':-80}.get(hint,0));nn=cf*math.sin(sg)+m*math.cos(sg);rr=np.cross(nn,y)*s
+                else:rr=ax
+                yy=birim(dik(y,rr)*1.0+0*y);nn=np.cross(yy,rr)*s;a1=sig(birim(dik(nn,Fa[i])))
+                if son is not None:cev=nn@son<0
+                elif abs(a1)>62:cev=(a1>0)!=(hint=='alt')
+                else:cev=False
+                if son is None and 118>=abs(a1)>62 and False:pass
+                if son is None and abs(a1)<=62:cev=False
+                if son is None and abs(a1)>=118:cev=True
+                if cev:nn,rr=-nn,-rr
+                rr=np.cross(nn,yy)*s;son=nn;M=np.stack([yy,nn,rr],1);kulp.append((A[i]-rr*5.6,A[i]+rr*5.6,1.35,1.35))
+            else:
+                Q=Rh@don(isk.J['wr'+q]-isk.J['el'+q],0)@isk.R['el'+q];M=cevir(Fa[i],y)@Q
+                if hint in('alt','ust','notr') or isinstance(hint,(int,float)):
+                    sg=math.radians({'alt':80,'ust':-80,'notr':0}.get(hint,hint));nn=birim(dik(cf*math.sin(sg)+m*math.cos(sg),y));M=np.stack([y,nn,np.cross(nn,y)*s],1)
+                if duz[i]>0:
+                    z=birim(V(B.pr(s,KK[i].get('elyon',(0,-1,0)))));yy=birim(dik(y if duz[i]>.98 else y,z));nn=z;M2=np.stack([yy,nn,np.cross(nn,yy)*s],1);M=orta(M,M2,duz[i])
+            Re=M@isk.R['el'+q].T;r['el'+q]=Re;o['el'+q]=(A[i],isk.R['gc'+q]) if kav else W[i]
+            w=quat(Re@Rh.T);bur.append(2*math.atan2(w[1:]@Fa[i],w[0]))   # elin ön kol ekseni çevresindeki burulması
+        bur=[(b+math.pi)%(2*math.pi)-math.pi for b in bur];i0=int(np.argmin(np.abs(bur)))
+        for st in(1,-1):
+            for i in range(i0+st,n if st>0 else -1,st):bur[i]+=2*math.pi*round((bur[i-st]-bur[i])/(2*math.pi))
+        for i in range(n):R[i]['fa1'+q]=don(Fa[i],bur[i]*.25)@RH[i];R[i]['fa2'+q]=don(Fa[i],bur[i]*.72)@RH[i]
+        if kablo and kav:kulplar.append((0,0,kulp))
+        for k in('ua1','ua2'):rest[k+q]=J0['sh'+q]
+        rest['kla'+q]=J0['sh'+q];rest['fa1'+q]=rest['fa2'+q]=J0['el'+q];rest['el'+q]=J0['wr'+q]
+        # ---- bacak ----
+        H_=[j(i,'hi') for i in range(n)];K=[j(i,'kn') for i in range(n)];A=[j(i,'an') for i in range(n)];U=[birim(K[i]-H_[i]) for i in range(n)];Vs=[birim(A[i]-K[i]) for i in range(n)];bk=[math.degrees(math.acos(np.clip(U[i]@Vs[i],-1,1))) for i in range(n)]
+        C=[birim(-dik(Vs[i],U[i])) if bk[i]>1 else None for i in range(n)];D=[float(yum(8,22,b)) for b in bk]
+        def e0(i):
+            g=R[i]['pel'];d=-g[:,1];return birim(dik(cevir(d,U[i])@birim(g[:,2]+.1*s*g[:,0]),U[i])),math.acos(np.clip(d@U[i],-1,1))
+        C=tasi(C,D,e0)(U);ou=birim(J0['kn'+q]-J0['hi'+q]);tau=[]
+        for i in range(n):
+            r,g=R[i],R[i]['pel'];r['th2'+q]=F(U[i],C[i])@isk.R['th'+q].T;Rs=cevir(g@ou,U[i])@g;d=Rs.T@r['th2'+q];tau.append((Rs,math.atan2(np.array([d[2,1]-d[1,2],d[0,2]-d[2,0],d[1,0]-d[0,1]])@ou/2,np.clip((np.trace(d)-1)/2,-1,1))))
+        T=[t for _,t in tau]
+        for i in range(1,n):T[i]+=2*math.pi*round((T[i-1]-T[i])/(2*math.pi))
+        for i in range(n):
+            r,o=R[i],O[i];r['th1'+q]=don(U[i],T[i]*.5)@tau[i][0];o['th1'+q]=o['th2'+q]=H_[i];h=np.cross(U[i],C[i]);r['sh'+q]=F(Vs[i],np.cross(h,Vs[i]))@isk.R['sh'+q].T;o['sh'+q]=K[i]
+            fd=birim(j(i,'to')-j(i,'hl'));cf=birim(np.cross(h,Vs[i]));up=dik(-Vs[i],fd);up=-up if fd@Vs[i]>0 and up@cf<0 else up;up=up+dik(cf,fd)*(1-float(yum(.12,.4,np.linalg.norm(up))));ft=F(birim(dik(up,fd)),fd)@isk.R['ft'+q].T;r['ft'+q]=ft;o['ft'+q]=A[i]
+            tp=o['tp'+q]=A[i]+ft@(J0['tp'+q]-J0['an'+q]);pit=math.asin(np.clip(-fd[1],-1,1));ayak=KK[i].get('foot') is not None and B.pr(s,KK[i].get('foot')) is not None and B.pr(s,KK[i].get('leg')) is None
+            x=birim(np.cross(ft[:,1],ft[:,2]));w=(.95 if ayak else .2)*float(yum(.15,.4,pit))*min(pit,1.05);r['tp'+q]=don(ft[:,0],-w)@ft
+        rest['th1'+q]=rest['th2'+q]=J0['hi'+q];rest['sh'+q]=J0['kn'+q];rest['ft'+q]=J0['an'+q];rest['tp'+q]=J0['tp'+q]
+    out=[]
+    for i in range(n):
+        f=[]
+        for k in KEM:
+            r,o,o0=R[i][k],O[i][k],rest[k]
+            if isinstance(o,tuple):o,o0=o
+            f.append((r,o-r@o0))
+        out.append(f)
+    return out,eld,JJ,P,kulplar
+def G_kla(isk,q):s=1 if q=='L' else -1;return np.array([2.2*s,137.6,0.])
+# ---------- ekipman ----------
+def yonler():
+    o=set()
+    for i in range(-3,4):
+        for j in range(-3,4):
+            for k in range(-3,4):
+                if max(abs(i),abs(j),abs(k))==3 and (i%3==0)+(j%3==0)+(k%3==0)>=1:
+                    v=np.array([i,j,k],float);o.add(tuple((v/np.linalg.norm(v)).round(6)))
+    return np.array(sorted(o))
+YON=yonler()
+def kabuk(P,r):
+    """kürelerin dışbükey zarfı -> tepe, normal, üçgen"""
+    from scipy.spatial import ConvexHull
+    pts=[];nr=[]
+    halka=len(P)>=20
+    if halka:   # disk ya da silindir: eksene göre yön
+        c=P.mean(0);_,_,vt=np.linalg.svd(P-c);ax=vt[2] if np.linalg.svd(P-c,compute_uv=False)[2]<.05 else None
+        if ax is None:
+            d=P[len(P)//2:].mean(0)-P[:len(P)//2].mean(0);ax=birim(d)
+        for p,q in zip(P,r):
+            e=p-c;e=birim(e-ax*(e@ax))
+            for t in(-90,-50,-20,0,20,50,90):t=math.radians(t);v=e*math.cos(t)+ax*math.sin(t);pts.append(p+v*q);nr.append(v)
+    else:
+        c=P.mean(0);_,_,vt=np.linalg.svd(P-c,full_matrices=True)
+        # kutu kenarlarına uyan eksenler
+        E=[];
+        for i in range(len(P)):
+            for j in range(i+1,len(P)):E.append(P[j]-P[i])
+        E=sorted(E,key=np.linalg.norm);ax=[birim(E[0])]
+        for e in E:
+            v=birim(e)
+            if len(ax)==1 and abs(v@ax[0])<.02:ax.append(v)
+        if len(ax)==1:ax.append(birim(np.cross(ax[0],[0,1,0] if abs(ax[0][1])<.9 else [1,0,0])))
+        ax.append(np.cross(*ax));M=np.array(ax);nx=YON@M
+        # zarfın düz yüzlerinin normalleri de eklenir
+        if len(P)>=4:
+            try:
+                h=ConvexHull(P+np.random.RandomState(1).normal(0,1e-4,P.shape));nx=np.concatenate([nx,h.equations[:,:3]])
+            except Exception:pass
+        for p,q in zip(P,r):
+            for v in nx:pts.append(p+v*q);nr.append(v)
+    pts,nr=np.array(pts),np.array(nr);h=ConvexHull(pts,qhull_options='QJ Pp' if False else 'Qt');T=h.simplices.copy();f=np.cross(pts[T[:,1]]-pts[T[:,0]],pts[T[:,2]]-pts[T[:,0]]);ters=(f*h.equations[:,:3]).sum(1)<0;T[ters]=T[ters][:,[0,2,1]]
+    u=np.unique(T);y=np.full(len(pts),-1);y[u]=range(len(u));return pts[u],nr[u],y[T]
+def oturt(A,B_):
+    """A noktalarını B'ye götüren katı dönüş; kalan hata"""
+    a,b=A.mean(0),B_.mean(0);U,_,Vt=np.linalg.svd((A-a).T@(B_-b));d=np.sign(np.linalg.det(Vt.T@U.T)) or 1;R=Vt.T@np.diag([1,1,d])@U.T;t=b-R@a;return R,t,np.abs((A@R.T+t)-B_).max()
+# malzeme: 0 metal, 1 lastik (plaka, dambıl), 2 döşeme/kutu, 3 kablo, 4 duvar
+def ekipman(P,sekil):
+    """-> [(tür, malzeme, veri)], tür 0 çubuk/küre: kare başına (a,b,r); tür 1 katı parça: (şekil no, kare başına R,t)"""
+    o=[];m=len(P[0])
+    for k in range(m):
+        for g in range(len(P[0][k])):
+            f,c=P[0][k][g];H=[np.array([V(p) for p,_ in P[i][k][g][1]]) for i in range(len(P))];r=np.array([x for _,x in c],float)
+            if f==5:continue
+            if len(c)<=2:
+                mal=3 if f==6 or f==3 and r.max()<.75 else 0 if f==3 else 1;o.append((0,mal,[(h[0],h[-1],r[0],r[-1]) for h in H]));continue
+            if len(c)>=20:   # disk ya da silindir: ortak şekil, yalnız ekseni döner
+                m2=len(c)//2;ik=np.linalg.svd(H[0]-H[0].mean(0),compute_uv=False)[2]>.05;X=[];ax0=None
+                for h in H:
+                    ax=birim(h[m2:].mean(0)-h[:m2].mean(0)) if ik else birim(np.cross(h[len(c)//4]-h[0],h[m2]-h[0]))
+                    if ax0 is None:R=cevir([0,0,1.],ax)
+                    else:R=cevir(ax0,ax)@R
+                    ax0=ax;X.append((R,h.mean(0)))
+                an=('disk',ik,round(float(np.linalg.norm(H[0][0]-H[0][:m2 if ik else None].mean(0))),1),round(float(np.linalg.norm(H[0][m2:].mean(0)-H[0][:m2].mean(0))),1) if ik else 0,round(float(r[0]),1))
+                if an not in sekil:sekil[an]=(len(sekil),(H[0]-X[0][1])@X[0][0],r)
+                o.append((1,1,sekil[an][0],X));continue
+            A=H[0]-H[0].mean(0);X=[oturt(A,h) for h in H]
+            if max(x[2] for x in X)>.35:print('   esneyen parça',max(x[2] for x in X).round(1),len(c))
+            mal=1 if len(c)>=20 else 4 if np.ptp(H[0][:,1])>90 and len(c)==4 else 2;an=(tuple(A.round(1).ravel()),tuple(r.round(2)))
+            if an not in sekil:sekil[an]=(len(sekil),A,r)
+            o.append((1,mal,sekil[an][0],[(x[0],x[1]) for x in X]))
+    return o
+
+def adim(Q):
+    """ardışık iki kare arasında en çok dönen kemiğin açısı"""
+    A=np.array([[r for r,_ in f] for f in Q]);t=np.einsum('ikab,ikab->ik',A[:-1],A[1:]);return math.degrees(np.arccos(np.clip((t-1)/2,-1,1)).max()) if len(Q)>1 else 0
+def cozsik(isk,a,en=16,ust=96):
+    """çizici kareler arasını düz geçtiği için kareleri dönüş küçülene dek sıklaştırır"""
+    o=coz(isk,a)
+    while (g:=adim(o[0]))>en and a.n<ust:a.n=min(ust,math.ceil(a.n*(2 if g>en*1.5 else 1.5)));o=coz(isk,a)
+    Y=ayir(isk,a,o[2],o[0]) if not getattr(a,'serbest',False) else None
+    return coz(isk,a,Y) if Y else o

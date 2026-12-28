@@ -1,0 +1,435 @@
+Squat|Barbell Back Squat|onbacak|kalca,arkabacak,bel|Halter|tekrar|squat()
+Barı sırtının üst kısmına yerleştir, ayaklar omuz genişliğinde, parmak uçları hafif dışa baksın. / Derin nefes al, karnını sık. / Kalçanı geriye ve aşağıya indir, dizlerin ayak uçlarınla aynı yöne gitsin. / Uyluğun en az yere paralel olunca tüm ayağınla iterek kalk.
+! Dizlerin içe çökmesin, topukların kalkmasın, belin yuvarlanmasın.
+Ön squat|Barbell Front Squat|onbacak|kalca,karin|Halter|tekrar|squat('onbar')
+Barı ön omuzlarına yerleştir, dirseklerini yukarı kaldır. / Gövdeni dik tut, karnını sık. / Dizlerini öne ve dışa vererek otur. / Dirseklerin yukarıda kalarak kalk.
+! Dirseklerin düşerse bar öne kayar.
+Goblet squat|Goblet Squat|onbacak|kalca,karin|Dambıl|tekrar|squat('goblet')
+Dambılı dik tutup göğsüne yasla. / Ayaklar omuz genişliğinde olsun. / Dirseklerin dizlerinin arasına inecek kadar otur. / Topuklarını yere basarak kalk.
+! Squat'ı öğrenmek için en iyi başlangıçtır. Gövden öne kapanmasın.
+Dar duruş squat|Narrow Stance Squat|onbacak|kalca|Halter|tekrar|squat('bar',w=8,torso=32)
+Barı sırtına al, ayaklarını kalça genişliğinden biraz dar koy. / Karnını sık. / Kontrollü otur. / Tüm ayağınla iterek kalk.
+! Topukların kalkıyorsa ayaklarını biraz aç.
+Geniş duruş squat|Wide Stance Squat|onbacak|icbacak,kalca|Halter|tekrar|squat('bar',w=30,tout=30,d=54)
+Ayaklarını omuzdan geniş aç, parmak uçlarını 30 derece dışa çevir. / Karnını sık, göğsünü yukarıda tut. / Dizlerini dışa iterek otur. / Kalçanı sıkarak kalk.
+! Dizlerin ayak uçlarının yönünü takip etsin.
+Sumo dambıl squat|Dumbbell Plie Squat|icbacak|onbacak,kalca|Dambıl|tekrar|squat('sumo',w=34,tout=35,d=54,torso=20)
+Ayaklarını geniş aç, parmak uçların dışa baksın. / Dambılı iki elinle önünde tut. / Dizlerini dışa vererek in. / Kalçanı sıkarak kalk.
+! Öne eğilme, gövden dik insin.
+Dambıl squat|Dumbbell Squat|onbacak|kalca|Dambıl|tekrar|squat('db')
+Dambılları yanlarında tut, ayaklar omuz genişliğinde olsun. / Göğsünü yukarıda tut. / Kalçanı geriye vererek otur. / Topuklarınla iterek kalk.
+! Dambılları öne sallama.
+Vücut ağırlığı squat|Bodyweight Squat|onbacak|kalca|Vücut ağırlığı|tekrar|squat('none')
+Ayaklarını omuz genişliğinde aç. / Kollarını öne uzatırken kalçanı geriye ver. / Uylukların yere paralel olana kadar in. / Tüm ayağınla iterek kalk.
+! Dizlerin içe düşmesin.
+Sıçramalı squat|Jump Squat|onbacak|kalca,baldir|Vücut ağırlığı|tekrar|squat('none',zipla=True)
+Omuz genişliğinde dur, squat yap. / Yeri güçlü iterek yukarı sıçra. / Ayak ucundan topuğa yumuşak in. / Dizlerini bükerek darbeyi karşıla.
+! Diz ağrın varsa yapma.
+Smith squat|Smith Machine Squat|onbacak|kalca|Smith|tekrar|squat('smith')
+Barı sırtının üst kısmına al, ayaklarını biraz öne koy. / Kilidi aç, karnını sık. / Uylukların yere paralel olana kadar in. / İterek kalk.
+! Emniyet pimlerini en alt noktana göre ayarla.
+Kutu squat|Barbell Box Squat|onbacak|kalca,arkabacak|Halter|tekrar|squat('bar',kutu=True,d=52)
+Arkana diz hizasında sağlam bir kutu ya da sehpa koy. / Barı sırtına al, kalçanı geriye ver. / Kutuya yumuşakça otur, karnını gevşetme. / Tüm ayağınla iterek kalk.
+! Kutuya kendini bırakma, omurgan darbe alır.
+Baş üstü squat|Overhead Squat|onbacak|omuz,karin|Halter|tekrar|squat('ust')
+Barı geniş tutuşla başının üstünde sabitle. / Kollarını kilitli, karnını sıkı tut. / Bar ayak ortanın üstünde kalacak şekilde otur. / Aynı hatta kalk.
+! Omuz ve ayak bileği hareketliliği ister, önce sopayla öğren.
+Zercher squat|Zercher Squat|onbacak|kalca,karin|Halter|tekrar|squat('zer')
+Barı dirseklerinin iç kıvrımında taşı. / Ellerini göğsünün önünde birleştir. / Dik gövdeyle otur. / Topuklarınla iterek kalk.
+! Bara ped sar, kollarını acıtabilir.
+Lastikle squat|Band Squat|onbacak|kalca|Direnç lastiği|tekrar|squat('band')
+Lastiğe iki ayağınla bas, uçlarını omuz hizasında tut. / Karnını sık. / Kalçanı geriye vererek otur. / Lastiğe karşı kalk.
+! Lastik ayağının ortasında dursun.
+Kettlebell goblet squat|Kettlebell Goblet Squat|onbacak|kalca,karin|Kettlebell|tekrar|squat('kbg')
+Kettlebelli iki elinle göğsünün önünde tut. / Ayaklarını omuz genişliğinde aç. / Gövden dik, derin otur. / Topuklarınla iterek kalk.
+! Ağırlığı göğsünden uzaklaştırma.
+Hack squat|Machine Hack Squat|onbacak|kalca|Makine|tekrar|hack()
+Sırtını ve omuzlarını yastığa yasla, ayaklarını platforma omuz genişliğinde koy. / Kilidi aç, karnını sık. / Uylukların platforma paralel olana kadar in. / Tüm ayağınla it.
+! Belini yastıktan ayırma, dizleri sertçe kilitleme.
+Dar hack squat|Narrow Hack Squat|onbacak|kalca|Makine|tekrar|hack(6)
+Ayaklarını platformda birbirine yakın koy. / Sırtını yasla, kilidi aç. / Yavaşça in. / Tüm ayağınla it.
+! Dizlerin birbirine çarpmasın.
+Leg press|Leg Press|onbacak|kalca,arkabacak|Makine|tekrar|legpress()
+Sırtını ve kalçanı koltuğa tamamen yasla, ayaklarını omuz genişliğinde koy. / Platformu it ve kilidi aç. / Dizlerin yaklaşık 90 derece olana kadar indir. / Tüm ayağınla it.
+! Kalçan koltuktan kalkıyorsa fazla iniyorsun. Dizlerini sertçe kilitleme.
+Dar leg press|Narrow Leg Press|onbacak|kalca|Makine|tekrar|legpress(6)
+Ayaklarını platformda birbirine yakın koy. / Kilidi aç. / Kontrollü indir. / İterek uzat.
+! Topuklarını platformdan kaldırma.
+Tek bacak leg press|Single Leg Press|onbacak|kalca,arkabacak|Makine|tekrar|legpress(12,tek=True)
+Sırtını ve kalçanı koltuğa yasla, bir ayağını platformun ortasına koy. / Diğer ayağını yerde tut. / Kontrollü indir. / Tüm ayağınla it, sonra taraf değiştir.
+! Kalçan bir yana dönmesin, iki bacağın yarısından daha hafif başla.
+Leg extension|Leg Extension|onbacak||Makine|tekrar|legext()
+Dizlerin makinenin dönme noktasıyla hizalı olacak şekilde otur. / Yastık ayak bileğinin hemen üstünde olsun. / Bacaklarını uzat, üstte bir saniye sık. / Yavaşça indir.
+! Ağırlığı savurma.
+Tek bacak extension|One Leg Extension|onbacak||Makine|tekrar|legext(True)
+Makineye otur, tek bacağını yastığın altına koy. / Bacağını uzat. / Üstte sık. / Yavaşça indir, sonra taraf değiştir.
+! İki bacakta da aynı kiloyu kullan.
+Sissy squat|Sissy Squat|onbacak|karin|Vücut ağırlığı|tekrar|sissy()
+Sağlam bir yere tutunarak ayakta dur. / Topuklarını kaldır, dizlerini öne verirken gövdeni geriye yatır. / Dizden omza düz çizgi kalsın. / Ön bacağını sıkarak kalk.
+! Dizlere çok yük bindirir, ağrı varsa yapma.
+Duvarda oturuş|Wall Sit|onbacak|kalca|Vücut ağırlığı|sn|duvarotur()
+Sırtını duvara yasla. / Dizlerin 90 derece olana kadar aşağı kay. / Ağırlığını topuklarına ver. / Süre dolana kadar bekle.
+! Ellerini uyluklarına bastırma.
+Pistol squat|Pistol Squat|onbacak|kalca,karin|Vücut ağırlığı|tekrar|pistol()
+Tek ayağının üstünde dur, diğer bacağını öne uzat. / Kollarını denge için öne uzat. / Topuğun yerdeyken derin otur. / Yeri iterek kalk.
+! Önce bir yere tutunarak ya da kutuya oturarak öğren.
+Lunge|Dumbbell Lunge|onbacak|kalca,arkabacak|Dambıl|tekrar|lunge('db')
+Dambılları yanlarında tut, dik dur. / Bir adım öne çık. / Arka dizin yere yaklaşana kadar dik in. / Öndeki ayağınla iterek geri dön.
+! Ön dizin içe düşmesin, topuğun yerde kalsın.
+Halter lunge|Barbell Lunge|onbacak|kalca,arkabacak|Halter|tekrar|lunge('bar')
+Barı sırtının üst kısmına al. / Bir adım öne çık. / İki dizin de 90 dereceye gelene kadar in. / Ön ayağınla iterek dön.
+! Adımın çok kısaysa dizine, çok uzunsa kasığına yük biner.
+Geri lunge|Dumbbell Reverse Lunge|onbacak|kalca,arkabacak|Dambıl|tekrar|lunge('db','arka')
+Dambılları tut, dik dur. / Bir adım geriye at. / Arka dizin yere yaklaşana kadar in. / Ön topuğunla iterek kalk.
+! Diz için öne lunge'dan genelde daha rahattır.
+Halter geri lunge|Barbell Reverse Lunge|onbacak|kalca,arkabacak|Halter|tekrar|lunge('bar','arka')
+Barı sırtına al, karnını sık. / Bir adım geriye at. / Kontrollü in. / Ön ayağınla iterek kalk.
+! Dengeni bulmadan kilo artırma.
+Yürüyerek lunge|Walking Lunge|onbacak|kalca,arkabacak|Dambıl|tekrar|lunge('db','yuru')
+Dambılları yanlarında tut. / Öne adım at ve in. / Kalkarken arka ayağını öne taşı. / Aynı şekilde yürümeye devam et.
+! Gövden dik, adımların eşit olsun.
+Split squat|Split Squat|onbacak|kalca|Vücut ağırlığı|tekrar|lunge('none','sabit')
+Bir ayağın önde, biri geride dur. / Ayaklarını yerinden oynatma. / Arka dizin yere yaklaşana kadar dik in. / Ön ayağınla iterek kalk.
+! Ağırlığın çoğu ön bacakta olsun.
+Bulgar split squat|Bulgarian Split Squat|onbacak|kalca,arkabacak|Dambıl|tekrar|lunge('db','bulgar')
+Arka ayağının üstünü sehpaya koy, diğeri önde olsun. / Dambılları yanlarında tut. / Ön uyluğun yere paralel olana kadar in. / Ön topuğunla iterek kalk.
+! Ön ayağın çok yakınsa dizin zorlanır, biraz ileri al.
+Yana lunge|Lateral Lunge|icbacak|onbacak,kalca|Vücut ağırlığı|tekrar|yanlunge()
+Ayaklarını geniş aç, parmak uçların öne baksın. / Bir yana doğru kalçanı geriye vererek in. / Diğer bacağın düz kalsın. / İterek ortaya dön, taraf değiştir.
+! Topuğun yerden kalkmasın.
+Çapraz geri lunge|Curtsy Lunge|kalca|onbacak,icbacak|Vücut ağırlığı|tekrar|on(capraz())
+Ayakların kalça genişliğinde dik dur. / Bir ayağını çapraz olarak diğerinin arkasına at. / Öndeki dizin parmak uçlarınla aynı yöne bakarken in. / Öndeki topuğunla iterek kalk.
+! Dizin içe dönmesin, adımı küçük başlat.
+Halter yana squat|Barbell Side Squat|icbacak|onbacak,kalca|Halter|tekrar|yanlunge('bar')
+Barı sırtına al, ayaklarını geniş aç. / Bir yana doğru otur. / Diğer bacağın düz kalsın. / Ortaya dön.
+! Boş barla öğren.
+Step up|Dumbbell Step Up|onbacak|kalca,arkabacak|Dambıl|tekrar|stepup('db')
+Diz hizasında ya da biraz altında sağlam bir kutu seç. / Bir ayağını tamamen kutuya koy. / Üstteki bacağınla iterek çık. / Yavaşça in.
+! Alttaki ayağınla sıçrayarak yardım etme.
+Halter step up|Barbell Step Up|onbacak|kalca,arkabacak|Halter|tekrar|stepup('bar')
+Barı sırtına al, bir ayağını kutuya koy. / Karnını sık. / Üstteki bacağınla çık. / Kontrollü in.
+! Kutunun kaymadığından emin ol.
+İç bacak makinesi|Hip Adduction Machine|icbacak||Makine|tekrar|acma(False)
+Makineye otur, yastıklar dizlerinin iç yüzünde olsun. / Sırtını yasla. / Bacaklarını birbirine yaklaştır ve sık. / Yavaşça aç.
+! Başlangıç açıklığını kasığını zorlamayacak kadar ayarla.
+Kablo iç bacak|Cable Hip Adduction|icbacak||Kablo|tekrar|ayaklateral('ic')
+Makaraya yan dur, makaraya yakın ayak bileğine kayış tak. / Bir yere tutun, dik dur. / Bacağını diğerinin önünden içeri çek. / Yavaşça geri bırak.
+! Gövdeni yana eğme.
+Deadlift|Conventional Deadlift|kalca|arkabacak,onbacak,bel,sirt|Halter|tekrar|deadlift()
+Bar ayağının ortasının üstünde, ayaklar kalça genişliğinde olsun. / Kalçadan eğilip barı dizlerinin dışından tut, sırtını düzleştir. / Karnını sık, yeri ayaklarınla iterek kalk; bar bacaklarına yakın gitsin. / Dik dur, sonra kalçanı geriye vererek indir.
+! Belin yuvarlanıyorsa kilo fazladır. Barı çekerken sarsma.
+Sumo deadlift|Sumo Deadlift|kalca|onbacak,icbacak,arkabacak,bel|Halter|tekrar|deadlift(sumo=True)
+Ayaklarını geniş aç, parmak uçların dışa baksın. / Barı bacaklarının arasından tut. / Dizlerini dışa iterek ve göğsünü kaldırarak kalk. / Kontrollü indir.
+! Dizlerin içe çökmesin.
+Trap bar deadlift|Trap Bar Deadlift|onbacak|kalca,arkabacak,bel,trapez|Halter|tekrar|deadlift(trap=True)
+Trap barın ortasında dur, tutamakları tut. / Göğsünü kaldır, sırtını düz tut. / Yeri iterek kalk. / Kontrollü indir.
+! Yeni başlayanlar için beli daha az zorlar ama sırt yine düz kalmalı.
+Rack pull|Rack Pull|bel|kalca,trapez,sirt|Halter|tekrar|deadlift(rack=True)
+Barı diz hizasındaki pimlere koy. / Sırtını düz tutarak barı kavra. / Kalçanı öne iterek doğrul. / Kontrollü indir.
+! Üstte geriye yaslanma.
+Smith deadlift|Smith Machine Deadlift|kalca|arkabacak,onbacak,bel|Smith|tekrar|deadlift('smith')
+Bar kaval kemiğine yakın olsun. / Kalçadan eğil, sırtını düz tut. / Yeri iterek kalk. / Yavaşça indir.
+! Bar sabit yolda gittiği için ayak yerini iyi ayarla.
+Dambıl deadlift|Dumbbell Deadlift|kalca|arkabacak,onbacak,bel|Dambıl|tekrar|deadlift('db')
+Dambılları uyluklarının önünde tut. / Kalçanı geriye ver, dizlerini bük. / Dambılları kaval kemiğine yakın indir. / Topuklarınla iterek kalk.
+! Omuzların öne yuvarlanmasın.
+Kettlebell deadlift|Kettlebell Deadlift|kalca|arkabacak,onbacak,bel|Kettlebell|tekrar|on(deadlift('kb'))
+Kettlebell ayaklarının arasında olsun. / Kalçanı geriye ver, sırtını düz tut. / Kulpu iki elinle tut ve kalk. / Aynı yere indir.
+! Deadlift'i öğrenmek için iyi bir başlangıçtır.
+Romanian deadlift|Romanian Deadlift|arkabacak|kalca,bel|Halter|tekrar|rdl()
+Barı uyluklarının önünde tut, dizler hafif bükük olsun. / Kalçanı geriye it, bar bacaklarına yakın insin. / Arka bacağın gerilince dur. / Kalçanı öne iterek doğrul.
+! Dizlerini her tekrarda daha fazla bükme, belini yuvarlama.
+Dambıl Romanian deadlift|Dumbbell Romanian Deadlift|arkabacak|kalca,bel|Dambıl|tekrar|rdl('db')
+Dambılları uyluklarının önünde tut. / Dizler hafif bükük, kalçanı geriye it. / Dambılları bacaklarına yakın indir. / Kalçanı sıkarak doğrul.
+! Dambıllar öne kaçarsa bel zorlanır.
+Smith Romanian deadlift|Smith Machine Romanian Deadlift|arkabacak|kalca,bel|Smith|tekrar|rdl('smith')
+Barı uyluk hizasından al. / Kalçanı geriye iterek in. / Arka bacağın gerilince dur. / Kalçanı öne iterek kalk.
+! Ayaklarını barın tam altına koy.
+Düz bacak deadlift|Stiff Legged Deadlift|arkabacak|kalca,bel|Halter|tekrar|rdl(duz=True)
+Barı uyluklarının önünde tut, dizlerini çok hafif bük. / Diz açını değiştirmeden kalçandan öne eğil. / Barı bacaklarına yakın, sırtın düz kaldığı yere kadar indir. / Kalçanı öne iterek kalk.
+! Sırtın yuvarlanıyorsa daha az in.
+Tek bacak Romanian deadlift|Single Leg Romanian Deadlift|arkabacak|kalca,karin|Dambıl|tekrar|tekrdl()
+Tek ayağının üstünde dur, dizin hafif bükük olsun. / Kalçadan eğilirken diğer bacağını geriye uzat. / Gövden ve bacağın düz bir çizgi olsun. / Kalçanı sıkarak doğrul.
+! Kalçan yana açılmasın.
+Leg curl|Lying Leg Curl|arkabacak|baldir|Makine|tekrar|legcurl()
+Makineye yüzüstü uzan, dizlerin sehpanın kenarından taşsın. / Yastık ayak bileğinin hemen üstünde olsun. / Topuklarını kalçana doğru çek. / Yavaşça indir.
+! Kalçanı kaldırma.
+Oturarak leg curl|Seated Leg Curl|arkabacak|baldir|Makine|tekrar|legcurl('otur')
+Dizlerin dönme noktasıyla hizalı otur, üst yastığı uyluğuna sabitle. / Bacakların uzunken başla. / Topuklarını altına doğru çek. / Yavaşça uzat.
+! Sırtını koltuktan ayırma.
+Ayakta leg curl|Standing Leg Curl|arkabacak|baldir|Makine|tekrar|legcurl('ayak')
+Makineye yaslan, yastık ayak bileğinin arkasında olsun. / Uyluğunu sabit tut. / Topuğunu kalçana doğru çek. / Yavaşça indir.
+! Kalçanı geriye itme.
+Nordic curl|Nordic Hamstring Curl|arkabacak|kalca|Vücut ağırlığı|tekrar|nordik()
+Dizlerinin üstünde dur, ayak bileklerin sabitlensin. / Dizden omza düz çizgiyi koru. / Vücudunu olabildiğince yavaş öne indir. / Ellerinle yeri iterek geri dön.
+! Çok zorludur, az tekrarla başla, dizinin altına minder koy.
+Kablo pull through|Cable Pull Through|kalca|arkabacak,bel|Kablo|tekrar|pullthrough()
+Alt makaraya sırtını dön, ipi bacaklarının arasından tut. / Kalçanı geriye it, sırtın düz kalsın. / Kalçanı öne iterek doğrul. / Kalçanı bir saniye sık.
+! İpi kollarınla çekme.
+Hip thrust|Barbell Hip Thrust|kalca|arkabacak|Halter|tekrar|thrust()
+Kürek kemiklerinin altını sehpanın kenarına yasla, bar kalçanın kıvrımında olsun. / Ayaklar omuz genişliğinde, üstte kaval kemiğin yere dik kalsın. / Topuklarınla iterek kalçanı kaldır. / Üstte bir saniye sık, yavaşça indir.
+! Çenen hafif içeride, belin sabit kalsın. Bara ped sar.
+Makinede hip thrust|Machine Hip Thrust|kalca|arkabacak|Makine|tekrar|thrust('mak')
+Sırtını yastığa yasla, pedi kalça kemiklerinin üstüne getir. / Ayaklarını omuz genişliğinde yere bas. / Topuklarınla iterek kalçanı kaldır, tepede sık. / Yavaşça indir.
+! Belini kavislendirme, çeneni hafif göğsüne çek.
+Tek bacak hip thrust|Single Leg Hip Thrust|kalca|arkabacak|Vücut ağırlığı|tekrar|thrust('none',True,tek=True)
+Sırtını sehpaya yasla, bir ayağını yere koy. / Diğer bacağını havaya uzat. / Yerdeki topuğunla iterek kalçanı kaldır. / Yavaşça in.
+! Kalçan bir yana düşmesin.
+Glute bridge|Glute Bridge|kalca|arkabacak|Vücut ağırlığı|tekrar|thrust('none',False)
+Sırtüstü uzan, dizlerini bük, topukların kalçana yakın olsun. / Karnını sık. / Kalçanı dizden omza düz çizgi olana kadar kaldır. / Üstte sık, yavaşça indir.
+! Belini bükerek yükselme.
+Tek bacak glute bridge|Single Leg Glute Bridge|kalca|arkabacak|Vücut ağırlığı|tekrar|thrust('none',False,tek=True)
+Sırtüstü uzan, bir dizini bük, diğer bacağını uzat. / Karnını sık. / Yerdeki topuğunla iterek kalçanı kaldır. / Yavaşça indir, taraf değiştir.
+! Kalçan bir yana düşmesin.
+Halter glute bridge|Barbell Glute Bridge|kalca|arkabacak|Halter|tekrar|thrust('bar',False)
+Yere uzan, barı kalçanın kıvrımına yerleştir. / Dizlerini bük, ayaklarını yere bas. / Kalçanı kaldır ve sık. / Yavaşça indir.
+! Bara ped sar.
+Kablo kickback|Cable Glute Kickback|kalca|arkabacak|Kablo|tekrar|ayaklateral('arka')
+Makaraya yüzünü dön, ayak bileğine kayış tak. / Hafifçe öne eğil ve tutun. / Bacağını geriye uzat, kalçanı sık. / Yavaşça geri getir.
+! Belini kavislendirerek yükseltme.
+Eşek tekmesi|Donkey Kick|kalca|arkabacak|Vücut ağırlığı|tekrar|dort('esek')
+Dört ayak dur, karnını sık. / Dizin 90 derece bükükken bir bacağını kaldır. / Topuğunu tavana doğru it. / Yavaşça indir.
+! Belini çukurlaştırma.
+Yangın musluğu|Fire Hydrant|kalca||Vücut ağırlığı|tekrar|dort('yangin')
+Dört ayak dur. / Dizin bükükken bacağını yana kaldır. / Üstte kısa bekle. / Yavaşça indir.
+! Gövdeni diğer tarafa yatırma.
+Yan yatarak bacak kaldırma|Side Lying Leg Raise|kalca||Vücut ağırlığı|tekrar|yanbacak()
+Yanına uzan, vücudun düz bir çizgi olsun. / Üstteki bacağını düz tut. / Yukarı kaldır, ayak ucun öne baksın. / Yavaşça indir.
+! Gövdeni geriye devirme.
+Midye|Clamshell|kalca||Vücut ağırlığı|tekrar|yanbacak('midye')
+Yanına uzan, dizlerini bük, ayakların birleşik olsun. / Ayaklarını ayırmadan üst dizini aç. / Üstte bir saniye bekle. / Yavaşça kapat.
+! Kalçanı geriye yuvarlama.
+Dış bacak makinesi|Hip Abduction Machine|kalca||Makine|tekrar|on(acma())
+Makineye otur, yastıklar dizlerinin dışında olsun. / Sırtını yasla. / Bacaklarını dışa doğru aç. / Yavaşça kapat.
+! Ağırlığı savurma.
+Kablo yana bacak açış|Cable Hip Abduction|kalca||Kablo|tekrar|ayaklateral('dis')
+Makaraya yan dur, uzaktaki ayak bileğine kayış tak. / Bir yere tutun. / Bacağını yana doğru aç. / Yavaşça geri getir.
+! Gövdeni yana eğerek yükseltme.
+Lastikle yana bacak açış|Band Hip Abduction|kalca||Direnç lastiği|tekrar|ayaklateral('dis',p='band')
+Lastiği ayak bileklerine geçir. / Tek ayağının üstünde dik dur. / Diğer bacağını yana aç. / Yavaşça geri getir.
+! Lastik gergin kalsın, ayağını yere bırakma.
+Lastikle yan yürüyüş|Lateral Band Walk|kalca||Direnç lastiği|tekrar|yanyuru()
+Lastiği ayak bileklerinin üstüne geçir. / Dizlerini hafif bük, kalçanı geriye ver. / Bir ayağınla yana adım at. / Diğerini yavaşça yaklaştır, lastik hep gergin kalsın.
+! Dizlerin içe düşmesin, gövdeni sallama.
+Calf raise|Standing Calf Raise|baldir||Makine|tekrar|calf('mak')
+Omuzlarını yastıkların altına koy, ayak parmaklarının dibini basamağa yerleştir. / Topuklarını olabildiğince aşağı indir. / Parmak ucunda yüksel, bir saniye sık. / Yavaşça in.
+! Zıplayarak yapma, tam hareket aralığını kullan.
+Halter calf raise|Barbell Calf Raise|baldir||Halter|tekrar|calf('bar')
+Barı sırtına al, ayak parmaklarının dibini basamağa koy. / Topuklarını indir. / Parmak ucunda yüksel. / Yavaşça in.
+! Dengen zorlanıyorsa smith makinesinde yap.
+Dambıl calf raise|Dumbbell Calf Raise|baldir||Dambıl|tekrar|calf('db')
+Dambılları yanlarında tut, basamağa çık. / Topuklarını aşağı indir. / Parmak ucunda yüksel. / Yavaşça in.
+! Dizlerin hafif gevşek kalsın.
+Smith calf raise|Smith Machine Calf Raise|baldir||Smith|tekrar|calf('smith')
+Barı sırtına al, basamağa çık. / Topuklarını indir. / Parmak ucunda yüksel. / Yavaşça in.
+! Basamağın kaymadığından emin ol.
+Vücut ağırlığı calf raise|Bodyweight Calf Raise|baldir||Vücut ağırlığı|tekrar|calf('none')
+Basamağın kenarında dur, duvara hafifçe tutun. / Topuklarını indir. / Parmak ucunda yüksel. / Yavaşça in.
+! Kolaysa tek ayakla yap.
+Oturarak calf raise|Seated Calf Raise|baldir||Makine|tekrar|calf('mak','otur')
+Yastığı diz kapaklarının hemen gerisine, uyluklarının üstüne gelecek şekilde ayarla, ayak parmaklarının dibini basamağa koy. / Topuklarını indir. / Parmak ucunda yüksel ve sık. / Yavaşça in.
+! Ellerinle yastığı kaldırarak yardım etme.
+Halterle oturarak calf raise|Seated Barbell Calf Raise|baldir||Halter|tekrar|calf('bar','otur')
+Sehpaya otur, pedli barı diz kapaklarının hemen gerisine, uyluklarının üstüne koy. / Ayak parmaklarının dibi basamakta olsun. / Topuklarını kaldır. / Yavaşça indir.
+! Barın altına havlu ya da ped koy.
+Leg press calf raise|Leg Press Calf Raise|baldir||Makine|tekrar|legpress(baldir=True)
+Leg press'e otur, ayak parmaklarının dibini platformun alt kenarına koy. / Dizlerin hafif gevşek kalsın. / Platformu parmak uçlarınla it. / Yavaşça geri bırak.
+! Alt emniyet durdurucularını takılı bırak, ayağın kayabilir.
+Eşek calf raise|Donkey Calf Raise|baldir||Vücut ağırlığı|tekrar|esekcalf()
+Kalçadan öne eğil, kollarını sehpaya daya. / Ayak parmaklarının dibi basamakta olsun. / Topuklarını indir, sonra yüksel. / Üstte sık.
+! Sırtını düz tut.
+Ayak ucu kaldırma|Tibialis Raise|baldir||Vücut ağırlığı|tekrar|on(tibialis())
+Sırtını duvara yasla, ayaklarını iki karış öne al. / Topukların yerde kalsın. / Ayak uçlarını olabildiğince yukarı çek. / Yavaşça indir.
+! Kaval kemiğinin önünü çalıştırır, dizlerini bükme.
+Halter hack squat|Barbell Hack Squat|onbacak|kalca,arkabacak|Halter|tekrar|halterhack()
+Bar arkanda, topuklarının hemen gerisinde dursun. / Çömel, barı arkandan üstten tut. / Göğsün dik, topuklarınla iterek kalk. / Barı bacaklarına yakın tutarak yavaşça in.
+! Belin yuvarlanıyorsa barı yükselt ya da makineyi kullan.
+Kemer squat|Belt Squat|onbacak|kalca,icbacak|Makine|tekrar|kemersquat()
+Kemeri kalçana tak, zinciri ağırlığa bağla. / Önündeki kulplardan hafifçe destek al. / Gövden dik, uyluklar yere paralel olana kadar in. / Topuklarınla iterek kalk.
+! Kemer belinde değil, kalçanda dursun.
+Landmine squat|Landmine Squat|onbacak|kalca,karin|Halter|tekrar|lminesquat()
+Barın ucunu iki elinle göğsünün önünde tut. / Ayakların omuz genişliğinde. / Bara hafif yaslanarak derin çömel. / Topuklarınla iterek kalk.
+! Dirseklerin dizlerinin içinde kalsın.
+Topuk yüksek goblet squat|Heel Elevated Goblet Squat|onbacak|kalca|Dambıl|tekrar|topuksquat()
+Topuklarını küçük bir takozun üstüne koy. / Dambılı göğsünün önünde dik tut. / Gövden dik, dizlerin öne giderek derin in. / Ayağının tamamıyla iterek kalk.
+! Dizinde ağrı olursa takozu alçalt.
+Smith split squat|Smith Machine Split Squat|onbacak|kalca,arkabacak|Smith|tekrar|smithlunge()
+Barı üst sırtına al, bir ayağını öne bir ayağını arkaya koy. / Gövden dik, düz aşağı in. / Arka dizin yere yaklaşsın. / Ön topuğunla iterek kalk.
+! Ön ayağın çok geride kalırsa dizine yük biner.
+Halter Bulgar split squat|Barbell Bulgarian Split Squat|onbacak|kalca,arkabacak|Halter|tekrar|lunge('bar','bulgar')
+Barı sırtına al, arka ayağının üstünü sehpaya koy. / Ön ayağın sehpadan bir adım uzakta. / Düz aşağı in, ön uyluğun yere paralel olsun. / Ön topuğunla iterek kalk.
+! Denge zorsa önce dambılla yap.
+Halter yürüyerek lunge|Barbell Walking Lunge|onbacak|kalca,arkabacak|Halter|tekrar|lunge('bar','yuru')
+Barı üst sırtına al, dik dur. / Uzun bir adım at, arka dizin yere yaklaşsın. / Ön topuğunla it, arka ayağını öne al. / Böyle yürüyerek devam et.
+! Önün açık olsun. Yorulunca barı rafa bırak.
+Vücut ağırlığı lunge|Bodyweight Lunge|onbacak|kalca,arkabacak|Vücut ağırlığı|tekrar|lunge('none')
+Dik dur, öne uzun bir adım at. / İki dizin de yaklaşık 90 derece olana kadar in. / Ön topuğunla iterek geri dön. / Bacak değiştir.
+! Ön dizin içe düşmesin.
+Vücut ağırlığı geri lunge|Bodyweight Reverse Lunge|onbacak|kalca,arkabacak|Vücut ağırlığı|tekrar|lunge('none','arka')
+Dik dur, bir ayağını geriye uzun bir adım at. / Arka dizin yere yaklaşsın. / Ön topuğunla iterek kalk. / Bacak değiştir.
+! Gövdeni öne düşürme.
+Vücut ağırlığı yürüyerek lunge|Bodyweight Walking Lunge|onbacak|kalca,arkabacak|Vücut ağırlığı|tekrar|lunge('none','yuru')
+Dik dur, uzun bir adım at ve in. / Arka dizin yere yaklaşsın. / Ön topuğunla it, arka ayağını öne geçir. / Adım adım ilerle.
+! Adımların aynı uzunlukta olsun.
+Sıçramalı lunge|Jumping Lunge|onbacak|kalca,baldir|Vücut ağırlığı|tekrar|ziplunge()
+Lunge duruşunda başla. / Yukarı sıçra, havada bacaklarını değiştir. / Diğer bacak önde yumuşakça in. / Hemen yeniden sıçra.
+! Sert iniyorsan ya da dizin ağrıyorsa sıçramadan yap.
+Dambıl yana lunge|Dumbbell Lateral Lunge|icbacak|onbacak,kalca|Dambıl|tekrar|yanlunge('db')
+Dambılları iki yanında tut, ayakların geniş açık. / Kalçanı geri iterek bir dizini kır. / Diğer bacağın düz kalsın. / Topuğunla iterek ortaya dön.
+! İki ayağın da yere tam bassın.
+Kazak squat|Cossack Squat|icbacak|onbacak,kalca|Vücut ağırlığı|tekrar|kazak()
+Ayaklarını çok geniş aç. / Bir bacağın üstüne derin çömel. / Diğer bacağın düz, ayak ucun yukarı baksın. / Kalkıp diğer tarafa geç.
+! Topuğun kalkıyorsa daha az in.
+Vücut ağırlığı step up|Bodyweight Step Up|onbacak|kalca|Vücut ağırlığı|tekrar|stepup()
+Bir ayağını kutunun üstüne tam bas. / Üstteki topuğunla iterek çık. / Yukarıda dik dur. / Aynı bacakla yavaşça in.
+! Alttaki ayağınla zıplayarak yardım etme.
+Geniş leg press|Wide Stance Leg Press|onbacak|icbacak,kalca|Makine|tekrar|legpress(22)
+Ayaklarını plakada geniş ve biraz yüksek koy, uçları dışa baksın. / Dizlerin ayak uçlarını izleyerek yavaşça in. / Kalçan koltuktan kalkmadan dur. / Topuklarınla it.
+! Yukarıda dizlerini kilitleme.
+Ters Nordic|Reverse Nordic Curl|onbacak|karin|Vücut ağırlığı|tekrar|tersnordik()
+Diz çök, ayak üstlerin yerde. / Diz, kalça ve omuz tek çizgi olsun. / Kalçanı kırmadan yavaşça geriye yaslan. / Ön bacaklarını sıkarak doğrul.
+! Dizinde ağrı olursa az yaslan. Altına minder koy.
+Glute ham raise|Glute Ham Raise|arkabacak|kalca,baldir|Makine|tekrar|ghr()
+Ayaklarını desteklere sıkıştır, dizlerin pedin hemen gerisinde olsun. / Yüzün yere bakarken gövden düz başla. / Arka bacaklarınla kendini yukarı çek. / Yavaşça yatay duruma in.
+! Kalçandan kırılma, hareket dizden olsun.
+Topla leg curl|Stability Ball Leg Curl|arkabacak|kalca,karin|Diğer|tekrar|topcurl()
+Sırtüstü uzan, topuklarını topun üstüne koy. / Kalçanı kaldır, gövden düz olsun. / Topu topuklarınla kendine çek. / Kalçan düşmeden yavaşça uzat.
+! Top kayarsa kollarını yanlara açıp dengeyi artır.
+Tek bacak leg curl|Single Leg Curl|arkabacak|baldir|Makine|tekrar|tekcurl()
+Yüzüstü uzan, ped ayak bileğinin hemen üstünde. / Tek bacağını kalçana doğru kır. / Yukarıda bir an sık. / Yavaşça uzat, sonra bacak değiştir.
+! Kalçan sehpadan kalkmasın.
+Yükseltide deadlift|Deficit Deadlift|kalca|arkabacak,bel,onbacak|Halter|tekrar|deficit()
+5-8 santimlik sağlam bir platformun üstünde dur. / Barı ayağının ortasında tut, derin in. / Belin düz, yeri iterek kalk. / Barı bacağına yakın indir.
+! Belin yuvarlanıyorsa platformu kaldır.
+B-stance Romanian deadlift|B-Stance Romanian Deadlift|arkabacak|kalca,bel|Dambıl|tekrar|catalrdl()
+Bir ayağını yarım adım geriye al, topuğu havada kalsın. / Yükün çoğu ön bacakta olsun. / Kalçanı geriye iterek dambılları indir. / Ön topuğunla iterek doğrul.
+! Belin düz kalsın, arka ayak yalnızca denge için.
+Smith hip thrust|Smith Machine Hip Thrust|kalca|arkabacak|Smith|tekrar|smiththrust()
+Sırtını sehpaya daya, barı kalça kıvrımına yerleştir. / Ayakların diz altında kalacak uzaklıkta. / Kalçanı yukarı it, gövden yere paralel olsun. / Yavaşça indir.
+! Barın altına kalın bir ped koy.
+Dambıl hip thrust|Dumbbell Hip Thrust|kalca|arkabacak|Dambıl|tekrar|dbthrust()
+Sırtını sehpaya daya, dambılı kalçanın üstünde tut. / Topuklarına bas, kalçanı kaldır. / Yukarıda kalçanı sık, çenen göğsüne yakın olsun. / Yavaşça indir.
+! Belini geriye bükerek yükselme.
+Vücut ağırlığı hip thrust|Bodyweight Hip Thrust|kalca|arkabacak|Vücut ağırlığı|tekrar|thrust('none')
+Kürek kemiklerini sehpaya daya, dizlerin kırık. / Kalçanı kaldır, gövden yere paralel olsun. / Bir an sık. / Yavaşça indir.
+! Yukarıda dizlerin 90 derece olsun.
+Kurbağa köprüsü|Frog Pump|kalca|icbacak|Vücut ağırlığı|tekrar|kurbagakopru()
+Sırtüstü uzan, ayak tabanlarını birleştir, dizlerin yanlara açılsın. / Kalçanı yukarı it. / Yukarıda sık. / Yavaşça indir ve hızlıca tekrarla.
+! Belini değil, kalçanı çalıştır.
+Ayakta yana bacak açış|Standing Hip Abduction|kalca||Vücut ağırlığı|tekrar|ayaklateral('dis',p='none')
+Bir yere tutun, dik dur. / Bacağını düz tutarak yana kaldır. / Gövden eğilmeden bir an dur. / Yavaşça indir, sonra bacak değiştir.
+! Ayak ucun öne baksın, dışa dönmesin.
+Tek bacak calf raise|Single Leg Calf Raise|baldir||Vücut ağırlığı|tekrar|tekcalf()
+Tek ayağının ucuyla basamağa bas, diğer ayağın havada. / Topuğunu aşağı bırak, baldırın gerilsin. / Parmak ucunda yüksel. / Yukarıda bir an dur, yavaşça in.
+! Denge için bir yere tutun.
+Oturarak dambıl calf raise|Seated Dumbbell Calf Raise|baldir||Dambıl|tekrar|calf('db','otur')
+Sehpaya otur, ayak uçlarını yükseltiye koy, dambılları dizlerinin üstünde tut. / Topuklarını aşağı bırak. / Parmak ucunda yüksel. / Bir an sık, yavaşça in.
+! Dambılları tam dizin üstüne değil, biraz gerisine koy.
+Dambıl split squat|Dumbbell Split Squat|onbacak|kalca,arkabacak|Dambıl|tekrar|lunge('db','sabit')
+Dambılları iki yanında tut, bir ayağın önde bir ayağın arkada dur. / Düz aşağı in, arka dizin yere yaklaşsın. / Ön topuğunla iterek kalk. / Ayaklarını yerinden oynatma, sonra taraf değiştir.
+! Ön dizin içe düşmesin.
+Dambıl düz bacak deadlift|Dumbbell Stiff Legged Deadlift|arkabacak|kalca,bel|Dambıl|tekrar|rdl('db',duz=True)
+Dambılları önünde tut, dizlerin neredeyse düz. / Belin düz, kalçadan öne katlan. / Arka bacağında gerginliği hissedince dur. / Kalçanı öne iterek doğrul.
+! Sırtını yuvarlayarak daha aşağı inmeye çalışma.
+Duraklamalı squat|Paused Squat|onbacak|kalca,karin|Halter|tekrar|dur(squat(),1)
+Barı sırtına alıp normal squat gibi in. / En altta gerginliğini bozmadan 2-3 saniye bekle. / Zıplamadan yukarı kalk.
+! Beklerken gevşeyip beline yüklenme. Normal squat ağırlığının dörtte üçüyle başla.
+Smith ön squat|Smith Machine Front Squat|onbacak|kalca,karin|Smith|tekrar|smithon()
+Barı ön omuzlarına yerleştir, dirseklerini yukarı kaldır. / Gövden dik kalarak uylukların yere paralel olana kadar in. / Topuklarından iterek kalk.
+! Emniyet kancalarını en alt noktanın hemen altına ayarla.
+Dambıl ön squat|Dumbbell Front Squat|onbacak|kalca,karin|Dambıl|tekrar|dbon()
+Dambılları omuzlarının üstünde, dirseklerin önde tut. / Gövden dik kalarak in. / Topuklarından iterek kalk.
+! Dirseklerin düşerse sırtın yuvarlanır.
+Çift kettlebell ön squat|Double Kettlebell Front Squat|onbacak|kalca,karin|Kettlebell|tekrar|dbon(True)
+İki kettlebell'i göğsünün önünde, ön kollarına yaslı tut. / Gövden dik kalarak in. / Topuklarından iterek kalk.
+! Bileklerin düz kalsın, kettlebell'ler birbirine çarpmasın.
+Topuk yüksek squat|Heel Elevated Barbell Squat|onbacak|kalca|Halter|tekrar|topukhalter()
+Topuklarını ince bir plaka ya da kama üstüne koy, barı sırtına al. / Gövden dik, dizlerin öne gidecek şekilde derine in. / Ayağının ortasından iterek kalk.
+! Dizinde ağrı varsa derinliği azalt. Hafif başla.
+Sumo squat|Bodyweight Sumo Squat|icbacak|onbacak,kalca|Vücut ağırlığı|tekrar|squat('none',w=34,tout=35,d=54,torso=20)
+Ayaklarını omzundan çok geniş aç, uçlarını dışa çevir. / Dizlerin ayak uçlarına doğru açılırken in. / Topuklarından iterek kalk.
+! Dizlerin içe düşmesin.
+Trap bar Romanian deadlift|Trap Bar Romanian Deadlift|arkabacak|kalca,bel|Halter|tekrar|traprdl()
+Trap barın içinde dik dur, dizlerini hafif bük. / Kalçanı geriye iterek arka bacağın gerilene kadar eğil. / Kalçanı öne iterek doğrul.
+! Sırtın düz kalsın. Barı yere değdirmen gerekmez.
+Kettlebell Romanian deadlift|Kettlebell Romanian Deadlift|arkabacak|kalca,bel|Kettlebell|tekrar|kbrdl()
+Kettlebell'i iki elle önünde tut, dizlerini hafif bük. / Kalçanı geriye iterek eğil, ağırlık bacaklarına yakın insin. / Kalçanı sıkarak doğrul.
+! Dizlerini değil kalçanı bük.
+Vücut ağırlığı Bulgar split squat|Bodyweight Bulgarian Split Squat|onbacak|kalca,arkabacak|Vücut ağırlığı|tekrar|lunge('none','bulgar')
+Arka ayağının üstünü sehpaya koy, öbür ayağın önde olsun. / Arka dizin yere yaklaşana kadar in. / Öndeki topuğundan iterek kalk.
+! Dengen bozuluyorsa bir yere tutun.
+Smith Bulgar split squat|Smith Machine Bulgarian Split Squat|onbacak|kalca,arkabacak|Smith|tekrar|smithbulgar()
+Barı sırtına al, arka ayağını sehpaya koy. / Dikey bir çizgide arka dizin yere yaklaşana kadar in. / Öndeki topuğundan iterek kalk.
+! Ön ayağını, dizin çok öne taşmayacak kadar ileri koy.
+Goblet geri lunge|Goblet Reverse Lunge|onbacak|kalca,arkabacak|Dambıl|tekrar|gobletlunge()
+Dambılı göğsünün önünde dik tut. / Bir ayağınla geriye uzun bir adım at ve dizini yere yaklaştır. / Öndeki topuğundan iterek başa dön.
+! Gövden öne düşmesin, dambıl göğsüne yakın kalsın.
+Ön ayak yüksekte split squat|Front Foot Elevated Split Squat|onbacak|kalca,arkabacak|Dambıl|tekrar|onyuksek()
+Ön ayağını 10-15 santimlik bir basamağa koy, öbür ayağın geride olsun. / Arka dizin yere yaklaşana kadar derine in. / Ön topuğundan iterek kalk.
+! Basamak kaymasın. Önce ağırlıksız dene.
+Diz çekerek step up|Step Up with Knee Drive|onbacak|kalca,karin|Vücut ağırlığı|tekrar|dizstepup()
+Bir ayağını kutuya koy. / Kutunun üstüne çıkarken öbür dizini karnına doğru çek. / Kontrollü şekilde geri in.
+! Yerdeki ayağınla zıplama, işi üstteki bacak yapsın.
+Tek bacak kutu squat|Single Leg Box Squat|onbacak|kalca,karin|Vücut ağırlığı|tekrar|kutupistol()
+Kutunun önünde tek ayak üstünde dur, öbür bacağını öne uzat. / Kalçanı geriye iterek kutuya yavaşça otur. / Aynı bacakla kalk.
+! Kutuya düşme. Zorsa daha yüksek bir kutu seç.
+Patenci squat|Skater Squat|onbacak|kalca,arkabacak|Vücut ağırlığı|tekrar|patensquat()
+Tek ayak üstünde dur, öbür ayağını arkanda havada tut. / Arka dizin yere yaklaşana kadar in, kollarını dengeye uzat. / Öndeki topuğundan iterek kalk.
+! Dizinin altına minder koy, içe kaymasına izin verme.
+Dambıl sumo deadlift|Dumbbell Sumo Deadlift|kalca|icbacak,onbacak,arkabacak|Dambıl|tekrar|dbsumo()
+Ayaklarını geniş aç, dambılları bacaklarının arasında tut. / Göğsün yukarıda, kalçanı ve dizlerini bükerek in. / Topuklarından iterek doğrul.
+! Dizlerin ayak uçlarıyla aynı yöne baksın.
+Kettlebell sumo deadlift|Kettlebell Sumo Deadlift|kalca|icbacak,onbacak,arkabacak|Kettlebell|tekrar|dbsumo('kb')
+Kettlebell'i ayaklarının arasına koy, ayaklarını geniş aç. / Sırtın düz, kulpunu iki elle tut. / Yeri iterek doğrul, sonra aynı yoldan indir.
+! Kollarınla çekme, onlar yalnız kanca gibi tutsun.
+Lastikle hip thrust|Banded Hip Thrust|kalca|arkabacak|Direnç lastiği|tekrar|bantthrust()
+Dizlerinin üstüne lastik geçir, sırtını sehpaya yasla. / Dizlerini lastiğe karşı açık tutup kalçanı kaldır. / Yukarıda bir saniye sık ve indir.
+! Dizlerin içe kapanmasın, belinle kaldırma.
+Lastikle glute bridge|Banded Glute Bridge|kalca|arkabacak|Direnç lastiği|tekrar|bantthrust(True)
+Sırtüstü uzan, dizlerinin üstüne lastik geçir. / Dizlerini lastiğe karşı açık tutup kalçanı kaldır. / Bir saniye sık ve indir.
+! Belini kavislendirme, kaburgaların aşağıda kalsın.
+Lastikle kickback|Band Glute Kickback|kalca|arkabacak|Direnç lastiği|tekrar|ayaklateral('arka',p='band')
+Lastiği iki ayak bileğine geçir, önünde bir yere tutun. / Bacağını düz şekilde geriye it. / Lastiğe direnerek yavaşça geri getir.
+! Belini kavislendirerek yükseltme.
+Lastikle midye|Banded Clamshell|kalca||Direnç lastiği|tekrar|bantmidye()
+Yan yat, dizlerini bük, lastiği dizlerinin üstüne geçir. / Topukların bitişik, üstteki dizini yukarı aç. / Yavaşça kapat.
+! Kalçan geriye devrilmesin.
+Kablo diz kaldırma|Cable Hip Flexion|onbacak|karin|Kablo|tekrar|dizkaldir(True)
+Ayak bileğine alt makaranın kelepçesini tak, sırtını makaraya dön, bir yere tutun. / Dizini kalça hizasına kadar öne kaldır. / Kabloya direnerek indir.
+! Geriye yaslanma, destek bacağın düz kalsın.
+Ayakta diz kaldırma|Standing Knee Raise|onbacak|karin|Vücut ağırlığı|tekrar|dizkaldir()
+Bir yere tutunarak dik dur. / Bir dizini kalça hizasına kadar kaldır ve bir saniye bekle. / Yavaşça indir, sonra bacak değiştir.
+! Gövden dik kalsın.
+Lastikle leg curl|Seated Band Leg Curl|arkabacak|baldir|Direnç lastiği|tekrar|bantlegcurl()
+Lastiği önündeki sağlam bir yere bağla, öbür ucunu bileklerinin arkasına geçir ve otur. / Topuklarını sehpanın altına doğru çek. / Yavaşça uzat.
+! Lastiğin bağlandığı yer kaymasın.
+Kaydırmalı leg curl|Sliding Leg Curl|arkabacak|kalca|Diğer|tekrar|kayarcurl()
+Sırtüstü uzan, topuklarının altına kaydırıcı ya da havlu koy, kalçanı kaldır. / Topuklarını kendine doğru kaydır. / Kalçan düşmeden yavaşça uzat.
+! Kramp girerse dur ve bacağını uzat. Önce yalnız açılışı çalış.
+Köprüde yürüyüş|Hamstring Walkout|arkabacak|kalca,karin|Vücut ağırlığı|tekrar|yuruyenkopru()
+Sırtüstü uzan, dizlerini bük ve kalçanı kaldır. / Küçük adımlarla ayaklarını ileri yürüt. / Kalçan düşmeden aynı adımlarla geri gel.
+! Belin çukurlaşıyorsa daha az uzaklaş.
+Hack squat calf raise|Hack Squat Calf Raise|baldir||Makine|tekrar|hackcalf()
+Makineye yerleş, ayak parmaklarının dibini platformun kenarına koy. / Topuklarını indirip baldırını ger. / Parmak ucunda yüksel ve bir saniye bekle.
+! Dizlerini kilitleme, emniyet kolu yakınında olsun.
+Bilekten sıçrama|Pogo Jumps|baldir|onbacak|Vücut ağırlığı|sn|pogo()
+Dik dur, dizlerin neredeyse düz olsun. / Yalnız ayak bileklerinle kısa ve hızlı sıçra. / Yere parmak ucunla değip hemen yeniden sıçra.
+! Yumuşak zeminde yap. Aşil ağrısı varsa yapma.
+Kopenhag plank|Copenhagen Plank|icbacak|karin,omuz|Vücut ağırlığı|sn|kopenhag()
+Yan plank duruşu al, üstteki ayağını sehpaya koy. / Üst bacağınla iterek kalçanı kaldır. / Vücudun düz çizgide bekle.
+! Zorsa ayağın yerine dizini sehpaya koy.
+Yan yatarak iç bacak kaldırma|Side Lying Adductor Raise|icbacak||Vücut ağırlığı|tekrar|yanic()
+Yan yat, üstteki ayağını öne al ve yere bas. / Alttaki düz bacağını yukarı kaldır. / Yere değdirmeden yavaşça indir.
+! Kalçan öne ya da geriye yuvarlanmasın.
+Topla iç bacak sıkma|Ball Adductor Squeeze|icbacak|karin|Diğer|tekrar|topsikma()
+Sırtüstü uzan, dizlerini bük, aralarına bir top koy. / Topu dizlerinle 3-5 saniye sık. / Topu düşürmeden gevşet.
+! Kasığında ağrı olursa daha hafif sık.
+Baş üstü kettlebell swing|American Kettlebell Swing|kalca|omuz,arkabacak,bel|Kettlebell|tekrar|ustswing()
+Kettlebell'i bacaklarının arasına salla, sırtın düz olsun. / Kalçanı sertçe öne iterek yukarı fırlat, kolların onu başının üstüne kadar izlesin. / Aşağı inerken kalçanı geriye al.
+! Omuz esnekliğin yetmiyorsa göğüs hizasında bırak.
+Yıldız sıçrayışı|Star Jump|onbacak|baldir,omuz,kalca|Vücut ağırlığı|tekrar|yildiz()
+Hafif çömel, kolların önünde olsun. / Yukarı sıçrarken kollarını ve bacaklarını yıldız gibi aç. / Ayakların bitişik, dizlerin bükük yere in.
+! Yumuşak in, dizlerin içe kaçmasın.
+Kurbağa sıçrayışı|Frog Jump|onbacak|kalca,icbacak,baldir|Vücut ağırlığı|tekrar|kurbagazip()
+Ayakların geniş, ellerin yere yakın derin çömel. / Tüm gücünle yukarı sıçra. / Yumuşak inip hemen yeniden çömel.
+! Diz ağrın varsa yarım çömelerek yap.

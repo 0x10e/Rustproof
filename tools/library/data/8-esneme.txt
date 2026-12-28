@@ -1,0 +1,159 @@
+Göğüs esnetme|Doorway Chest Stretch|esneme|gogus,omuz|Vücut ağırlığı|sn|esneme('gogus')
+Ön kolunu kapı pervazına ya da duvara, dirseğin omuz hizasında olacak şekilde yasla. / Aynı taraftaki ayağını geride tut. / Gövdeni yavaşça diğer tarafa çevir. / Gerilmeyi hissedince 20-30 saniye bekle.
+! Omzun önünde batma olursa kolunu biraz indir.
+Omuz esnetme|Cross Body Shoulder Stretch|esneme|omuz|Vücut ağırlığı|sn|esneme('capraz')
+Bir kolunu göğsünün önünden karşıya uzat. / Diğer elinle dirseğinin hemen üstünden kendine çek. / Omzunu aşağıda tut. / 20-30 saniye bekle, taraf değiştir.
+! Doğrudan dirsek eklemine bastırma.
+Triceps esnetme|Overhead Triceps Stretch|esneme|triceps,sirt|Vücut ağırlığı|sn|esneme('triceps')
+Bir kolunu kaldırıp dirseğini bük, elin sırtına insin. / Diğer elinle dirseğini nazikçe geriye it. / Karnını sık, dik dur. / 20-30 saniye bekle, taraf değiştir.
+! Başını öne eğme.
+Yan gövde esnetme|Standing Side Stretch|esneme|sirt,karin|Vücut ağırlığı|sn|esneme('yan')
+Dik dur, bir kolunu başının üstüne kaldır. / Diğer yana doğru yavaşça eğil. / Yan gövden boyunca gerilmeyi hisset. / 20-30 saniye bekle, taraf değiştir.
+! Öne ya da arkaya eğilme.
+Çocuk pozu|Child's Pose|esneme|sirt,bel,omuz|Vücut ağırlığı|sn|esneme('cocuk')
+Dört ayak dur. / Kalçanı topuklarına doğru geri götür. / Kollarını öne uzat, alnını yere yaklaştır. / Derin nefes alarak 30 saniye bekle.
+! Dizlerin ağrırsa kalçanla topukların arasına yastık koy.
+Kedi deve|Cat Cow|esneme|bel,sirt|Vücut ağırlığı|tekrar|dort('kedi')
+Eller omuz, dizler kalça altında dört ayak dur. / Nefes verirken sırtını tavana doğru yuvarla. / Nefes alırken göğsünü kaldırıp belini yavaşça çukurlaştır. / 8-10 tekrar yap.
+! Hareketi zorlamadan, akıcı yap.
+Kobra|Cobra Stretch|esneme|karin,bel|Vücut ağırlığı|sn|esneme('kobra')
+Yüzüstü uzan, ellerini göğsünün yanına koy. / Yeri hafifçe iterek göğsünü kaldır. / Kalçan yerde, omuzların aşağıda kalsın. / 15-30 saniye bekle.
+! Belinde keskin ağrı olursa hemen in.
+Ön bacak esnetme|Standing Quad Stretch|esneme|onbacak|Vücut ağırlığı|sn|esneme('onbacak')
+Bir yere tutunarak tek ayağının üstünde dur. / Diğer ayağını arkadan tutup kalçana çek. / Dizlerin yan yana, kalçan önde olsun. / 20-30 saniye bekle, taraf değiştir.
+! Belini kavislendirme.
+Kalça bükücü esnetme|Half Kneeling Hip Flexor Stretch|esneme|onbacak|Vücut ağırlığı|sn|esneme('kalcabukucu')
+Bir dizini yere koy, diğer ayağın önde olsun. / Dizi yerde olan bacağının kalçasını sık. / Gövden dik, kalçanı öne kaydır. / 20-30 saniye bekle, taraf değiştir.
+! Öne eğilerek ya da belini bükerek yapma.
+Ayakta öne uzanma|Standing Forward Fold|esneme|arkabacak,bel|Vücut ağırlığı|sn|esneme('uzan')
+Ayaklarını kalça genişliğinde aç, dizlerin hafif gevşek olsun. / Kalçadan öne katlan. / Kollarını ve başını serbest bırak. / 20-30 saniye bekle, yavaşça doğrul.
+! Yaylanarak uzanmaya çalışma.
+Oturarak öne uzanma|Seated Forward Fold|esneme|arkabacak,bel|Vücut ağırlığı|sn|esneme('oturuzan')
+Yere otur, bacaklarını öne uzat. / Kalçadan öne doğru uzan. / Ayaklarına ya da kaval kemiğine tutun. / 20-30 saniye bekle.
+! Uyluklarının arkası çok geriliyorsa dizlerini hafif bük.
+Kelebek esnetme|Butterfly Stretch|esneme|icbacak|Vücut ağırlığı|sn|esneme('kelebek')
+Otur, ayak tabanlarını birleştir. / Dik dur, ayaklarını tut. / Dizlerini yere doğru bırak, istersen hafif öne eğil. / 20-30 saniye bekle.
+! Dizlerini ellerinle bastırma.
+Dört rakamı kalça esnetme|Figure Four Stretch|esneme|kalca|Vücut ağırlığı|sn|esneme('dort4')
+Sırtüstü uzan, dizlerini bük. / Bir ayak bileğini diğer dizinin üstüne koy. / Alttaki uyluğunu iki elinle kendine çek. / 20-30 saniye bekle, taraf değiştir.
+! Üstteki dizinde ağrı olmamalı, olursa daha az çek.
+Güvercin pozu|Pigeon Stretch|esneme|kalca|Vücut ağırlığı|sn|esneme('guvercin')
+Bir bacağını önünde bükerek yere koy, diğerini geriye uzat. / Kalçanı yere doğru indir. / Gövdeni yavaşça öne eğ. / 20-30 saniye bekle, taraf değiştir.
+! Diz ağrın varsa bunun yerine dört rakamı esnetmeyi yap.
+Baldır esnetme|Standing Calf Stretch|esneme|baldir|Vücut ağırlığı|sn|esneme('baldir')
+Ellerini duvara yasla, bir ayağını geriye al. / Arka bacağın düz, topuğun yerde olsun. / Kalçanı duvara doğru yaklaştır. / 20-30 saniye bekle, taraf değiştir.
+! Arka ayağın dışa dönmesin.
+Alt baldır esnetme|Soleus Stretch|esneme|baldir|Vücut ağırlığı|sn|esneme('soleus')
+Duvara yaslan, bir ayağın biraz geride olsun. / Arka dizini bük, topuğunu yerde tut. / Dizini öne doğru ver. / 20-30 saniye bekle, taraf değiştir.
+! Topuğun kalkıyorsa ayağını yaklaştır.
+Diz çekme|Knees to Chest|esneme|bel,kalca|Vücut ağırlığı|sn|esneme('dizgogus')
+Sırtüstü uzan. / Dizlerini göğsüne çek, ellerinle sar. / Belini yere doğru gevşet. / 20-30 saniye nefes alarak bekle.
+! Başını yerden kaldırma.
+Yatarak bel dönüşü|Supine Spinal Twist|esneme|bel,kalca|Vücut ağırlığı|sn|esneme('beldon')
+Sırtüstü uzan, kollarını yana aç, dizlerini bük. / Dizlerini birlikte yavaşça bir yana bırak. / İki omzun da yerde kalsın. / 20-30 saniye bekle, taraf değiştir.
+! Dizlerini yere değdirmek için zorlama.
+Boyun yan esnetme|Neck Side Stretch|esneme|boyun,trapez|Vücut ağırlığı|sn|esneme('boyunyan')
+Dik dur, omuzlarını gevşet. / Başını bir yana, kulağını omzuna yaklaştır. / Elinle çok hafif ağırlık ver. / 20 saniye bekle, taraf değiştir.
+! Başını elinle çekme, sadece elinin ağırlığı yeter.
+Bilek esnetme|Wrist Flexor Stretch|esneme|onkol|Vücut ağırlığı|sn|esneme('bilek')
+Bir kolunu öne uzat, avucun yukarı baksın. / Diğer elinle parmaklarını aşağı ve kendine doğru çek. / Dirseğin düz kalsın. / 20-30 saniye bekle, taraf değiştir.
+! Uyuşma ya da karıncalanma olursa bırak.
+Derin squat tutuşu|Deep Squat Hold|esneme|kalca,icbacak,baldir|Vücut ağırlığı|sn|esneme('derin')
+Ayaklarını omuzdan biraz geniş aç. / Topukların yerdeyken olabildiğince derine otur. / Dirseklerinle dizlerini hafifçe dışa it. / 20-30 saniye bekle.
+! Topukların kalkıyorsa altına ince bir plaka koy.
+Dünyanın en iyi esnetmesi|World's Greatest Stretch|esneme|kalca,sirt,arkabacak|Vücut ağırlığı|tekrar|esneme('dunya')
+Uzun bir adım öne at, ellerini ön ayağının iç tarafına koy. / Arka bacağın düz kalsın. / Ön ayak tarafındaki kolunu tavana açıp göğsünü çevir. / Elini geri indir, tekrarla, sonra taraf değiştir.
+! Ön topuğun yerde kalsın.
+Dört ayakta sırt dönüşü|Quadruped Thoracic Rotation|esneme|sirt,omuz|Vücut ağırlığı|tekrar|esneme('torasik')
+Dört ayak dur, bir elini başının arkasına koy. / Dirseğini diğer koluna doğru indir. / Sonra dirseğini tavana doğru aç. / 8-10 tekrar yap, taraf değiştir.
+! Kalçan sabit kalsın, dönüş üst sırttan gelsin.
+Aşağı bakan köpek|Downward Dog|esneme|arkabacak,baldir,omuz|Vücut ağırlığı|sn|esneme('kopek')
+Dört ayak dur, ayak uçlarını yere bas. / Kalçanı yukarı kaldırarak ters V oluştur. / Topuklarını yere yaklaştır, sırtını uzat. / 20-30 saniye bekle.
+! Sırtın yuvarlanıyorsa dizlerini bük.
+Sopa ile omuz geçirme|Shoulder Dislocates|esneme|omuz,gogus|Diğer|tekrar|esneme('gecirme')
+Sopayı ya da lastiği çok geniş tut. / Kolların düzken önden yukarı kaldır. / Başının üstünden arkaya indir. / Aynı yoldan geri dön, 8-10 tekrar yap.
+! Ağrı olursa dur. Daha geniş tutarak yalnızca ağrısız aralıkta çalış.
+Bacak sallama|Leg Swings|esneme|kalca,arkabacak|Vücut ağırlığı|tekrar|esneme('sallama')
+Bir yere tutun, tek ayağının üstünde dur. / Diğer bacağını öne ve arkaya rahatça salla. / Aralığı yavaş yavaş artır. / 10-15 tekrar yap, taraf değiştir.
+! Gövdeni savurma. Antrenmandan önce ısınmak için iyidir.
+Kol çevirme|Arm Circles|esneme|omuz|Vücut ağırlığı|tekrar|esneme('kolcevir')
+Dik dur, kollarını gevşek bırak. / Kollarını önden yukarı, arkadan aşağı büyük daireler çizerek çevir. / 10 tekrar sonra yönü değiştir. / Omuzlarını kulaklarından uzak tut.
+! Belini bükerek yardım etme.
+Yatarak arka bacak esnetme|Lying Hamstring Stretch|esneme|arkabacak|Vücut ağırlığı|sn|esneme2('yatarka')
+Sırtüstü uzan, bir dizin kırık. / Diğer bacağını yukarı kaldır, uyluğunun arkasından tut. / Dizini yavaşça düzelt, bacağını kendine çek. / 20-30 saniye bekle, taraf değiştir.
+! Kalçan yerden kalkmasın, ağrıya kadar zorlama.
+Ayak yüksekte arka bacak esnetme|Standing Hamstring Stretch|esneme|arkabacak|Vücut ağırlığı|sn|esneme2('ayakyuksek')
+Topuğunu alçak bir yere koy, bacağın düz. / Belin düz, kalçandan öne eğil. / Uyluğunun arkasında gerginliği hisset. / 20-30 saniye bekle, taraf değiştir.
+! Sırtını yuvarlayarak uzanma.
+Bacaklar açık öne uzanma|Seated Straddle Stretch|esneme|icbacak,arkabacak|Vücut ağırlığı|sn|esneme2('ayrik')
+Otur, bacaklarını rahat ettiğin kadar aç. / Ayak uçların yukarı baksın. / Ellerini yerde öne yürüt, kalçandan eğil. / 20-30 saniye bekle.
+! Dizlerin içe dönmesin.
+Kurbağa esnetme|Frog Stretch|esneme|icbacak|Vücut ağırlığı|sn|esneme2('kurbaga')
+Dizlerinin ve ellerinin üstünde dur, dizlerini yanlara aç. / Dirseklerini yere koy. / Kalçanı yavaşça geriye it. / 20-30 saniye bekle.
+! Dizinin altına minder koy, yavaş açıl.
+Mutlu bebek|Happy Baby|esneme|kalca,icbacak|Vücut ağırlığı|sn|esneme2('mutlu')
+Sırtüstü uzan, ayaklarının dışından tut. / Dizlerini koltuk altına doğru aç. / Ayak tabanların tavana baksın. / Belin yerde, 20-30 saniye bekle.
+! Ayağına ulaşamıyorsan bileğinden tut.
+Doksan doksan kalça esnetme|90/90 Hip Stretch|esneme|kalca|Vücut ağırlığı|sn|esneme2('doksan')
+Otur, ön dizin de arka dizin de 90 derece kırık olsun. / Gövden dik, ellerinle destek al. / Kalçandan ön bacağının üstüne eğil. / 20-30 saniye bekle, taraf değiştir.
+! Dizinde ağrı olursa hemen çık.
+Oturarak gövde dönüşü|Seated Spinal Twist|esneme|sirt,bel,kalca|Vücut ağırlığı|sn|esneme2('oturdon')
+Otur, bir bacağın düz, diğer ayağını dizinin dışına koy. / Karşı kolunu kırık dizinin dışına daya. / Uzayarak gövdeni döndür. / 20-30 saniye bekle, taraf değiştir.
+! Belini zorla çevirme.
+Göğüs açma|Standing Chest Opener|esneme|gogus,omuz|Vücut ağırlığı|sn|esneme2('gogusac')
+Dik dur, ellerini arkanda birleştir. / Omuzlarını geriye ve aşağı al. / Kollarını düz tutarak yavaşça geriye kaldır. / 20-30 saniye bekle.
+! Belini kavislendirme, çeneni öne uzatma.
+Sehpada kanat esnetme|Kneeling Lat Stretch|esneme|sirt,triceps|Vücut ağırlığı|sn|esneme2('kanat')
+Sehpanın önünde diz çök, ellerini üstüne koy. / Kalçanı geriye al, göğsünü yere doğru indir. / Koltuk altında gerginliği hisset. / 20-30 saniye bekle.
+! Omzunda batma olursa dirseklerini kır.
+Ters bilek esnetme|Wrist Extensor Stretch|esneme|onkol|Vücut ağırlığı|sn|esneme2('bilekters')
+Kolunu öne uzat, avucun yere baksın. / Diğer elinle elinin üstünden bastır, parmakların yeri göstersin. / Ön kolunun üstünde gerginliği hisset. / 20 saniye bekle, taraf değiştir.
+! Yavaş bastır, ani çekme.
+Boyun öne esnetme|Chin to Chest Stretch|esneme|boyun|Vücut ağırlığı|sn|esneme2('cene')
+Dik dur, ellerini başının arkasına koy. / Çeneni göğsüne doğru indir. / Ellerinin ağırlığı yeter, çekme. / 15-20 saniye bekle.
+! Kolunda uyuşma olursa bırak.
+Kalça çevirme|Hip Circles|esneme|kalca|Vücut ağırlığı|sn|esneme2('kalcacevir')
+Ayakların omuzdan geniş, ellerin belinde. / Kalçanla büyük bir daire çiz. / Dizlerin düz ama kilitsiz kalsın. / Yarı sürede yön değiştir.
+! Yavaş ve rahat yap.
+Köpük rulo, sırt|Foam Roll Upper Back|esneme|sirt,trapez|Diğer|sn|rulo_('sirt')
+Ruloyu kürek kemiklerinin altına koy, eller başının arkasında. / Kalçanı yerden kaldır. / Ayaklarınla iterek üst sırtında ileri geri yuvarlan. / Gergin noktada birkaç nefes bekle.
+! Ruloyu beline ve boynuna getirme.
+Köpük rulo, ön bacak|Foam Roll Quads|esneme|onbacak|Diğer|sn|rulo_('onbacak')
+Yüzüstü, ruloyu uyluklarının altına koy. / Dirseklerinin üstünde dur, karnın sıkı. / Kalça ile diz arasında yavaşça yuvarlan. / Gergin noktada birkaç nefes bekle.
+! Diz kapağının üstünden geçme.
+Köpük rulo, arka bacak|Foam Roll Hamstrings|esneme|arkabacak|Diğer|sn|rulo_('arkabacak')
+Otur, ruloyu uyluklarının altına koy, ellerin arkanda. / Kalçanı yerden kaldır. / Kalça ile diz arasında yuvarlan. / Gergin noktada bekle.
+! Dizinin arkasına bastırma.
+Köpük rulo, baldır|Foam Roll Calves|esneme|baldir|Diğer|sn|rulo_('baldir')
+Otur, ruloyu baldırlarının altına koy. / Ellerinle destek alıp kalçanı kaldır. / Bilek ile diz arasında yavaşça yuvarlan. / Gergin noktada bekle.
+! Dizinin arkasına bastırma.
+Köpük rulo, kalça|Foam Roll Glutes|esneme|kalca|Diğer|sn|rulo_('kalca')
+Rulonun üstüne otur, bir ayak bileğini diğer dizinin üstüne koy. / Ellerinle arkadan destek al. / Kalçanın üstünde ileri geri yuvarlan. / Taraf değiştir.
+! Bacağına yayılan ağrı olursa bırak.
+Yana lunge esnetme|Side Lunge Stretch|esneme|icbacak,kalca|Vücut ağırlığı|sn|esneme3('yanlunge')
+Ayaklarını çok geniş aç. / Bir dizini bükerek o yana otur, öbür bacağın düz kalsın. / İç bacağında gerilme hissedince bekle, sonra taraf değiştir.
+! Zıplayarak esneme.
+Yan yatarak ön bacak esnetme|Side Lying Quad Stretch|esneme|onbacak|Vücut ağırlığı|sn|esneme3('yanon')
+Yan yat, üstteki dizini bük. / Ayak bileğini tut ve topuğunu kalçana doğru çek. / Kalçanı hafifçe öne it ve bekle.
+! Dizin ağrırsa daha az çek.
+Kanepe esnetme|Couch Stretch|esneme|onbacak|Vücut ağırlığı|sn|esneme3('kanepe')
+Dizini kanepe ya da sehpanın dibine koy, ayağını üstüne yasla. / Öbür ayağını öne bas. / Kalçanı sıkıp gövdeni yavaşça dikleştir ve bekle.
+! Dizinin altına minder koy, belini kavislendirme.
+İğneye iplik|Thread the Needle|esneme|sirt,omuz|Vücut ağırlığı|sn|esneme3('igne')
+Dört ayak üstünde dur. / Bir kolunu öbür kolunun altından karşı tarafa uzat, omzunu yere yaklaştır. / Nefes alarak bekle, sonra taraf değiştir.
+! Ağırlığını boynuna bindirme.
+Sfenks|Sphinx Stretch|esneme|karin,bel|Vücut ağırlığı|sn|esneme3('sfenks')
+Yüzüstü uzan, dirseklerini omuzlarının altına koy. / Ön kollarına dayanarak göğsünü kaldır. / Kalçan yerde, nefes alarak bekle.
+! Kobradan daha yumuşaktır. Belinde ağrı olursa in.
+Duvarda bacak yukarı|Legs Up the Wall|esneme|arkabacak,baldir|Vücut ağırlığı|sn|esneme3('duvarbacak')
+Kalçan duvara yakın sırtüstü uzan. / Bacaklarını duvara yaslayarak yukarı uzat. / Kollarını yana bırak ve 1-5 dakika dinlen.
+! Ayakların uyuşursa indir.
+Ayak bileği duvar esnetmesi|Knee to Wall Ankle Mobilization|esneme|baldir|Vücut ağırlığı|tekrar|esneme3('bilekduvar')
+Duvarın önünde tek diz üstüne çök, öndeki ayağın duvardan birkaç santim uzakta olsun. / Topuğunu kaldırmadan dizini duvara doğru it. / Geri gel, 10-15 kez tekrarla.
+! Topuğun kalkıyorsa duvara yaklaş.
+Tek bacak öne uzanma|Single Leg Seated Forward Fold|esneme|arkabacak,bel|Vücut ağırlığı|sn|esneme3('tekuzan')
+Otur, bir bacağını uzat, öbür ayağının tabanını iç uyluğuna yasla. / Kalçandan öne eğilip ayağına uzan. / Bekle, sonra bacak değiştir.
+! Sırtını zorla yuvarlama, ayağına yetişmen gerekmez.
+Savaşçı pozu|Warrior Pose|esneme|kalca,onbacak,omuz|Vücut ağırlığı|sn|esneme3('savasci')
+Uzun bir adım at, arkadaki ayağını dışa çevir. / Öndeki dizini bük, kollarını yukarı uzat. / Nefes alarak bekle, sonra taraf değiştir.
+! Öndeki dizin ayak bileğini fazla geçmesin.

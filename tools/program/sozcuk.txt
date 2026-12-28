@@ -1,0 +1,138 @@
+# İsim eşleştirme sözlüğü. "ortak sözcük: yazılışlar" biçiminde; Android (PlanText.kt) ve web (kur.js) aynı kuralı uygular.
+# Bir satır birden çok sözcüğe çevrilebilir. "-" satırındakiler yok sayılır.
+# @sınıf satırı, ayırt edici sözcükleri verir: yazılan adda olup hareketin adında olmayan ayırt edici eşleşmeyi bozar.
+# ~doğru: sık yazım farkları (tek sözcük, çoğul eki atılmış)
+~fly: flye, flie, fyle
+~press: pres, presse
+~crunch: crunche, crunc
+~up: ups
+~down: downs
+~in: ins
+~squat: squad, skuat, squot, sguat
+~triceps: tricep
+~biceps: bicep
+~dumbbell: dumbell, dumbel, dumbbel, dumble
+~kopru: koprusu
+~stretch: strech
+@ekip: dambil halter kablo makine smith kettlebell ez lastik plaka saglik pilates aski landmine trapbar vucut halat tekerlek zincir sandbag safety
+@aci: egimli tersegimli duzsehpa yuksekte
+@poz: ayakta oturarak yatarak yuzustu dizustu yerde asilarak
+@taraf: tekkol tekbacak donusumlu cift
+@tutus: dar genis ters notr cekic karisik
+@yer: ustten alttan arkadan enseye onden
+@yon: icyon disyon capraz
+@tarz: agirlikli destekli patlayici yarim sumo romanian duzbacak yukseltide bulgar yuruyus geri yana askidan power split
+-: the, ile, palms up, palm up, over a bench, off a bench, with a, ile yapilan, makarada, iso lateral, iso, isolateral, powerlifting, no money,  with, hareketi, hareket, on, a, an, to, and, ve, of, using, exercise, grip, tutus, tutuslu, tutusla, medium grip, medium, normal, regular, orta tutus, overhand, overhand grip, pronated, pronated grip, ustten tutus, attachment, handle, version, style, olympic, traditional, classic, klasik, basic
+dambil: db, dumbbell, dumbell, dumbel, dumbbells, dambilla, dambilli, dambillar, dumbel, dumbbel
+halter: bb, barbell, barbel, bar bell, halterle, straight bar, duz bar, barla, bar ile
+kablo: cable, cables, kabloda, kabloyla, pulley, makara, low pulley, alt makara, cable machine, kablo makinesi, bar attachment, sz bar attachment
+makine: machine, makina, makinede, makinasi, makinesi, makinada, makineyle, leverage, lever, plate loaded, machine plate, plate machine, hammer strength
+smith: smith machine, smith makinesi, smith makinede, smithte, smith makinada, smith press machine
+kettlebell: kb, kettle bell, kettlebells, girya
+ez: ez bar, ezbar, z bar, z bari, ez curl bar, e z curl bar, e z curl, ez bari, sz bar, w bar
+lastik: band, bands, banded, resistance band, lastikle, direnc lastigi, direnc bandi, bant, bantla, resistance bands
+plaka: plate, plates, plakayla, plakali, weight plate
+saglik: medicine ball, med ball, saglik topu, slam ball
+pilates: exercise ball, swiss ball, stability ball, physioball, fitness ball, pilates topu, gym ball, topla, topta, bosu ball
+aski: suspended, suspension, trx, askida, ring, rings, halka, halkada, halkali
+halat: rope, ip, halatla, rope attachment, ipli, halatli
+vucut: bodyweight, body weight, vucut agirligi, vucut agirlikli, aletsiz, ekipmansiz, bw
+trapbar: trap bar, hex bar, trapbar, hexbar
+landmine: land mine
+tekerlek: ab wheel, ab roller, ab wheel rollout, karin tekerlegi, karin tekeri, ab rollout, wheel rollout
+safety: safety bar, ssb
+sandbag: sand bag, kum torbasi
+egimli: incline, inclined, egimde, ust gogus, egik, incline bench
+tersegimli: decline, declined, ters egimli, alt gogus, decline bench
+duzsehpa: flat, flat bench, duz sehpa, duz sehpada, duz bench
+ayakta: standing, stand
+oturarak: seated, sitting, seat, oturarken, oturur, oturarakta
+yatarak: lying, supine, sirtustu, yatis, laying
+yuzustu: prone, face down
+dizustu: kneeling, diz ustu, diz ustunde, half kneeling, dizler ustunde, diz cokerek
+yerde: floor, yerden, on floor
+tekkol: one arm, single arm, one handed, one hand, single handed, tek kol, tek kolla, tek el, onearm, 1 arm, unilateral, single dumbbell, one dumbbell
+tekbacak: one leg, single leg, one legged, single legged, tek bacak, tek bacakla, one leg barbell, tek ayak, 1 leg
+donusumlu: alternate, alternating, donusumlu olarak, sirayla
+cift: two arm, two arms, both arms, cift kol, cift kolla, cift el, iki kol, double, two, cift bacak
+capraz: cross body, across body, caprazlama, crossbody
+dar: close, narrow, close grip, narrow grip, dar tutus, narrow stance, close stance, dar durus
+genis: wide, wide grip, genis tutus, wide stance, genis durus
+ters: palms down, palm down, reverse, reverse grip, underhand, underhand grip, supinated, supinated grip, ters tutus, alttan tutus
+notr: neutral, neutral grip, notr tutus, parallel grip, palms in, palm in, palms facing in, facing in, hammer grip, paralel tutus
+cekic: hammer, cekicleme
+karisik: mixed, mixed grip, karisik tutus
+enseye: behind the neck, behind neck, enseden, ense arkasi, behind the head, boyun arkasi
+arkadan: behind the back, behind back, sirt arkasi, arkada
+agirlikli: weighted, agirlikla, yuklu
+destekli: assisted, yardimli, destek
+patlayici: plyo, plyometric, explosive, clap, clapping, alkisli, alkis
+bulgar: bulgarian
+yuruyus: walking, yuruyerek, walk
+askidan: hang, hanging clean, from hang
+yukseltide: deficit, elevated bulgarian
+geri: backward, geriye, geri adim
+yana: side, lateral, yandan, yan
+romanian: romanya, romen, rumen, romanian style
+duzbacak: stiff leg, stiff legged, straight leg, straight legged, duz bacak, stifflegged, stiff
+benchpress: bench press, bench, benchpres, bench pres, bencpres, benc pres, benc, sehpada press
+gogus press: chest press
+omuz press: overhead shoulder press, shoulder press, overhead press, military press, over head press, omuz presi, basustu press, bas ustu press, omuz itis, strict press, strict military press
+yana acis: lateral raise, side raise, side lateral raise, side lateral, yan acis, yana acis, lateral acis, yan kaldiris, yan omuz acis, omuz yana acis, side laterals, deltoid raise, lat raise, side delt raise, yana kaldirma
+on acis: front raise, on acis, one acis, on omuz acis, on kaldiris, front dumbbell raise, front delt raise, one kaldirma, on omuz
+arka omuz acis: rear delt raise, rear delt fly, rear delt, reverse fly, rear lateral raise, rear deltoid raise, bent over lateral raise, bent over rear delt raise, bent over lateral, rear raise, arka omuz acis, ters fly, rear lateral, back fly, arka omuz, rear delt row machine
+omuz silkme: shrug, silkme, trapez silkme, shoulder shrug
+dikcekis: upright row, dik cekis, dik cekme, upright
+fly: gogus acis, chest fly, pec fly, pectoral fly, fly acis
+pecdeck: pec deck, butterfly, kelebek makinesi, peck deck, pecdec, pec dec
+sinav: push up, pushup, press up, pushups, sinav cekme
+barfiks: pull up, pullup, bar fiks, barfix, barfiks cekme
+chinup: chin up, chin, ters barfiks
+mekik: sit up, situp, mekik cekme
+pulldown: pull down, lat pulldown, lat pull down, lat pull, lat cekis, lat makinesi, lat, pulldown bar
+pushdown: push down, press down, pressdown, triceps pushdown, triceps push down, triceps pressdown, asagi itis, triceps asagi itis
+kickback: kick back, geri itis
+triceps extension: tricep extension, french press, triceps uzatma, triceps press
+basustu: overhead, over head, bas ustu, basustunde, bas ustunde, kafa ustu
+skullcrusher: skull crusher, lying triceps extension, lying triceps press, alna indirme, nose breaker, yatarak triceps extension
+curl: biceps curl, bicep curl, arm curl, kol curl, biceps bukme, biceps
+preacher: scott, larry scott, scott bench, preacher bench
+konsantrasyon: concentration, konsantre
+bilek: wrist, palm up wrist, palms up wrist
+row: cekis, kurek cekis, rows
+bentover: bent over, egilerek, one egik, bentover, bent
+deadlift: dead lift, olu kaldiris, yerden kaldirma
+squat: skuat, comelme, squatlar, full squat, back squat, high bar squat, low bar squat, ass to grass
+on squat: front squat
+legpress: leg press, bacak press, bacak itis
+legcurl: leg curl, hamstring curl, bacak curl, bacak bukme, lying leg curl, ham curl
+legextension: leg extension, quad extension, bacak acma, bacak extension
+calfraise: calf raise, calf, baldir kaldirma, kalf raise, kalf, calve raise, heel raise, topuk kaldirma, calf rai
+legraise: leg raise, bacak kaldirma, bacak kaldiris
+dizcekme: knee raise, diz cekme, diz cekis, knee tuck, knee up, leg pull in, pull in
+asilarak: hanging, asili, asilarak, barda asilarak
+hipthrust: hip thrust, kalca itis, kalca itisi, hip trust
+kopru: bridge, glute bridge, butt lift, kalca koprusu, hip bridge, hip raise, butt lift bridge
+stepup: step up, basamak cikma, kutuya cikma, box step up
+hipabduction: hip abduction, abduction, abductor, dis bacak, thigh abductor, outer thigh, leg abduction
+hipadduction: hip adduction, adduction, adductor, ic bacak, thigh adductor, inner thigh, groin machine
+hyperextension: back extension, hiper ekstansiyon, sirt mekigi, hyper extension, hiperextension
+goodmorning: good morning, gunaydin
+crunch: karin mekigi, yarim mekik, ab crunch
+woodchop: wood chop, woodchopper, wood chopper, oduncu
+mountainclimber: mountain climber, dagci
+skierg: ski erg
+rusdonusu: russian twist, rus donusu, russian
+sidebend: side bend, yana egilme, yan egilme
+farmer walk: farmer walk, farmer carry, farmer walks, ciftci yuruyusu
+esnetme: stretch, stretching, germe, esneme
+kosubandi: treadmill, kosu bandi, treadmill run, running treadmill, jogging treadmill, jog, jogging
+bisiklet: bike, bicycling, stationary bike, spinning, cycling, spin bike
+lunge: hamle, lunge squat
+yuksek: high
+sprint: sprints
+romanian deadlift: rdl, romanian dl
+rotasyon: rotation, donus, donme
+rulo: foam roll, foam roller, smr, myofascial release, foam rolling, kopuk rulo
+icyon: internal, ice
+disyon: external, disa

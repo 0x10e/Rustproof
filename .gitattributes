@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.webp binary
+*.bin binary
+*.wav binary
+*.ogg binary
+*.ttf binary
+*.jar binary
+web/uc-veri.js -diff linguist-generated
+web/sounds.js -diff linguist-generated
+web/library.js linguist-generated
+web/programlar.js linguist-generated
+tools/karakter/kaynak/** linguist-vendored

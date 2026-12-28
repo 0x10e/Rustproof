@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.apk
+*.log
+.shots/
+__pycache__/
+# Yerelde üretilen önbellek
+tools/karakter/kaynak/.govde-*.pkl
+tools/karakter/kaynak/.onb/
+# İmza anahtarları depoya girmez
+*.keystore
+*.jks
+# Kaynağı belli olmayan test fotoğrafları
+app/src/androidTest/assets/v*.jpg

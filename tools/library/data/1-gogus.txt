@@ -1,0 +1,192 @@
+Bench press|Barbell Bench Press|gogus|triceps,omuz|Halter|tekrar|bench_()
+Sehpaya uzan, gözlerin barın altında, ayakların yerde olsun. Barı omuzdan biraz geniş tut. / Kürek kemiklerini geriye ve aşağıya çekip sehpaya bastır. / Barı kontrollü şekilde göğsünün alt kısmına indir. Dirseklerin gövdeyle 45-70 derece açı yapsın. / Barı yukarı ve hafifçe omuzlarına doğru it.
+! Dirsekleri tam yana açma ve barı göğsünde zıplatma. Ağır çalışırken emniyet kolu ya da yardımcı kullan.
+Eğimli bench press|Incline Barbell Bench Press|gogus|omuz,triceps|Halter|tekrar|bench_('bar',32)
+Sehpayı 30 dereceye ayarla, sırtını ve kalçanı yasla. / Barı omuzdan biraz geniş tut, omuzlarının üstüne getir. / Barı köprücük kemiğinin hemen altına indir. / Dirseklerini kilitlemeye zorlamadan yukarı it.
+! Eğim 45 dereceyi geçerse yük göğüsten omuza kayar.
+Ters eğimli bench press|Decline Barbell Bench Press|gogus|triceps,omuz|Halter|tekrar|bench_('bar',-18)
+Ayaklarını desteklere sabitle, sehpaya yavaşça uzan. / Barı omuzdan biraz geniş tut, göğsünün üstünde sabitle. / Barı göğsünün alt çizgisine indir. / Düz bir hat üzerinde yukarı it.
+! Barı boynuna doğru kaydırma. Bu harekette yardımcı bulundur.
+Geniş tutuş bench press|Wide Grip Bench Press|gogus|omuz,triceps|Halter|tekrar|bench_('bar',w=38)
+Barı omuz genişliğinin yaklaşık bir buçuk katı açıklıkta tut. / Kürek kemiklerini sıkıştır, göğsünü yukarıda tut. / Barı göğsünün ortasına yavaşça indir. / Göğsünü sıkarak yukarı it.
+! Tutuş çok genişse omuz zorlanır. Omzunda ağrı olursa tutuşu daralt.
+Dambıl bench press|Dumbbell Bench Press|gogus|triceps,omuz|Dambıl|tekrar|bench_('db')
+Dambılları dizlerinin üstünden alıp sehpaya uzan. / Dambılları göğsünün iki yanında, bileklerin dirseklerinin üstünde olacak şekilde tut. / Yukarı iterken dambılları birbirine yaklaştır. / Göğsünde gerilme hissedene kadar yavaşça indir.
+! Dambılları omuz hizasından çok aşağı sarkıtma.
+Eğimli dambıl press|Incline Dumbbell Press|gogus|omuz,triceps|Dambıl|tekrar|bench_('db',32)
+Sehpayı 30 dereceye ayarla, dambılları omuz hizasına getir. / Kürek kemiklerini sehpaya bastır, göğsünü aç. / Dambılları yukarı itip üstte birbirine yaklaştır. / Üst göğsün gerilene kadar kontrollü indir.
+! Belini sehpadan kaldırıp yükü düz press gibi itme.
+Ters eğimli dambıl press|Decline Dumbbell Bench Press|gogus|triceps,omuz|Dambıl|tekrar|bench_('db',-18)
+Ayaklarını sabitle, dambılları göğsüne yakın tutarak uzan. / Dambılları alt göğsünün iki yanında başlat. / Yukarı itip üstte yaklaştır. / Aynı yoldan yavaşça indir.
+! Set bitince dambılları yana atma, önce göğsüne çekip doğrul.
+Nötr tutuş eğimli press|Hammer Grip Incline Bench Press|gogus|omuz,triceps|Dambıl|tekrar|bench_('notr',32)
+Eğimli sehpaya yaslan, avuç içlerin birbirine baksın. / Dirseklerini gövdene yakın tut. / Dambılları omuzlarının üstüne doğru it. / Dirseklerin gövdenin biraz altına inene kadar indir.
+! Omzu hassas olanlar için daha rahat bir tutuştur ama bilekler yine dik durmalı.
+Tek kol dambıl bench press|One Arm Dumbbell Bench Press|gogus|triceps,karin|Dambıl|tekrar|bench_('db',one=True)
+Sehpaya uzan, dambılı tek elinle omuz hizasında tut. / Karnını sık, iki ayağını yere sağlam bas. / Dambılı omzunun üstüne it. / Gövden dönmeden yavaşça indir.
+! Gövden ağırlığa doğru dönüyorsa kilo fazladır.
+Yerde dambıl press|Dumbbell Floor Press|gogus|triceps,omuz|Dambıl|tekrar|yerpress()
+Yere sırtüstü uzan, dizlerini bük. / Dambılları göğsünün iki yanında tut. / Yukarı iterek kollarını uzat. / Üst kolların yere hafifçe değene kadar indir, kısa bekle.
+! Dirseklerini yere çarpma.
+Smith bench press|Smith Machine Bench Press|gogus|triceps,omuz|Smith|tekrar|bench_('smith')
+Sehpayı bar alt göğsüne inecek şekilde yerleştir. / Barı omuzdan biraz geniş tut ve kilidini aç. / Göğsüne hafifçe değene kadar indir. / Yukarı it, set bitince barı kilitle.
+! Emniyet pimlerini, sehpaya tam yaslandığında bar göğsüne baskı yapmayacak yükseklikte ayarla. Önce boş barla dene.
+Smith eğimli press|Smith Machine Incline Press|gogus|omuz,triceps|Smith|tekrar|bench_('smith',32)
+Sehpayı 30 derece eğ, bar köprücük kemiğinin altına insin. / Barı omuzdan biraz geniş tutup kilidini aç. / Kontrollü indir. / Göğsünü sıkarak it.
+! Bar boğazına doğru iniyorsa seti durdur ve sehpayı bar üst göğsüne inecek şekilde yeniden yerleştir.
+Makinede göğüs press|Machine Chest Press|gogus|triceps,omuz|Makine|tekrar|makpress()
+Koltuğu kollar göğsünün ortasına gelecek şekilde ayarla. / Sırtını yasla, kürek kemiklerini geriye çek. / Kolları öne doğru it, dirseklerini sertçe kilitleme. / Göğsün gerilene kadar yavaşça geri gel.
+! İterken omuzlarını öne yuvarlama.
+Makinede eğimli press|Machine Incline Chest Press|gogus|omuz,triceps|Makine|tekrar|makpress(1)
+Koltuğu kollar üst göğüs hizasında olacak şekilde ayarla. / Sırtını yasla, göğsünü yukarı kaldır. / Kolları yukarı ve öne it. / Yavaşça başlangıca dön.
+! Omuzlarını kulaklarına çekme.
+Makinede ters eğimli press|Machine Decline Chest Press|gogus|triceps,omuz|Makine|tekrar|makpress(-1)
+Kollar alt göğüs hizasında olacak şekilde otur. / Sırtını yasla, göğsünü aç. / Kolları öne ve hafif aşağı it. / Kontrollü geri dön.
+! Ağırlık plakalarını birbirine vurdurma.
+Dips|Chest Dips|gogus|triceps,omuz|Vücut ağırlığı|tekrar|dips()
+Paralel barlarda kollarını uzatarak dur. / Göğsü çalıştırmak için gövdeni hafifçe öne eğ. / Üst kolların yere paralel olana kadar in. / Avuçlarınla iterek yüksel.
+! Omzunda gerilme acısı varsa daha az in. Salınım yapma.
+Ağırlıklı dips|Weighted Dips|gogus|triceps,omuz|Vücut ağırlığı|tekrar|yuk(dips())
+Ağırlık kemerine plaka tak, barlarda kollarını uzat. / Gövdeni hafif öne eğ. / Üst kolların yere paralel olana kadar in. / İterek yüksel.
+! Önce 12 temiz dips yapabilmelisin.
+Destekli dips|Assisted Dips|gogus|triceps,omuz|Makine|tekrar|destek(dips())
+Destek ağırlığını ayarla, basamağa çıkıp tutamakları kavra. / Dizlerini sırayla platforma koy, kollarını uzat, gövdeni hafif öne eğ. / Üst kolların yere paralel olana kadar in. / İterek yüksel.
+! Ağırlık arttıkça hareket kolaylaşır. Güçlendikçe desteği azalt.
+Cable fly|Cable Crossover|gogus|omuz|Kablo|tekrar|cross_()
+Makaraları yukarıya ayarla, bir ayağın önde dur. / Dirseklerini hafif bük ve bu açıyı koru. / Ellerini kucaklar gibi öne ve aşağıya getir. / Göğsün gerilene kadar yavaşça aç.
+! Hareketi press gibi dirsekten yapma, dirsek açısı sabit kalsın.
+Orta makara fly|Mid Cable Fly|gogus|omuz|Kablo|tekrar|cross_('orta')
+Makaraları göğüs hizasına ayarla, bir adım öne çık. / Kollarını yanlara aç, dirsekler hafif bükük olsun. / Ellerini göğsünün önünde birleştir. / Yavaşça geri aç.
+! Kollarını gövdenin çok gerisine açma.
+Alt makara fly|Low Cable Fly|gogus|omuz|Kablo|tekrar|cross_('alt')
+Makaraları en alta al, tutamakları tut, bir adım öne çık. / Dirseklerin hafif bükükken ellerini yukarı ve öne getir. / Ellerini göz hizasının altında birleştir, üst göğsünü sık. / Yavaşça indir.
+! Omuzlarını yukarı kaldırıp hareketi trapeze verme.
+Lastikle fly|Band Crossover|gogus|omuz|Direnç lastiği|tekrar|cross_('bant')
+Lastiği arkanda göğüs hizasında sabitle. / Bir ayak önde, dirsekler hafif bükük dur. / Ellerini önünde birleştir. / Lastiğin seni çekmesine izin vermeden yavaşça aç.
+! Lastiğin sağlam bağlandığını ve yırtık olmadığını kontrol et.
+Dambıl fly|Dumbbell Fly|gogus|omuz|Dambıl|tekrar|fly()
+Sehpaya uzan, dambılları göğsünün üstünde avuçlar birbirine bakacak şekilde tut. / Dirseklerini hafif bük. / Kollarını yanlara omuz hizasına kadar aç. / Aynı yayı izleyerek yukarıda birleştir.
+! Hafif kiloyla çalış. Dirseği düzleştirmek omza ve bicepse fazla yük bindirir.
+Eğimli dambıl fly|Incline Dumbbell Fly|gogus|omuz|Dambıl|tekrar|fly('db',32)
+Sehpayı 30 dereceye ayarla, dambılları üst göğsünün üstünde tut. / Dirseklerin hafif bükük kalsın. / Kollarını yanlara aç. / Üst göğsünü sıkarak birleştir.
+! Dambılları omuz hizasından aşağı düşürme.
+Ters eğimli dambıl fly|Decline Dumbbell Fly|gogus|omuz|Dambıl|tekrar|fly('db',-18)
+Ayaklarını sabitleyip uzan, dambılları alt göğsünün üstünde tut. / Dirsekler hafif bükük, kollarını yanlara aç. / Göğsün gerilince dur. / Yay çizerek yukarı birleştir.
+! Kısa sürede baş dönmesi olursa seti bırak.
+Tek kol dambıl fly|One Arm Dumbbell Fly|gogus|omuz,karin|Dambıl|tekrar|fly('db',0,one=True)
+Sehpaya uzan, tek elinde dambıl göğsünün üstünde olsun. / Karnını sıkıp gövdeni sabitle. / Kolunu yana doğru aç. / Aynı yoldan yukarı getir.
+! Çok hafif kiloyla başla, denge zorlaşır.
+Kablo ile sehpa fly|Flat Bench Cable Fly|gogus|omuz|Kablo|tekrar|fly('cable')
+Sehpayı iki alt makaranın ortasına koy ve uzan. / Tutamakları göğsünün üstünde tut. / Kollarını yanlara aç, dirsek açısını koru. / Göğsünü sıkarak birleştir.
+! Kabloyu bırakırken sert çekilmesine izin verme.
+Eğimli kablo fly|Incline Cable Fly|gogus|omuz|Kablo|tekrar|fly('cable',32)
+Eğimli sehpayı iki alt makaranın ortasına koy. / Tutamakları üst göğsünün üstünde birleştir. / Kollarını yavaşça yanlara aç. / Üst göğsünü sıkarak kapat.
+! Omuzların sehpadan kalkmasın.
+Pec deck|Butterfly Machine|gogus|omuz|Makine|tekrar|pec()
+Koltuğu tutamaklar göğüs hizasında olacak şekilde ayarla. / Sırtını yasla, dirseklerini hafif bük. / Kollarını önünde birleştir ve bir saniye sık. / Göğsün gerilene kadar yavaşça aç.
+! Kolları omuz hizasının gerisine zorlama.
+Şınav|Push Up|gogus|triceps,omuz,karin|Vücut ağırlığı|tekrar|pushup()
+Ellerini omuzdan biraz geniş koy, vücudun baştan topuğa düz olsun. / Karnını ve kalçanı sık. / Göğsün yere yaklaşana kadar in, dirsekler 45 derece açık olsun. / Yeri iterek yüksel.
+! Belini çökertme, kalçanı havaya kaldırma.
+Diz üstünde şınav|Knee Push Up|gogus|triceps,omuz|Vücut ağırlığı|tekrar|pushup(diz=True)
+Dizlerini yere koy, ellerini omuzdan biraz geniş yerleştir. / Dizden omza düz bir çizgi oluştur. / Göğsünü yere yaklaştır. / Yeri iterek kollarını uzat.
+! Kalçanı geride bırakma, gövden dizden itibaren tek parça insin.
+Eller yüksekte şınav|Incline Push Up|gogus|triceps,omuz|Vücut ağırlığı|tekrar|pushup(el_y=42)
+Ellerini sehpa ya da sağlam bir kutuya koy. / Ayaklarını geri al, vücudunu düz tut. / Göğsünü kutunun kenarına yaklaştır. / İterek yüksel.
+! Kutunun kaymadığından emin ol. Yükseklik arttıkça hareket kolaylaşır.
+Ayaklar yüksekte şınav|Decline Push Up|gogus|omuz,triceps|Vücut ağırlığı|tekrar|pushup(yuk=42)
+Ayaklarını sehpaya, ellerini yere koy. / Vücudunu düz tut, karnını sık. / Göğsünü yere yaklaştır. / Yeri iterek yüksel.
+! Bel boşluğun artıyorsa ayak yüksekliğini azalt.
+Dar şınav|Close Grip Push Up|triceps|gogus,omuz|Vücut ağırlığı|tekrar|pushup(w=9,el='dar')
+Ellerini göğsünün altında birbirine yakın koy. / Dirseklerini gövdene yakın tut. / Göğsünü ellerine yaklaştır. / Triceps ile iterek yüksel.
+! Bileklerin ağrırsa ellerini biraz ayır.
+Ayaklar topta şınav|Push Up Feet on Ball|gogus|triceps,karin|Diğer|tekrar|pushup(yuk=46,ball_=True)
+Ayaklarını pilates topunun üstüne koy, ellerini yere yerleştir. / Karnını sıkıp vücudunu düz tut. / Top kaymadan göğsünü indir. / Yeri iterek yüksel.
+! Önce normal şınavda rahat olmalısın, denge zorlaşır.
+Dambıl pullover|Dumbbell Pullover|gogus|sirt,triceps|Dambıl|tekrar|pullover()
+Sehpaya uzan, dambılın ucunu iki elinle göğsünün üstünde tut. / Dirseklerin hafif bükük olsun. / Dambılı başının arkasına doğru yay çizerek indir. / Göğsün ve sırtın gerilince aynı yoldan geri getir.
+! Belini sehpadan aşırı kaldırma, dambılın plakalarının sıkı olduğundan emin ol.
+Düz kol pullover|Straight Arm Pullover|gogus|sirt|Dambıl|tekrar|pullover(True)
+Sehpaya uzan, dambılı kolların neredeyse düzken göğsünün üstünde tut. / Kaburgalarını aşağıda tut, karnını sık. / Kollarını başının arkasına indir. / Aynı yoldan yukarı getir.
+! Omuz hareketliliğin yetmiyorsa daha az indir.
+Halter pullover|Barbell Pullover|gogus|sirt,triceps|Halter|tekrar|pullover(p='bar')
+Sehpaya uzan, barı omuz genişliğinde göğsünün üstünde tut. / Dirsekler hafif bükük kalsın. / Barı başının arkasına doğru indir. / Göğsünü sıkarak geri getir.
+! Hafif başla. Bar elinden kaymasın diye baş parmağını sar.
+Lastikle eğimli press|Incline Bench Press with Bands|gogus|triceps,omuz|Direnç lastiği|tekrar|bench_('band',32)
+Sehpayı 30 dereceye ayarla, lastiği altından geçirip uçlarını tut. / Ellerini omuz hizasına getir. / Yukarı itip göğsünü sık. / Lastiği kontrol ederek indir.
+! Lastiğin sehpanın keskin kenarına sürtmesine izin verme.
+Halterle yerde press|Barbell Floor Press|gogus|triceps,omuz|Halter|tekrar|yerpress('bar')
+Yere sırtüstü uzan, dizlerini kır, barı göğüs hizasında tut. / Barı kontrollü indir, üst kolların yere hafifçe değsin. / Bir an dur, sonra barı düz yukarı it. / Dirseklerin gövdeyle 45 derece açı yapsın.
+! Dirseklerini yere çarpma. Barı sehpadan ya da yardımcıyla al.
+Lastikle bench press|Band Bench Press|gogus|triceps,omuz|Direnç lastiği|tekrar|bench_('band')
+Lastiği sehpanın altından geçir, uçlarını göğüs hizasında tut. / Kürek kemiklerini sık, ayakların yere bassın. / Ellerini yukarı itip birbirine yaklaştır. / Lastiğe karşı yavaşça geri in.
+! Lastiğin sehpadan kaymadığını ilk tekrardan önce dene.
+Smith ters eğimli press|Smith Machine Decline Press|gogus|triceps|Smith|tekrar|bench_('smith',-18)
+Ters eğimli sehpaya uzan, ayaklarını sabitle. / Barı alt göğüs hizasına indir. / Dirsekler hafif içeride, barı yukarı it. / Yukarıda dirseklerini kilitlemeden tekrar in.
+! Başın aşağıda olduğu için baş dönmesi olursa bırak ve otur.
+Ayakta kablo göğüs press|Standing Cable Chest Press|gogus|triceps,omuz,karin|Kablo|tekrar|kablogogus()
+Makaraları göğüs hizasına ayarla, sırtın makineye dönük dur. / Bir ayağını öne at, karnını sık. / Kolları öne it, eller önünde yaklaşsın. / Dirsekler gövde hizasına gelene kadar yavaşça dön.
+! Belini öne ya da arkaya bükme, gövde sabit kalsın.
+Svend press|Svend Press|gogus|omuz,triceps|Plaka|tekrar|svend()
+Bir plakayı avuçlarının arasında göğsünün önünde sık. / Sıkmayı bırakmadan kollarını öne uzat. / Bir an dur, göğsünü sık. / Aynı baskıyla geri çek.
+! Ağırlık düşük olsun, iş plakayı sıkmakta. Omuzlarını kaldırma.
+Geniş şınav|Wide Push Up|gogus|omuz,triceps|Vücut ağırlığı|tekrar|pushup(w=36)
+Ellerini omuzlarından bir karış daha geniş aç. / Baştan topuğa düz bir çizgi ol. / Göğsünü ellerinin arasına indir. / Yeri iterek kalk.
+! Omzunda batma olursa ellerini daralt.
+Tek kol şınav|One Arm Push Up|gogus|triceps,karin,omuz|Vücut ağırlığı|tekrar|tekkolsinav()
+Ayaklarını geniş aç, bir elini göğsünün altına koy, diğerini uyluğunun yanına al. / Karnını ve kalçanı sık, gövde dönmesin. / Dirseğin gövdeye yakın, göğsünü indir. / Yeri iterek kalk, sonra kol değiştir.
+! Gövden dönüyorsa önce elin yüksekte olduğu halini çalış.
+Alkışlı şınav|Clap Push Up|gogus|triceps,omuz|Vücut ağırlığı|tekrar|alkissinav()
+Normal şınav gibi in. / Yeri patlayıcı şekilde it, ellerin yerden kesilsin. / Havada ellerini bir kez çırp. / Dirseklerin yumuşak, yere in ve hemen devam et.
+! Bileğin ya da omzun ağrıyorsa yapma. Yorulunca bırak.
+Askıda şınav|Suspended Push Up|gogus|karin,triceps,omuz|Diğer|tekrar|askisinav()
+Askı kayışlarının kulplarını tut, gövden baştan topuğa düz olsun. / Karnını sık, göğsünü kulpların arasına indir. / Kulpların açılmasına izin verme. / İterek kalk.
+! Kayışlar omzuna sürtmesin, bel çökmesin.
+Halka dips|Ring Dips|gogus|triceps,omuz|Diğer|tekrar|halkadips()
+Halkaları gövdenin yanında tut, kolların düz. / Hafif öne eğil, dirseklerini kırıp yavaşça in. / Omuz dirsek hizasına gelince dur. / İterek kalk, yukarıda halkaları sabitle.
+! Önce normal dipste rahat olmalısın. Halkalar titriyorsa yarıda dur.
+Ters tutuş bench press|Reverse Grip Bench Press|gogus|triceps,omuz|Halter|tekrar|bench_('bar',w=26)
+Sehpaya uzan. Barı omuz genişliğinden biraz açık, avuçların yüzüne bakacak şekilde tut. / Dirseklerini gövdene yakın tutarak barı alt göğsüne indir. / Barı yukarı ve hafif geriye it.
+! Bar bu tutuşta elden kayabilir. Başparmağını barın çevresine sar, hafif çalış ve yanında biri dursun.
+Nötr tutuş dambıl press|Neutral Grip Dumbbell Press|gogus|triceps,omuz|Dambıl|tekrar|bench_('notr')
+Sehpaya uzan, dambılları avuçların birbirine bakacak şekilde göğsünün üstünde tut. / Dirseklerin gövdene yakın kalsın, dambılları göğsünün yanına indir. / Aynı yoldan yukarı it.
+! Omzun hassassa bu tutuş düz press'ten daha rahattır. Yine de ağrı varsa inişi kısalt.
+Dambıl squeeze press|Dumbbell Squeeze Press|gogus|triceps,omuz|Dambıl|tekrar|sikistir()
+Sehpaya uzan, iki dambılı göğsünün üstünde yan yüzlerinden birbirine bastır. / Bastırmayı hiç bırakmadan göğsüne indir. / Birbirine bastırmaya devam ederek yukarı it.
+! Dambıllar ayrılırsa göğüsteki gerilim kaybolur. Normal press'ten hafif ağırlık seç.
+Kablo bench press|Cable Bench Press|gogus|triceps,omuz|Kablo|tekrar|bench_('cable')
+Sehpayı iki alt makaranın ortasına koy, uzan ve kulpları göğsünün yanında tut. / Kulpları göğsünün üstünde birleşecek şekilde yukarı it. / Kabloya direnerek yavaşça indir.
+! Makaraların ikisi de aynı yükseklikte ve ağırlıkta olsun.
+Duraklamalı bench press|Paused Bench Press|gogus|triceps,omuz|Halter|tekrar|dur(bench_(),0)
+Normal bench press gibi yerleş, barı göğsüne kontrollü indir. / Bar göğsüne değince gerginliğini bozmadan 1-2 saniye bekle. / Durduğun yerden zıplatmadan yukarı it.
+! Beklerken barı göğsüne bırakma, sırtın ve bacakların gergin kalsın. Normalden hafif çalış.
+Tek kol kablo fly|Single Arm Cable Fly|gogus|omuz,karin|Kablo|tekrar|tekfly()
+Makaraya yan dur, kulpu göğüs hizasında tek elle tut, bir ayağını öne al. / Dirseğin hafif bükük, elini göğsünün önünden karşı tarafa geçir. / Göğsün gerilene kadar yavaşça geri aç.
+! Gövdeni döndürerek çekme, yalnız kolun hareket etsin.
+Tek kol makinede göğüs press|Single Arm Machine Chest Press|gogus|triceps,omuz,karin|Makine|tekrar|tekmakpress()
+Koltuğu kulplar göğüs hizana gelecek şekilde ayarla, sırtını yasla. / Tek kolunu öne it, öbür el kulpta beklesin. / Yavaşça geri al, tekrarları bitirince kol değiştir.
+! Gövden çalışan tarafa dönmesin, iki omzun da sırtlıkta kalsın.
+Dambıl yerde fly|Dumbbell Floor Fly|gogus|omuz|Dambıl|tekrar|yerfly()
+Yere sırtüstü uzan, dizlerini bük, dambılları göğsünün üstünde tut. / Dirseklerin hafif bükük, kollarını üst kolun yere değene kadar yana aç. / Göğsünü sıkarak yukarıda birleştir.
+! Kollarını yere çarpma. Yer, omzun fazla gerilmesini engeller.
+Duvarda şınav|Wall Push Up|gogus|triceps,omuz|Vücut ağırlığı|tekrar|duvarsinav()
+Duvardan bir kol boyu uzakta dur, avuçlarını omuz hizasında duvara koy. / Vücudun düz kalsın, dirseklerini bükerek göğsünü duvara yaklaştır. / Duvarı iterek başa dön.
+! Şınava yeni başlayanlar için uygundur. Kolay gelince ellerini daha alçak bir yere al.
+Okçu şınav|Archer Push Up|gogus|triceps,omuz,karin|Vücut ağırlığı|tekrar|okcu()
+Ellerini omuz genişliğinin iki katı kadar açıp şınav duruşu al. / Ağırlığını bir koluna kaydırarak in, öbür kolun düze yaklaşsın. / Yukarı itip öbür tarafa geç.
+! Kalçan dönmesin. En az 20 düzgün geniş şınav yapamıyorsan önce onu çalış.
+Hindu şınav|Hindu Push Up|gogus|omuz,triceps,bel|Vücut ağırlığı|tekrar|hindu()
+Kalçan yukarıda, kolların ve bacakların düz başla. / Başını ve göğsünü yere yakın geçirerek öne doğru dal. / Kollarını düzelterek göğsünü yukarı kaldır, sonra kalçanı geri it.
+! Belinde ağrı varsa sonundaki geriye bükülmeyi yapma.
+Derin şınav|Deficit Push Up|gogus|triceps,omuz|Vücut ağırlığı|tekrar|derinsinav()
+Ellerini şınav tutamağına ya da sabit iki yükseltiye koy. / Göğsün ellerinin hizasının biraz altına inene kadar in. / Gövden düz kalarak yukarı it.
+! Omzunun önünde ağrı hissedersen o kadar derine inme.
+Ağırlıklı şınav|Weighted Push Up|gogus|triceps,omuz,karin|Plaka|tekrar|agirsinav()
+Şınav duruşu al, yardımcın plakayı kürek kemiklerinin arasına koysun. / Belin çökmeden göğsün yere yaklaşana kadar in. / Plakayı oynatmadan yukarı it.
+! Plaka beline değil sırtının üst kısmına gelsin. İndirirken de yardım al.
+Lastikle şınav|Banded Push Up|gogus|triceps,omuz|Direnç lastiği|tekrar|bantsinav()
+Lastiği sırtından geçir, uçlarını avuçlarının altına al. / Şınav duruşunda kontrollü şekilde in. / Lastiğe karşı yukarı it, direnç yukarıda artar.
+! Lastiğin iki ucu da avucunun altında sıkışık olsun, yoksa fırlayabilir.
+Kademeli şınav|Staggered Push Up|gogus|triceps,omuz|Vücut ağırlığı|tekrar|kademelisinav()
+Şınav duruşunda bir elini öne, öbürünü geriye koy. / Gövden düz kalarak in. / Yukarı it, setin yarısında ellerinin yerini değiştir.
+! Omuzların yere paralel kalsın, bir yana dönme.

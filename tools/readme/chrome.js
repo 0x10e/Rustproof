@@ -1,0 +1,17 @@
+// Penceresiz Chrome sürücüsü (DevTools protokolü). Node 22+ ve Chrome ister.
+const {spawn}=require('child_process'),fs=require('fs'),os=require('os'),path=require('path');
+exports.ac=async(url,{w=411,h=891,s=2,koyu=false}={})=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cdp')),port=9300+Math.floor(Math.random()*600);
+ const p=spawn(process.env.CHROME||"C:/Program Files/Google/Chrome/Application/chrome.exe",['--headless=new','--use-angle=d3d11','--ignore-gpu-blocklist','--allow-file-access-from-files','--mute-audio','--user-data-dir='+dir,'--remote-debugging-port='+port,'about:blank'],{stdio:'ignore'});
+ let t;for(let i=0;i<60;i++){try{t=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type==='page');if(t)break}catch(e){}await new Promise(r=>setTimeout(r,150))}
+ const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const bek=new Map(),log=[];
+ let kayit=null;ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Page.screencastFrame'){g('Page.screencastFrameAck',{sessionId:m.params.sessionId});if(kayit)kayit.push([m.params.metadata.timestamp,m.params.data]);return}if(m.id){const b=bek.get(m.id);bek.delete(m.id);m.error?b[1](Error(m.error.message)):b[0](m.result)}else if(m.method==='Runtime.exceptionThrown')log.push('HATA '+(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text));else if(m.method==='Runtime.consoleAPICalled'&&m.params.type!=='log')log.push(m.params.type+' '+m.params.args.map(a=>a.value??a.description).join(' '))};
+ const g=(method,params={})=>new Promise((a,b)=>{const n=++id;bek.set(n,[a,b]);ws.send(JSON.stringify({id:n,method,params}))});
+ await g('Runtime.enable');await g('Page.enable');await g('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:s,mobile:w<700});await g('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:koyu?'dark':'light'}]});
+ await g('Page.navigate',{url});const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+ const js=async e=>{const r=await g('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description);return r.result.value};
+ return{g,js,log,bekle,
+ kayit:async()=>{kayit=[];await g('Page.startScreencast',{format:'png',everyNthFrame:1})},dur:async()=>{await g('Page.stopScreencast');const k=kayit;kayit=null;return k},
+ tikla:async(metin,sec='button,[data-a]')=>{const r=await js(`(()=>{const l=[...document.querySelectorAll(${JSON.stringify(sec)})].filter(b=>!b.closest('.eski,[inert]')&&((b.innerText||"").trim().startsWith(${JSON.stringify(metin)})||b.getAttribute('aria-label')===${JSON.stringify(metin)}));const b=l[0];if(!b)return 0;b.scrollIntoView({block:'center'});b.click();return 1})()`);if(!r)throw Error('yok: '+metin);await bekle(450)},
+ resim:async(f,o={})=>{const r=await g('Page.captureScreenshot',{format:'png',...o});fs.writeFileSync(f,Buffer.from(r.data,'base64'))},
+ surukle:async(x,y,dx,dy)=>{const m=(type,x,y,b=1)=>g('Input.dispatchMouseEvent',{type,x,y,button:'left',buttons:b,clickCount:1});await m('mousePressed',x,y);for(let i=1;i<=10;i++){await m('mouseMoved',x+dx*i/10,y+dy*i/10);await bekle(16)}await m('mouseReleased',x+dx,y+dy,0);await bekle(150)},
+ kapat:async()=>{try{await g('Browser.close')}catch(e){}p.kill();await bekle(300);try{fs.rmSync(dir,{recursive:true,force:true})}catch(e){}}}};

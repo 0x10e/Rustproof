@@ -1,0 +1,234 @@
+Barfiks|Wide Grip Pull Up|sirt|biceps,onkol|Vücut ağırlığı|tekrar|pullup(30)
+Barı avuçların karşıya bakacak şekilde omuzdan geniş tut. / Önce kürek kemiklerini aşağı çek. / Göğsünü bara doğru çekerken dirseklerini aşağı indir. / Çenen barı geçince yavaşça in ve kollarını uzat.
+! Bacaklarını sallayarak hız alma. Çekemiyorsan lastik ya da destekli makine kullan.
+Orta tutuş barfiks|Pull Up|sirt|biceps,onkol|Vücut ağırlığı|tekrar|pullup(22)
+Barı omuz genişliğinde, avuçlar karşıya bakacak şekilde tut. / Karnını sık, omuzlarını kulaklarından uzaklaştır. / Göğsünü bara doğru çek. / Kontrollü şekilde tamamen in.
+! Aşağıda kendini boşluğa bırakma.
+Ters tutuş barfiks|Chin Up|sirt|biceps,onkol|Vücut ağırlığı|tekrar|pullup(16)
+Barı omuz genişliğinde, avuçlar sana bakacak şekilde tut. / Kürek kemiklerini aşağı çek. / Dirseklerini gövdene yaklaştırarak yüksel. / Yavaşça in.
+! Çeneni uzatarak tekrar tamamlamaya çalışma.
+Nötr tutuş barfiks|Neutral Grip Pull Up|sirt|biceps,onkol|Vücut ağırlığı|tekrar|pullup(12,notr=True)
+Paralel tutamakları avuçlar birbirine bakacak şekilde tut. / Omuzlarını aşağı çek. / Göğsünü tutamaklara yaklaştır. / Kollarını uzatarak in.
+! Omzu hassas olanlar için genelde en rahat tutuştur. Yine de ağrı varsa bırak.
+Destekli barfiks|Assisted Pull Up|sirt|biceps,onkol|Makine|tekrar|destek(pullup(24))
+Destek ağırlığını ayarla, basamağa çıkıp barı omuzdan biraz geniş tut. / Barı bırakmadan dizlerini sırayla platforma koy. / Göğsünü bara doğru çek. / Kolların uzayana kadar yavaşça in.
+! Ağırlık arttıkça hareket kolaylaşır. Güçlendikçe desteği azalt.
+Ağırlıklı barfiks|Weighted Pull Up|sirt|biceps,onkol|Vücut ağırlığı|tekrar|yuk(pullup(22))
+Ağırlık kemerine plaka tak, barı omuz genişliğinde tut. / Kürek kemiklerini aşağı çek. / Göğsünü bara çek. / Tamamen ve yavaşça in.
+! Önce 10 temiz barfiks yapabilmelisin. Plakayı sallama.
+Muscle up|Muscle Up|sirt|gogus,triceps|Vücut ağırlığı|tekrar|muscleup()
+Barı omuzdan biraz geniş tut, kollar uzun başla. / Barı güçlü bir çekişle alt göğsüne doğru çek. / Dirseklerini hızla barın üstüne geçir ve öne eğil. / Kollarını uzatarak barın üstünde dur.
+! Önce 8-10 temiz barfiks ve dips yapabilmelisin.
+Ters row|Inverted Row|sirt|biceps,omuz|Vücut ağırlığı|tekrar|tersrow()
+Barı bel hizasına ayarla, altına uzan ve omuzdan geniş tut. / Topuklarını yere bas, vücudunu düz tut. / Göğsünü bara çek, kürek kemiklerini sıkıştır. / Yavaşça in.
+! Kalçan aşağı sarkmasın.
+Lat pulldown|Wide Grip Lat Pulldown|sirt|biceps|Kablo|tekrar|pulldown()
+Dizlerini yastığın altına sabitle, barı omuzdan geniş tut. / Göğsünü kaldır, hafifçe geriye yaslan. / Barı üst göğsüne doğru çek, dirseklerin aşağı insin. / Kolların uzayana kadar yavaşça bırak.
+! Barı ensene çekme ve gövdeni sallayarak çekme.
+Ters tutuş lat pulldown|Underhand Lat Pulldown|sirt|biceps|Kablo|tekrar|pulldown(17)
+Barı omuz genişliğinde, avuçlar sana bakacak şekilde tut. / Göğsünü kaldır, omuzlarını aşağı indir. / Barı üst göğsüne çek, dirsekler gövdeye yakın kalsın. / Yavaşça uzat.
+! Çok geriye yatarsan hareket row olur.
+V bar pulldown|V Bar Pulldown|sirt|biceps|Kablo|tekrar|pulldown(7,notr=True)
+V tutamağı avuçlar birbirine bakacak şekilde tut. / Göğsünü yukarıda tut. / Tutamağı göğsünün üstüne çek. / Sırtın gerilene kadar yavaşça bırak.
+! Omuzlarını kulaklarına kaldırma.
+Nötr tutuş lat pulldown|Neutral Grip Lat Pulldown|sirt|biceps|Kablo|tekrar|pulldown(18,notr=True)
+Avuçların birbirine bakacak şekilde omuz genişliğinde tut. / Göğsünü yukarıda tut, hafif geriye yaslan. / Dirseklerini yanlarına doğru çek. / Kolların uzayana kadar yavaşça bırak.
+! Gövdeni sallayarak çekme.
+Tek kol pulldown|One Arm Lat Pulldown|sirt|biceps|Kablo|tekrar|pulldown(tek=True)
+Tek tutamağı tut, dizlerini sabitle. / Omzunu aşağı indirerek başla. / Dirseğini kaburgalarına doğru çek. / Kolunu tamamen uzatarak bırak.
+! Gövdeni yana eğip ağırlığı onunla çekme.
+Düz kol pulldown|Straight Arm Pulldown|sirt|triceps|Kablo|tekrar|duzkol()
+Yüksek makaranın karşısında dur, kalçadan hafif öne eğil. / Kollarını neredeyse düz tut. / Barı yay çizerek uyluklarına indir. / Kollar göz hizasını geçene kadar yavaşça bırak.
+! Dirsek açın sabit kalsın, kollarını dirsekten değil omuzdan aşağı çek.
+Barbell row|Bent Over Barbell Row|sirt|biceps,bel|Halter|tekrar|row()
+Barı omuz genişliğinden biraz açık tut, dizlerini hafif bük. / Kalçanı geriye iterek gövdeni öne eğ, sırtın düz olsun. / Barı göbeğine doğru çek, kürek kemiklerini sıkıştır. / Kollarını uzatarak yavaşça indir.
+! Belini yuvarlama ve her tekrarda gövdeni kaldırma.
+Ters tutuş row|Underhand Barbell Row|sirt|biceps,bel|Halter|tekrar|row(w=16)
+Barı avuçların karşıya bakacak şekilde omuz genişliğinde tut. / Kalçadan öne eğil, sırtın düz kalsın. / Barı göbeğine çek, dirsekler gövdeye yakın geçsin. / Yavaşça indir.
+! Bicepsin zorlanıyorsa kilo azalt, bu tutuşta kol fazla yük alabilir.
+T-bar row|T-Bar Row|sirt|biceps,bel|Halter|tekrar|row('tbar',w=7)
+Barın iki yanında dur, tutamağı iki elinle tut. / Kalçadan eğil, göğsünü açık tut. / Ağırlığı göğsünün altına çek. / Sırtın gerilene kadar indir.
+! Ağırlık arttıkça beli yuvarlamak kolaylaşır, sırtını düz tutamıyorsan kilo düşür.
+Tek kol dambıl row|One Arm Dumbbell Row|sirt|biceps|Dambıl|tekrar|row(one=True)
+Bir dizini ve elini sehpaya koy, sırtın düz olsun. / Dambılı kolun uzunken tut. / Dirseğini kalçana doğru çek. / Kolunu uzatarak yavaşça indir.
+! Gövdeni döndürerek çekme.
+Çift dambıl row|Bent Over Dumbbell Row|sirt|biceps,bel|Dambıl|tekrar|row('notr',w=20)
+Dambılları tut, dizler hafif bükük kalçadan eğil. / Avuçların birbirine baksın. / Dambılları kalçana doğru çek. / Kollarını uzatarak indir.
+! Boynunu kaldırıp karşıya bakma, omurganla aynı hizada tut.
+Göğüs destekli row|Chest Supported Row|sirt|biceps,omuz|Dambıl|tekrar|gogusdestek()
+Eğimli sehpaya yüzüstü yaslan, ayakların yere bassın. / Dambılları kollar uzunken tut. / Dirseklerini geriye çek, kürek kemiklerini sıkıştır. / Yavaşça indir.
+! Göğsünü sehpadan kaldırma. Belini yormadan sırt çalıştırmak için iyidir.
+Seal row|Seal Row|sirt|biceps,omuz|Halter|tekrar|sealrow()
+Yüksek sehpaya yüzüstü uzan, bar altında olsun. / Barı omuzdan biraz geniş tut. / Barı sehpaya doğru çek. / Kolların uzayana kadar indir.
+! Bacaklarını kaldırarak hız alma.
+Cable row|Seated Cable Row|sirt|biceps|Kablo|tekrar|cablerow()
+Ayaklarını yasla, dizler hafif bükük olsun, dik otur. / Tutamağı göbeğine doğru çek. / Kürek kemiklerini bir saniye sıkıştır. / Sırtın gerilene kadar kollarını yavaşça uzat.
+! Gövdeni ileri geri sallama, en fazla hafif eğim olsun.
+Makinede row|Machine Row|sirt|biceps,omuz|Makine|tekrar|makinerow()
+Göğsünü yastığa yasla, tutamakları tut. / Omuzlarını aşağıda tut. / Dirseklerini geriye çekip sırtını sık. / Kollarını yavaşça uzat.
+! Göğsün yastıktan ayrılıyorsa kilo fazladır.
+Tek kol kablo row|Single Arm Seated Cable Row|sirt|biceps|Kablo|tekrar|tekcablerow()
+Otur, ayaklarını daya, tek tutamağı tut. / Sırtın dik, omzunun hafifçe öne uzamasına izin ver. / Dirseğini gövdene yakın geriye çek. / Yavaşça uzat, taraf değiştir.
+! Gövdeni çevirerek çekme.
+Ayakta kablo row|Standing Cable Row|sirt|biceps,bel|Kablo|tekrar|row('cable',torso=30,w=9)
+Alt makaranın karşısında dur, dizlerini hafif bük. / Kalçadan biraz eğil, sırtını düz tut. / Tutamağı karnına çek. / Kollarını yavaşça uzat.
+! Kablo seni öne çekiyorsa kiloyu azalt.
+Smith row|Smith Machine Row|sirt|biceps,bel|Smith|tekrar|row('smith')
+Barı diz hizasına ayarla, omuzdan biraz geniş tut. / Kalçadan öne eğil, sırtın düz kalsın. / Barı göbeğine çek. / Yavaşça indir.
+! Sabit yolda kalabilmek için barın kaval kemiğine yakın olduğundan emin ol.
+Kettlebell row|Kettlebell Row|sirt|biceps|Kettlebell|tekrar|row('kb',one=True)
+Bir elini ve dizini sehpaya koy. / Kettlebelli kolun uzunken tut. / Dirseğini kalçana doğru çek. / Kontrollü indir.
+! Omzun öne düşmesin.
+Lastikle row|Seated Band Row|sirt|biceps|Direnç lastiği|tekrar|cablerow(10)
+Yere otur, lastiği ayak tabanlarından ya da karşındaki sabit noktadan geçir. / Dik otur, dizlerini hafif bük. / Lastiği göbeğine doğru çek. / Yavaşça bırak.
+! Lastiğin ayağından kayıp yüzüne gelmemesi için iyice sabitle.
+Kablo pullover|Lying Cable Pullover|sirt|triceps|Kablo|tekrar|pullover(True,'cable')
+Sehpayı alt makaraya baş tarafı bakacak şekilde koy ve uzan. / Barı kollar neredeyse düzken tut. / Barı göğsünün üstüne getir. / Sırtın gerilene kadar başının arkasına bırak.
+! Belini kavislendirme.
+Aktif asılma|Active Hang|sirt|onkol,omuz|Vücut ağırlığı|sn|aski('dur')
+Barı omuz genişliğinde tut ve asıl. / Omuzlarını hafifçe aşağı çek, boynun uzun kalsın. / Karnını sık ve sallanmadan bekle. / Kontrollü şekilde in.
+! Omuz çıkığı geçirdiysen önce doktoruna sor.
+Hyperextension|Back Extension|bel|kalca,arkabacak|Vücut ağırlığı|tekrar|hiper()
+Uyluklarını yastığa yasla, topuklarını sabitle. Kalçan yastığın kenarında serbest olsun. / Kollarını göğsünde birleştir ya da ellerini başının yanına koy. / Kalçadan bükülerek in, sırtın düz kalsın. / Vücudun düz bir çizgi olana kadar kalk.
+! Yukarıda belini geriye kırma, düz çizgide dur.
+Ters hyperextension|Reverse Hyperextension|kalca|arkabacak,bel|Vücut ağırlığı|tekrar|tershiper()
+Sehpaya yüzüstü uzan, kalçan kenarda, bacakların aşağıda olsun. / Sehpayı sıkıca tut. / Kalçanı sıkarak bacaklarını gövde hizasına kaldır. / Yavaşça indir.
+! Bacaklarını savurma, gövde hizasını geçme.
+Superman|Superman|bel|kalca,omuz|Vücut ağırlığı|tekrar|superman()
+Yüzüstü uzan, kollarını öne uzat. / Karnını hafifçe sık, boynunu uzun tut. / Kollarını ve bacaklarını aynı anda birkaç santim kaldır. / İki saniye bekle, yavaşça in.
+! Yükseklik için zorlama, amaç kontrollü kasılma.
+Kuş köpek|Bird Dog|bel|kalca,karin|Vücut ağırlığı|tekrar|dort('kopek')
+Eller omuz, dizler kalça altında dört ayak dur. / Karnını sık, sırtını düz tut. / Bir kolunu öne, ters bacağını geriye uzat. / İki saniye bekle, taraf değiştir.
+! Kalçanı yana döndürme, belini çukurlaştırma.
+Good morning|Barbell Good Morning|arkabacak|kalca,bel|Halter|tekrar|goodm()
+Barı sırtının üstüne yerleştir, ayaklar kalça genişliğinde olsun. / Dizlerini hafif bük ve sabit tut. / Kalçanı geriye iterek öne eğil, sırtın düz kalsın. / Kalçanı öne iterek doğrul.
+! Çok hafif kiloyla öğren. Sırtın yuvarlanmaya başladığı yerde dur.
+Smith good morning|Smith Machine Good Morning|arkabacak|kalca,bel|Smith|tekrar|goodm('smith')
+Smith barını sırtının üstüne al, ayaklar kalça genişliğinde olsun. / Dizlerin hafif bükük kalsın. / Kalçanı geriye iterek öne eğil. / Kalçanı sıkarak doğrul.
+! Barın boynuna değil kaslarının üstüne oturması gerekir.
+Enseye lat pulldown|Behind the Neck Pulldown|sirt|biceps,omuz|Kablo|tekrar|pulldown(34,arka=True)
+Barı geniş tut, dizlerini pedin altına yerleştir. / Gövdeni hafif öne eğ, başını öne al. / Barı ensenin üst hizasına kadar yavaşça çek. / Kollar uzayana kadar kontrollü bırak.
+! Omzun esnek değilse öne çekilen halini seç. Barı boynuna vurma.
+Geniş tutuş cable row|Wide Grip Seated Cable Row|sirt|omuz,biceps|Kablo|tekrar|cablerow(26)
+Geniş barı üstten tut, dizlerin hafif kırık otur. / Dirseklerini yanlara açarak barı alt göğsüne çek. / Kürek kemiklerini birbirine yaklaştır. / Kolların uzayana kadar yavaşça bırak.
+! Gövdeni geriye savurma.
+Ters tutuş cable row|Underhand Cable Row|sirt|biceps|Kablo|tekrar|cablerow(15)
+Barı avuçların yukarı bakacak şekilde omuz genişliğinde tut. / Dik otur, göğsün önde. / Barı göbeğine çek, dirsekler gövdeye yakın. / Yavaşça uzat.
+! Bileklerini kırma, çekişi dirsekle yap.
+Diz üstünde yüksek makara row|Kneeling High Pulley Row|sirt|biceps,omuz|Kablo|tekrar|dizrow()
+Makarayı en üste al, ipi tut ve karşısına diz çök. / Kolların yukarı ileri uzansın, sırtın gerilsin. / Dirseklerini aşağı ve geri çek, ipi göğsüne getir. / Kontrollü uzat.
+! Gövdeni sallama, belini fazla kavislendirme.
+Göğüs destekli T-bar row|Lying T-Bar Row|sirt|biceps,omuz|Halter|tekrar|gogusdestek('bar')
+Göğsünü eğimli pede daya, iki yandaki kulpları tut. / Göğsün pedde kalsın, dirsekleri geriye çek. / Yukarıda kürek kemiklerini sık. / Kolların uzayana kadar indir.
+! Göğsünü pedden kaldırarak hız alma.
+Pendlay row|Pendlay Row|sirt|biceps,bel|Halter|tekrar|pendlay()
+Bar yerde, gövden yere neredeyse paralel dur. / Belin düz, karnın sıkı. / Barı hızlıca alt göğsüne çek. / Her tekrarda barı yere bırak ve yeniden kur.
+! Gövden yükseliyorsa ağırlık fazla.
+Renegade row|Renegade Row|sirt|karin,biceps,omuz|Dambıl|tekrar|renegat()
+İki dambılı tut, yüksek plank dur, ayaklarını geniş aç. / Kalçan sabit, bir dambılı kaburgana çek. / Yavaşça yere bırak. / Diğer kolla tekrarla.
+! Köşeli dambıl kullan, yuvarlak olan kayabilir. Kalçan dönmesin.
+Goril row|Kettlebell Gorilla Row|sirt|biceps,arkabacak|Kettlebell|tekrar|goril()
+İki kettlebelli ayaklarının arasına koy, kalçadan katlan. / Birini yere bastırırken diğerini göbeğine çek. / Yavaşça bırak, taraf değiştir. / Sırtın boyunca düz kalsın.
+! Belini yuvarlama, gövdeni döndürme.
+Askı row|Suspension Row|sirt|biceps,omuz|Diğer|tekrar|askirow()
+Kulpları tut, geriye yaslan, gövden düz bir çizgi olsun. / Göğsünü ellerine doğru çek. / Kürek kemiklerini sık. / Kollar uzayana kadar yavaşça geri in.
+! Kalçanı düşürme. Zor gelirse daha dik dur.
+Kürek kemiği barfiksi|Scapular Pull Up|sirt|trapez|Vücut ağırlığı|tekrar|kurekbarfiks()
+Bara asıl, kolların dümdüz. / Dirseklerini kırmadan omuzlarını kulaklarından aşağı çek. / Göğsün hafifçe yükselsin, bir an dur. / Yavaşça tam asılmaya dön.
+! Kollarınla çekme, hareket yalnızca birkaç santim.
+Makinede pullover|Machine Pullover|sirt|gogus,triceps|Makine|tekrar|makpullover()
+Sırtını desteğe yasla, barı başının üstünde tut. / Dirseklerin hafif kırık, barı kavis çizerek aşağı çek. / Kalça hizasında sırtını sık. / Yavaşça yukarı bırak.
+! Belini destekten kaldırma.
+Halatla düz kol pulldown|Rope Straight Arm Pulldown|sirt|triceps|Kablo|tekrar|degis(duzkol(),halatuc((74,190,0)))
+Üst makaraya ip tak, hafif öne eğil. / Kolların neredeyse düz, ipi uyluklarına çek. / Sonda elleri yanlara ayır, sırtını sık. / Kontrollü yukarı bırak.
+! Dirseklerini kırarsan triceps hareketine döner.
+Plakalı hyperextension|Weighted Back Extension|bel|kalca,arkabacak|Plaka|tekrar|agirhiper()
+Plakayı göğsüne bastır, kalçan pedin kenarında olsun. / Belin düz, kalçadan katlanarak in. / Kalçanı sıkarak gövdeni bacaklarınla aynı çizgiye getir. / Yukarıda bir an dur.
+! Yukarıda belini geriye bükme.
+Oturarak good morning|Seated Good Morning|bel|kalca,arkabacak|Halter|tekrar|otugoodm()
+Barı üst sırtına al, sehpaya bacakların açık otur. / Belin düz, kalçadan öne eğil. / Gerginliği hissedince dur. / Aynı yoldan doğrul.
+! Çok hafif başla, belin yuvarlanırsa dur.
+Dar tutuş barfiks|Close Grip Pull Up|sirt|biceps,onkol|Vücut ağırlığı|tekrar|pullup(9)
+Barı ellerin arasında bir karış kalacak şekilde üstten tut, kollar düz asıl. / Göğsünü ellerine doğru çek. / Kolların düzelene kadar kontrollü in.
+! Bileklerin zorlanırsa ellerini biraz aç.
+L sit barfiks|L-Sit Pull Up|sirt|karin,biceps|Vücut ağırlığı|tekrar|lbarfiks()
+Bara asıl, bacaklarını düz şekilde öne kaldırıp yere paralel tut. / Bacakların oynamadan çeneni barın üstüne çek. / Aynı duruşu bozmadan in.
+! Bacakların düşmeye başlarsa dizlerini bük ya da seti bitir.
+Negatif barfiks|Negative Pull Up|sirt|biceps,onkol|Vücut ağırlığı|tekrar|negatif()
+Sehpaya basarak ya da sıçrayarak çeneni barın üstüne getir. / Kolların düzelene kadar 3-5 saniyede yavaşça in. / Yere bas ve yeniden yukarıdan başla.
+! Barfiks çekemeyenler için en iyi başlangıçtır. İnişi bırakıp düşme.
+Göğüsten bara barfiks|Chest to Bar Pull Up|sirt|biceps,trapez|Vücut ağırlığı|tekrar|gogusbara()
+Barı omuzdan biraz geniş tut, kollar düz asıl. / Dirseklerini geriye ve aşağıya çekerek göğsünü bara değdir. / Kontrollü şekilde in.
+! Önce 8-10 düzgün barfiks çekebilmen gerekir.
+Havlu barfiks|Towel Pull Up|sirt|onkol,biceps|Diğer|tekrar|havlu()
+Bara iki havlu as, her elinle bir havluyu sıkıca kavra. / Göğsünü ellerine doğru çek. / Tutuşun kaymadan yavaşça in.
+! Havlular sağlam ve kuru olsun. Tutuşun gevşerse hemen yere bas.
+Havluya asılma|Towel Hang|onkol|sirt|Diğer|sn|havlu(True)
+Bara iki havlu as ve her elinle birini kavra. / Ayaklarını yerden kes, omuzlarını hafifçe aşağı çek. / Tutuşun bozulmadan bekle.
+! Düşmemek için yer yakınında ol, ayaklarının altı boş olsun.
+Meadows row|Meadows Row|sirt|biceps,omuz|Halter|tekrar|meadows()
+Bir ucu köşede duran barın yanında dur, öndeki dizine dayan. / Barın ucunu tek elle tut, dirseğini geriye ve yukarıya çek. / Sırtın gerilene kadar yavaşça indir.
+! Belini yuvarlama. Küçük plaka takarsan hareket yolu uzar.
+Yates row|Yates Row|sirt|biceps,trapez|Halter|tekrar|row(torso=40,w=19)
+Barı alttan tut, gövdeni yaklaşık 45 derece eğ. / Barı uyluğunun önünden alt karnına çek. / Kürek kemiklerini sıkıp yavaşça indir.
+! Alttan tutuşta kollar düz ve ağırken biceps zorlanır, barı sarsarak kaldırma.
+EZ bar row|EZ Bar Row|sirt|biceps,bel|EZ bar|tekrar|row('ez',w=20)
+EZ barı omuz genişliğinde tut, gövdeni öne eğ, sırtın düz olsun. / Barı karnına doğru çek. / Kolların düzelene kadar indir.
+! Sırtın yuvarlanıyorsa ağırlığı azalt.
+Dambıl seal row|Dumbbell Seal Row|sirt|biceps,omuz|Dambıl|tekrar|dbseal()
+Yüksek bir sehpaya yüzüstü uzan, dambılları kolların düz şekilde sarkıt. / Dirseklerini yukarı çekip kürek kemiklerini sıkıştır. / Yavaşça indir.
+! Göğsünü sehpadan kaldırma, hızla savurma.
+Tek kol ayakta kablo row|Single Arm Standing Cable Row|sirt|biceps,karin|Kablo|tekrar|tekayaktarow()
+Makarayı göğüs hizasına ayarla, ayakların önlü arkalı dursun. / Kulpu dirseğin gövdene sürtünecek şekilde yanına çek. / Kürek kemiğin öne kayana kadar yavaşça uzat.
+! Geriye yaslanarak çekme, karnın sıkı dursun.
+Makinede lat pulldown|Machine Lat Pulldown|sirt|biceps|Makine|tekrar|makpulldown()
+Koltuğu dizlerin pedin altında sabit kalacak şekilde ayarla, kulpları tut. / Dirseklerini aşağı ve yanlara doğru indir. / Kolların düzelene kadar yavaşça bırak.
+! Omuzlarını kulaklarına kaldırma.
+Diz üstünde lat pulldown|Kneeling Lat Pulldown|sirt|biceps,karin|Kablo|tekrar|dizpulldown()
+Yüksek makaranın önünde diz çök, barı omuzdan geniş tut. / Barı göğsünün üstüne çek. / Kolların düzelene kadar yavaşça bırak.
+! Kalçan dik kalsın, geriye doğru sallanma.
+Tek kol diz üstünde pulldown|Half Kneeling Single Arm Pulldown|sirt|biceps,karin|Kablo|tekrar|dizpulldown(True)
+Yüksek makaranın önünde tek diz üstüne çök, kulpu yerdeki dizinin tarafındaki elle tut. / Dirseğini kaburgalarının yanına indir. / Kürek kemiğin yukarı kayana kadar yavaşça uzat.
+! Yana eğilerek çekme.
+Lastikle lat pulldown|Band Lat Pulldown|sirt|biceps|Direnç lastiği|tekrar|dizpulldown(bant=True)
+Lastiği başından yüksek sağlam bir yere bağla, önünde diz çök. / İki ucu tut, dirseklerini aşağı ve yanlara indir. / Lastiğe direnerek kollarını uzat.
+! Çekmeden önce lastiğin bağlandığı yeri dene.
+Lastikle düz kol pulldown|Band Straight Arm Pulldown|sirt|triceps|Direnç lastiği|tekrar|degis(duzkol(),cable([(74,190,4),(74,190,-4)],to='LR'))
+Lastiği yukarıya bağla, bir adım geri çekil ve hafifçe öne eğil. / Kolların düz kalarak ellerini uyluğuna indir. / Yavaşça göz hizasına kadar bırak.
+! Dirseklerini bükersen iş triceps'e kayar.
+Lastikle eğilerek row|Bent Over Band Row|sirt|biceps,bel|Direnç lastiği|tekrar|bantegikrow()
+Lastiğin ortasına bas, uçlarını tut ve sırtın düz şekilde öne eğil. / Ellerini karnının yanına çek. / Yavaşça indir.
+! Lastik ayağının tam ortasında olsun, ucuna basma.
+Çift kettlebell row|Double Kettlebell Row|sirt|biceps,bel|Kettlebell|tekrar|kbegikrow()
+Her elinde bir kettlebell, sırtın düz şekilde öne eğil. / İkisini birden karnının yanına çek. / Kolların düzelene kadar indir.
+! Beline yük biniyorsa tek kol yapıp öbür elinle destek al.
+Ters kar meleği|Reverse Snow Angel|sirt|omuz,trapez,bel|Vücut ağırlığı|tekrar|karmelegi()
+Yüzüstü uzan, göğsünü hafifçe kaldır, kollarını başının üstüne uzat. / Kollarını yere değdirmeden geniş bir yay çizerek kalçanın yanına indir. / Aynı yoldan başa dön.
+! Boynun düz kalsın, yere bak.
+Yüzüstü Y kaldırma|Prone Y Raise|trapez|omuz,sirt|Vücut ağırlığı|tekrar|yuzharf('y')
+Yüzüstü uzan, kollarını Y harfi gibi çapraz öne uzat, başparmakların yukarı baksın. / Kollarını yerden kaldır, kürek kemiklerini aşağı çek. / Bir saniye bekle ve indir.
+! Boynunu kasma, hareket kürek kemiklerinden gelsin.
+Yüzüstü T kaldırma|Prone T Raise|sirt|omuz,trapez|Vücut ağırlığı|tekrar|yuzharf('t')
+Yüzüstü uzan, kollarını yanlara T harfi gibi aç. / Kürek kemiklerini birbirine yaklaştırarak kollarını kaldır. / Bir saniye bekle ve indir.
+! Belinle değil sırtının üst kısmıyla kaldır.
+Yüzüstü W kaldırma|Prone W Raise|omuz|sirt,trapez|Vücut ağırlığı|tekrar|yuzharf('w')
+Yüzüstü uzan, dirseklerini bük, kolların W harfi gibi dursun. / Dirseklerini ve ellerini birlikte yerden kaldır. / Kürek kemiklerini sıkıp yavaşça indir.
+! Ellerin dirseklerinden aşağıda kalmasın.
+Yerde yüzücü|Prone Swimmers|bel|kalca,omuz|Vücut ağırlığı|sn|yuzucu()
+Yüzüstü uzan, kollarını öne uzat, göğsünü ve bacaklarını hafifçe kaldır. / Sağ kolunla sol bacağını yukarı kaldır. / Yüzer gibi sırayla değiştir.
+! Belin ağrırsa daha az yüksel.
+Jefferson curl|Jefferson Curl|bel|arkabacak|Halter|tekrar|jefferson()
+Yükseltinin üstünde dik dur, çok hafif bir bar tut. / Çeneni göğsüne al, omurganı boyundan başlayarak yavaşça yuvarla ve in. / Aynı sırayla tersinden doğrul.
+! Bu bir esneklik çalışmasıdır, ağır yapılmaz. Bel fıtığın varsa yapma.
+Pasif asılma|Dead Hang|sirt|onkol,omuz|Vücut ağırlığı|sn|pasif()
+Barı omuz genişliğinde tut ve ayaklarını yerden kes. / Omuzlarını gevşet, vücudun uzasın. / Nefes alarak bekle.
+! Omzun gevşek ya da çıkmaya yatkınsa aktif asılmayı tercih et.
+Halatla cable row|Rope Seated Cable Row|sirt|biceps,omuz|Kablo|tekrar|halatrow()
+Alçak makaraya halat tak, ayaklarını dayayıp dik otur. / Halatı karnına çekerken uçlarını yanlara ayır. / Sırtın gerilene kadar yavaşça uzat.
+! Gövdeni ileri geri sallama.
+Halka row|Ring Row|sirt|biceps,omuz|Diğer|tekrar|halkarow()
+Halkaları tut, vücudun düz şekilde geriye yaslan. / Göğsünü halkalara doğru çek. / Kolların düzelene kadar yavaşça in.
+! Ayaklarını ne kadar öne alırsan o kadar zorlaşır. Kalçan çökmesin.
+Lastikle good morning|Band Good Morning|arkabacak|kalca,bel|Direnç lastiği|tekrar|bantgoodm()
+Lastiğe bas, öbür ucunu omuzlarının arkasından geçir. / Dizlerin hafif bükük, kalçanı geriye iterek eğil. / Kalçanı öne iterek doğrul.
+! Lastik boynuna değil omuzlarına otursun.

@@ -1,0 +1,243 @@
+Omuz press|Standing Overhead Press|omuz|triceps,karin|Halter|tekrar|on(press())
+Barı omuzdan biraz geniş tut, köprücük kemiğinin üstünde başlat. / Karnını ve kalçanı sık, kaburgalarını aşağıda tut. / Barı düz yukarı it, yüzünü geçince başını hafif öne getir. / Barı kontrollü şekilde omuzlarına indir.
+! Belini geriye kırarak itme.
+Oturarak halter press|Seated Barbell Press|omuz|triceps|Halter|tekrar|on(press('bar','otur'))
+Sırtlıklı sehpaya otur, belini ve omuzlarını yasla. / Barı omuzdan biraz geniş tut. / Barı başının üstüne it. / Çene hizasına kadar yavaşça indir.
+! Barı ensenin arkasına indirme, omuz için risklidir.
+Dambıl omuz press|Seated Dumbbell Shoulder Press|omuz|triceps|Dambıl|tekrar|on(press('db','otur'))
+Sırtlıklı sehpaya otur, dambılları kulak hizasında tut. / Ön kolların yere dik olsun. / Dambılları yukarı itip üstte yaklaştır. / Kulak hizasına kadar yavaşça indir.
+! Belini sırtlıktan ayırma.
+Ayakta dambıl press|Standing Dumbbell Press|omuz|triceps,karin|Dambıl|tekrar|on(press('db'))
+Ayaklar kalça genişliğinde, dambıllar omuz hizasında olsun. / Karnını ve kalçanı sık. / Dambılları başının üstüne it. / Yavaşça omuz hizasına indir.
+! Dizlerinden hız alma, o push press olur.
+Tek kol omuz press|One Arm Shoulder Press|omuz|triceps,karin|Dambıl|tekrar|on(press('db',one=True))
+Dambılı tek elinle omuz hizasında tut. / Karnını sık, gövdeni dik tut. / Dambılı başının üstüne it. / Yavaşça indir.
+! Ağırlığın tersine doğru yana eğilme.
+Arnold press|Arnold Press|omuz|triceps|Dambıl|tekrar|on(press('db','otur',arnold=True))
+Dambılları çene hizasında, avuçlar sana bakacak şekilde tut. / Yukarı iterken avuçlarını karşıya çevir. / Kollarını başının üstünde uzat. / Aynı dönüşü tersine yaparak indir.
+! Dönüşü acele etmeden, tüm yol boyunca yay.
+Eğimli omuz press|Incline Dumbbell Shoulder Press|omuz|gogus,triceps|Dambıl|tekrar|on(bench_('db',58))
+Sehpayı yaklaşık 60 dereceye ayarla. / Dambılları omuz hizasında tut. / Yukarı it, üstte yaklaştır. / Kontrollü indir.
+! Eğim azaldıkça hareket göğse kayar.
+Makinede omuz press|Machine Shoulder Press|omuz|triceps|Makine|tekrar|on(press('mak','otur'))
+Koltuğu tutamaklar omuz hizasında olacak şekilde ayarla. / Sırtını tamamen yasla. / Tutamakları yukarı it, dirsekleri sertçe kilitleme. / Omuz hizasına yavaşça indir.
+! Omuzlarını kulaklarına kaldırma.
+Smith omuz press|Smith Machine Shoulder Press|omuz|triceps|Smith|tekrar|on(press('smith','otur'))
+Sehpayı bar yüzünün hemen önüne inecek şekilde yerleştir. / Barı omuzdan biraz geniş tut. / Yukarı it. / Çene hizasına kadar indir.
+! Emniyet pimlerini omuz hizasına ayarla.
+Push press|Push Press|omuz|triceps,onbacak|Halter|tekrar|on(pushpress())
+Barı ön omuzlarında tut, ayaklar kalça genişliğinde olsun. / Dizlerini kısa ve dik bir şekilde bük. / Bacaklarınla iterek barı yukarı fırlat, kollarınla tamamla. / Barı omuzlarına yumuşakça indir.
+! Dizlerini bükerken öne eğilme.
+Landmine press|Landmine Press|omuz|gogus,triceps|Halter|tekrar|on(landmine())
+Barın bir ucunu köşeye sabitle, diğer ucunu iki elinle göğsünün önünde tut. / Hafifçe öne eğil, karnını sık. / Barı yukarı ve öne it. / Göğsüne yavaşça indir.
+! Omzu başının üstünde ağrıyanlar için daha rahat bir press açısıdır.
+Tek kol landmine press|Half Kneeling Landmine Press|omuz|gogus,karin|Halter|tekrar|on(landmine(True))
+Bar tarafındaki dizini yere koy, diğer ayağın önde olsun. / Barın ucunu omuz hizasında tek elinle tut. / Karnını sıkıp yukarı ve öne it. / Yavaşça omzuna indir.
+! Gövdeni döndürmeden it.
+Kettlebell press|Kettlebell Press|omuz|triceps,karin|Kettlebell|tekrar|on(press('kb1',one=True))
+Kettlebelli omuz hizasında, ön kolunun dışında tut. / Bileğini düz, karnını sıkı tut. / Kolunu başının üstüne uzat. / Yavaşça omzuna indir.
+! Bileğinin geriye kırılmasına izin verme.
+Pike şınav|Pike Push Up|omuz|triceps,gogus|Vücut ağırlığı|tekrar|pike()
+Şınav duruşundan kalçanı yukarı kaldır, ters V oluştur. / Ellerin omuz genişliğinde olsun. / Başının tepesini ellerinin önüne doğru indir. / Yeri iterek yüksel.
+! Dirsekleri tam yana açma.
+Duvarda amuda şınav|Wall Handstand Push Up|omuz|triceps,karin|Vücut ağırlığı|tekrar|pike(True)
+Duvara yakın amuda kalk, topuklarını duvara yasla. / Karnını ve kalçanı sık. / Başın yere yaklaşana kadar in. / Yeri iterek yüksel.
+! Önce pike şınavda güçlen. Başının altına minder koy.
+Yana açış|Dumbbell Lateral Raise|omuz|trapez|Dambıl|tekrar|raise_()
+Dambılları yanlarında tut, dirsekler hafif bükük olsun. / Kollarını yanlara omuz hizasına kadar kaldır. / Hareketi dirseklerinle yönlendir, ellerin onlardan yüksekte olmasın. / Yavaşça indir.
+! Gövdeni sallama ve omuz hizasını geçme.
+Oturarak yana açış|Seated Lateral Raise|omuz|trapez|Dambıl|tekrar|raise_('yan','db','otur')
+Sehpanın ucuna dik otur, dambılları yanında tut. / Dirseklerin hafif bükük kalsın. / Omuz hizasına kadar kaldır. / Yavaşça indir.
+! Omuzlarını kulağına çekiyorsan kilo fazladır.
+Kablo yana açış|Cable Lateral Raise|omuz|trapez|Kablo|tekrar|raise_('yan','cable',one=True)
+Alt makaranın yanında dur, tutamağı uzaktaki elinle tut. / Kablo gövdenin önünden geçsin. / Kolunu yana omuz hizasına kadar kaldır. / Yavaşça indir.
+! Gövdeni kabloya karşı eğme.
+Makinede yana açış|Machine Lateral Raise|omuz|trapez|Makine|tekrar|raise_('yan','mak','otur')
+Otur, kollarının dışını yastıklara yasla. / Omuzlarını aşağıda tut. / Dirseklerinle iterek kollarını omuz hizasına aç. / Yavaşça indir.
+! Omuzlarını kulaklarına çekme.
+Lastikle yana açış|Band Lateral Raise|omuz|trapez|Direnç lastiği|tekrar|raise_('yan','band')
+Lastiğin ortasına bas, uçlarını tut. / Dirsekler hafif bükük olsun. / Kollarını yanlara kaldır. / Lastiği kontrol ederek indir.
+! Lastik üstte çok sertleşiyorsa daha hafifini kullan.
+Ön omuz açış|Dumbbell Front Raise|omuz|gogus|Dambıl|tekrar|on(raise_('on'))
+Dambılları uyluklarının önünde tut. / Karnını sık, dirsekler hafif bükük olsun. / Kollarını öne omuz hizasına kadar kaldır. / Yavaşça indir.
+! Hız almak için geriye yaslanma.
+Dönüşümlü ön açış|Alternating Front Raise|omuz|gogus|Dambıl|tekrar|on(raise_('on','db',one='alt'))
+Dambılları uyluklarının önünde tut. / Bir kolunu omuz hizasına kaldır. / İndirirken diğerini kaldır. / Gövdeni sabit tut.
+! Kolları savurma, iki tarafta da aynı hızda çalış.
+Halter ön açış|Barbell Front Raise|omuz|gogus,trapez|Halter|tekrar|on(raise_('on','bar'))
+Barı omuz genişliğinde, avuçlar sana bakacak şekilde tut. / Dirseklerini hafif bük. / Barı omuz hizasına kaldır. / Yavaşça uyluklarına indir.
+! Belini geriye bükmeden kaldırabildiğin kiloyu seç.
+Kablo ön açış|Cable Front Raise|omuz|gogus|Kablo|tekrar|on(raise_('on','cable'))
+Alt makaraya sırtını dön, tutamağı bacaklarının arasından al. / Karnını sık. / Kollarını omuz hizasına kaldır. / Yavaşça indir.
+! Kablonun seni geriye çekmesine izin verme.
+Plaka ön açış|Plate Front Raise|omuz|gogus|Plaka|tekrar|on(raise_('on','plaka'))
+Plakayı iki yanından tut, uyluklarının önünde başlat. / Karnını sık. / Omuz hizasına kaldır. / Yavaşça indir.
+! Plakayı başının üstüne savurma.
+Y açış|Y Raise|omuz|trapez|Dambıl|tekrar|raise_('y')
+Hafif dambıllarla ayakta dur, baş parmakların yukarı baksın. / Kollarını yukarı ve biraz yana, Y harfi gibi kaldır. / Kürek kemiklerinin kolunla birlikte dönmesine izin ver. / Yavaşça indir.
+! Çok hafif kilo yeter, amaç kontrol.
+Arka omuz açış|Bent Over Reverse Fly|omuz|sirt,trapez|Dambıl|tekrar|rear()
+Kalçadan öne eğil, sırtın düz, dizler hafif bükük olsun. / Dambılları göğsünün altında tut. / Kollarını yanlara aç, arka omzunu sık. / Yavaşça indir.
+! Hareketi sırtınla sallayarak yapma, hafif kilo seç.
+Oturarak arka omuz açış|Seated Bent Over Rear Delt Raise|omuz|sirt,trapez|Dambıl|tekrar|rear('db','otur')
+Sehpanın ucuna otur, göğsünü uyluklarına yaklaştır. / Dambılları ayaklarının yanında tut. / Kollarını yanlara aç. / Yavaşça indir.
+! Sırtını yuvarlama, göğsün açık kalsın.
+Yüzüstü arka omuz açış|Lying Rear Delt Raise|omuz|sirt,trapez|Dambıl|tekrar|rear('db','yuzustu')
+Sehpaya yüzüstü uzan, dambılları aşağıda tut. / Dirsekler hafif bükük olsun. / Kollarını yanlara kaldır. / Yavaşça indir.
+! Başını kaldırıp boynunu sıkıştırma.
+Kablo arka omuz açış|Bent Over Cable Rear Raise|omuz|sirt,trapez|Kablo|tekrar|rear('cable')
+İki alt makaranın ortasında dur, tutamakları çapraz al. / Kalçadan öne eğil, sırtın düz olsun. / Kollarını yanlara aç. / Yavaşça geri bırak.
+! Dirsek açın sabit kalsın.
+Lastikle arka omuz açış|Band Pull Apart|omuz|sirt,trapez|Direnç lastiği|tekrar|rear('band','bant')
+Lastiği önünde omuz hizasında, kollar düz tut. / Kollarını yanlara açarak lastiği göğsüne yaklaştır. / Kürek kemiklerini sıkıştır. / Yavaşça geri dön.
+! Kaburgalarını öne itme, belin sabit kalsın.
+Ters pec deck|Reverse Pec Deck|omuz|sirt,trapez|Makine|tekrar|rear('pec','pec')
+Makineye göğsün yastığa dönük otur. / Tutamaklar omuz hizasında olsun. / Kollarını geriye doğru aç. / Yavaşça geri dön.
+! Kolları gövdenin gerisine fazla zorlama.
+Face pull|Cable Face Pull|omuz|sirt,trapez|Kablo|tekrar|rear('face','yuz')
+Makarayı üst göğüs ya da yüz hizasına ayarla, ipi iki elinle tut. / İpi yüzüne doğru çek, dirsekler yanlara açılsın. / Sonda ellerin kulaklarının yanında, baş parmakların arkaya baksın. / Yavaşça uzat.
+! Hafif kiloyla yap. Geriye yaslanmaya başlarsan ağırdır.
+Arka omuz dambıl row|Rear Delt Dumbbell Row|omuz|sirt,biceps|Dambıl|tekrar|row('db',torso=70,w=30,yer=True)
+Kalçadan öne eğil, dambılları göğsünün altında tut. / Avuçların geriye baksın. / Dirseklerini yanlara doğru çek. / Yavaşça indir.
+! Dirsekler gövdeye yaklaşırsa hareket sırta kayar.
+Arka omuz halter row|Rear Delt Barbell Row|omuz|sirt,biceps|Halter|tekrar|row('bar',torso=70,w=32,yer=True)
+Barı geniş tut, kalçadan öne eğil. / Sırtını düz tut. / Barı üst göğsüne doğru çek, dirsekler yanlara açılsın. / Yavaşça indir.
+! Barbell row'dan daha hafif çalış.
+Dik çekiş|Barbell Upright Row|omuz|trapez,biceps|Halter|tekrar|upright()
+Barı omuz genişliğinde, uyluklarının önünde tut. / Barı gövdene yakın tutarak yukarı çek, dirseklerin ellerinden yüksekte kalsın. / Dirseklerin omuz hizasına gelince dur. / Yavaşça indir.
+! Dirsekleri omuzdan yukarı kaldırmak ve dar tutmak omzu sıkıştırabilir.
+Dambıl dik çekiş|Dumbbell Upright Row|omuz|trapez|Dambıl|tekrar|upright('db')
+Dambılları uyluklarının önünde tut. / Dirseklerini yanlara doğru kaldır. / Dambıllar göğüs hizasına gelince dur. / Yavaşça indir.
+! Omzunda sıkışma hissedersen yana açışa geç.
+Kablo dik çekiş|Cable Upright Row|omuz|trapez|Kablo|tekrar|upright('cable')
+Alt makaradaki barı omuz genişliğinde tut. / Dirseklerin ellerinden yüksekte kalacak şekilde yukarı çek. / Omuz hizasında dur. / Yavaşça indir.
+! Bileklerini yukarı bükme.
+Smith dik çekiş|Smith Machine Upright Row|omuz|trapez|Smith|tekrar|upright('smith')
+Smith barını omuz genişliğinde tut. / Dirseklerini kaldırarak barı göğsüne çek. / Omuz hizasını geçme. / Yavaşça indir.
+! Geniş tutuş omuz için daha rahattır.
+Dış rotasyon|Cable External Rotation|omuz||Kablo|tekrar|on(rotasyon())
+Makarayı dirsek hizasına ayarla, makara boştaki elinin tarafında kalsın. / Dirseğini 90 derece bükük, gövdene yapışık tut. / Elini gövdenden dışarı doğru çevir. / Yavaşça karnına geri getir.
+! Omuz sağlığı içindir, çok hafif çalış. Dirseğin gövdeden ayrılmasın.
+İç rotasyon|Cable Internal Rotation|omuz|gogus|Kablo|tekrar|on(rotasyon(True))
+Makarayı dirsek hizasına ayarla, makara çalışan kolunun tarafında olsun. / Dirseğini 90 derece bükük, gövdene yapışık tut. / Elini karnına doğru çevir. / Yavaşça dışarı bırak.
+! Gövdeni döndürme.
+Küba press|Cuban Press|omuz|trapez|Dambıl|tekrar|kuban()
+Çok hafif dambılları uyluklarının önünde tut. / Dirseklerini yanlara omuz hizasına kaldır. / Dirsekler sabitken ellerini öne ve yukarı çevir. / Başının üstüne it, aynı yoldan geri dön.
+! Dönüş kısmında ağrı olursa bırak.
+Omuz silkme|Barbell Shrug|trapez|onkol|Halter|tekrar|shrug()
+Barı omuz genişliğinde tut, dik dur. / Omuzlarını düz yukarı kaldır. / Üstte bir saniye bekle. / Yavaşça indir.
+! Omuzlarını daire çizerek çevirme.
+Dambıl omuz silkme|Dumbbell Shrug|trapez|onkol|Dambıl|tekrar|shrug('db')
+Dambılları yanlarında tut, dik dur. / Omuzlarını kulaklarına doğru kaldır. / Bir saniye sık. / Tamamen aşağı bırak.
+! Dirseklerini bükerek çekme.
+Kablo omuz silkme|Cable Shrug|trapez|onkol|Kablo|tekrar|shrug('cable')
+Alt makaradaki barı tut, dik dur. / Omuzlarını düz yukarı kaldır. / Üstte kısa bekle. / Yavaşça indir.
+! Başını öne uzatma.
+Smith omuz silkme|Smith Machine Shrug|trapez|onkol|Smith|tekrar|shrug('smith')
+Barı uyluk hizasından al, dik dur. / Omuzlarını yukarı kaldır. / Bir saniye sık. / Yavaşça indir.
+! Tekrarı bacaklarınla itme.
+Boyun ön direnç|Isometric Neck Flexion|boyun||Vücut ağırlığı|sn|boyun_('on')
+Dik dur ya da otur, avuçlarını alnına koy. / Başını öne doğru itmeye çalış, ellerinle aynı güçte karşı koy. / Başın hiç oynamasın. / 10-15 saniye tut, yavaşça bırak.
+! Tüm gücünle itme, yarı güç yeter. Kol uyuşması ya da baş dönmesi olursa bırak.
+Boyun arka direnç|Isometric Neck Extension|boyun|trapez|Vücut ağırlığı|sn|boyun_('arka')
+Parmaklarını başının arkasında birleştir. / Başını geriye it, ellerinle karşı koy. / Boynun düz ve sabit kalsın. / 10-15 saniye tut.
+! Başını geriye kırma.
+Boyun yan direnç|Isometric Neck Side Flexion|boyun|trapez|Vücut ağırlığı|sn|boyun_('yan')
+Bir avucunu başının yanına, kulağının üstüne koy. / Başını eline doğru itmeye çalış, elinle aynı güçte karşı koy. / Başın oynamasın. / 10-15 saniye tut, taraf değiştir.
+! Omzunu kaldırma.
+Enseden omuz press|Behind the Neck Press|omuz|triceps,trapez|Halter|tekrar|on(press('bar','otur',back=True))
+Dik otur, barı üst sırtından omuzdan geniş tut. / Barı başının üstüne düz it. / Kulak hizasına kadar yavaşça indir. / Başın hafif önde, karnın sıkı kalsın.
+! Omuz esnekliğin yetmiyorsa öndeki halini yap.
+Kablo omuz press|Cable Shoulder Press|omuz|triceps|Kablo|tekrar|on(kablopress())
+Makaraları en alta al, kulpları omuz hizasında tut. / Karnını sık, kollarını yukarı it. / Yukarıda eller birbirine yaklaşsın. / Omuz hizasına yavaşça dön.
+! Belini geriye bükme.
+Lastikle omuz press|Band Shoulder Press|omuz|triceps|Direnç lastiği|tekrar|on(bantpress())
+Lastiğin üstüne bas, uçlarını omuz hizasında tut. / Karnını ve kalçanı sık. / Kollarını yukarı it. / Lastiğe karşı yavaşça in.
+! Lastik ayağının tam ortasında olsun, kaymasın.
+Dambıl push press|Dumbbell Push Press|omuz|triceps,onbacak|Dambıl|tekrar|on(dbpushpress())
+Dambılları omuzlarında tut, dik dur. / Dizlerini biraz kırıp hızla doğrul. / Bu hızla dambılları başının üstüne it. / Kontrollü omuzlarına indir.
+! Dizler ileri, gövde dik. Öne eğilme.
+Z press|Z Press|omuz|triceps,karin|Halter|tekrar|on(zpress())
+Yere otur, bacakların önde açık, bar omuz hizasında. / Karnını sık, gövden dimdik. / Barı düz yukarı it. / Yavaşça omuz hizasına indir.
+! Geriye yaslanıyorsan ağırlığı azalt.
+Çapraz düzlem açış|Dumbbell Scaption|omuz|trapez|Dambıl|tekrar|on(skap())
+Dambılları yanlarında tut, baş parmakların yukarı baksın. / Kollarını tam yana değil, 30 derece önden kaldır. / Omuz hizasında bir an dur. / Yavaşça indir.
+! Omuzlarını kulağına çekme.
+Lastikle face pull|Band Face Pull|omuz|sirt,trapez|Direnç lastiği|tekrar|rear('face','yuz')
+Lastiği yüz hizasında sağlam bir yere bağla. / Uçlarını yüzüne doğru çek, dirsekler yanlara açılsın. / Sonda ellerin kulaklarının yanında olsun. / Yavaşça uzat.
+! Bağladığın yerin sağlam olduğundan emin ol.
+Lastikle dış rotasyon|Band External Rotation|omuz||Direnç lastiği|tekrar|on(rotasyon())
+Lastiği dirsek hizasında bağla, yan dur. / Dirseğin gövdende sabit ve 90 derece kırık. / Elini dışarı doğru çevir. / Yavaşça geri dön.
+! Dirseğin gövdenden ayrılmasın. Hafif lastik yeter.
+Tek kol kablo arka omuz|Single Arm Cable Rear Delt Fly|omuz|sirt,trapez|Kablo|tekrar|arkaomuztek()
+Makarayı omuz hizasına al, karşı taraftaki kabloyu tut. / Kolun neredeyse düz, önünden dışa doğru aç. / Kolun yana gelince arka omzunu sık. / Yavaşça geri dön.
+! Gövdeni döndürme, hareket omuzdan olsun.
+Duvarda kol kaydırma|Wall Slide|omuz|trapez,sirt|Vücut ağırlığı|tekrar|on(duvarkayma())
+Sırtını, başını ve kollarını duvara yasla. / Dirsekler 90 derece, eller yukarıda başla. / Kollarını duvardan ayırmadan yukarı kaydır. / Aynı şekilde geri in.
+! Belin duvardan ayrılıyorsa daha az yüksel.
+Amuda duruş|Wall Handstand Hold|omuz|triceps,karin|Vücut ağırlığı|sn|amutdur()
+Ellerini duvarın bir karış önüne koy, bacaklarını duvara al. / Kolların düz, yeri iterek omuzlarını uzat. / Karnını ve kalçanı sık. / Nefes alarak süreyi doldur.
+! Yanında yer olsun. Kolların titrerse in.
+Lastikle iç rotasyon|Band Internal Rotation|omuz|gogus|Direnç lastiği|tekrar|on(rotasyon(True))
+Lastiği dirsek hizasında bağla, yan dur. / Dirseğin gövdende sabit ve 90 derece kırık. / Elini karnına doğru çevir. / Yavaşça geri dön.
+! Dirseğin gövdenden ayrılmasın. Hafif lastik yeter.
+Ayakta Arnold press|Standing Arnold Press|omuz|triceps,karin|Dambıl|tekrar|on(press('db',arnold=True))
+Ayakta dur, dambılları çenenin önünde avuçların kendine bakacak şekilde tut. / Kollarını dışa çevirerek yukarı it. / Aynı yoldan çevirerek indir.
+! Belini geriye bükme, karnını ve kalçanı sık.
+Bradford press|Bradford Press|omuz|triceps,trapez|Halter|tekrar|on(bradford())
+Otur, hafif bir barı omuzlarının önünde tut. / Barı başının hemen üstünden geçecek kadar kaldırıp ensene indir. / Yine başının üstünden öne geçir.
+! Omuz esnekliğin yetmiyorsa yapma. Boş barla başla.
+Diz üstünde dambıl press|Half Kneeling Dumbbell Press|omuz|triceps,karin|Dambıl|tekrar|on(press('db','diz'))
+Tek dizini yere koy, dambılları omuz hizasında tut. / Karnını sıkıp yukarı it. / Kontrollü şekilde omzuna indir.
+! Belin geriye kavislenmesin, yerdeki bacağın kalçasını sık.
+Tek kol yana açış|Single Arm Dumbbell Lateral Raise|omuz|trapez|Dambıl|tekrar|raise_(one=True)
+Tek elinle dambılı yanında tut. / Dirseğin hafif bükük, kolunu omuz hizasına kadar yana kaldır. / Yavaşça indir.
+! Gövdeni karşı tarafa eğerek kaldırma.
+Oturarak ön açış|Seated Front Raise|omuz|gogus|Dambıl|tekrar|on(raise_('on',pos='otur'))
+Sehpaya dik otur, dambılları yanlarında tut. / Kollarını öne, omuz hizasına kadar kaldır. / Yavaşça indir.
+! Geriye yaslanıp savurma.
+Nötr tutuş ön açış|Hammer Grip Front Raise|omuz|gogus|Dambıl|tekrar|on(notron())
+Dambılları avuçların birbirine bakacak şekilde tut. / Kollarını öne, omuz hizasına kadar kaldır. / Yavaşça indir.
+! Omuz hizasının üstüne çıkmana gerek yok.
+Tek kol kablo ön açış|One Arm Cable Front Raise|omuz|gogus|Kablo|tekrar|on(raise_('on','cable',one=True))
+Sırtın alt makaraya dönük dur, kulpu tek elle tut. / Kolunu öne, omuz hizasına kadar kaldır. / Kabloya direnerek indir.
+! Kablo bacağına sürtüyorsa yana bir adım at.
+Kettlebell halo|Kettlebell Halo|omuz|trapez,karin|Kettlebell|tekrar|halo()
+Kettlebell'i ters çevirip kulpunun iki yanından göğsünün önünde tut. / Başının çevresinde yakından tam bir tur döndür. / Bir tur sağa, bir tur sola yap.
+! Belini oynatma, ağırlık başına değmesin. Hafif bir kettlebell seç.
+Ters kettlebell press|Bottoms Up Kettlebell Press|omuz|onkol,triceps|Kettlebell|tekrar|on(tersgulle())
+Kettlebell'i kulpundan, ağır kısmı yukarı bakacak şekilde tut. / Bileğin düz ve sıkı, yukarı it. / Dengeyi bozmadan omzuna indir.
+! Normal press ağırlığının yarısıyla başla. Devrilirse bırakabileceğin bir yerde dur.
+Çift kettlebell press|Double Kettlebell Press|omuz|triceps,karin|Kettlebell|tekrar|on(ciftkbpress())
+İki kettlebell'i ön kollarının dışına yaslı şekilde omuz hizasında tut. / İkisini birden yukarı it. / Kontrollü şekilde omuzlarına indir.
+! Kaburgalarını açıp belini çukurlaştırma.
+Eğimli sehpada Y açış|Incline Prone Y Raise|trapez|omuz,sirt|Dambıl|tekrar|egimliy()
+Eğimli sehpaya yüzüstü yaslan, hafif dambılları sarkıt. / Kollarını Y harfi gibi çapraz yukarı kaldır. / Bir saniye bekleyip indir.
+! Çok hafif ağırlık yeter. Omuzlarını kulaklarına çekme.
+Yan yatarak dış rotasyon|Side Lying External Rotation|omuz||Dambıl|tekrar|yandisrot()
+Yan yat, üstteki kolunun dirseğini gövdene yasla ve 90 derece bük. / Dirseğini ayırmadan dambılı yukarı doğru çevir. / Yavaşça indir.
+! 1-3 kilo yeter. Omuz ağrın varsa önce bir uzmana danış.
+Trap bar omuz silkme|Trap Bar Shrug|trapez|onkol|Halter|tekrar|trapsilk()
+Trap barın içinde dik dur, kulpları tut. / Omuzlarını kulaklarına doğru kaldır. / Bir saniye bekle ve yavaşça indir.
+! Omuzlarını döndürme, düz yukarı ve aşağı.
+Arkadan omuz silkme|Behind the Back Barbell Shrug|trapez|onkol|Halter|tekrar|arkasilk()
+Barı arkanda, kalçanın hemen altında tut. / Omuzlarını yukarı ve hafif geriye kaldır. / Yavaşça indir.
+! Kolların düz kalsın, barı kollarınla çekme.
+Baş üstü omuz silkme|Overhead Shrug|trapez|omuz|Halter|tekrar|on(ustsilk())
+Barı geniş tutuşla başının üstünde, kolların düz tut. / Dirseklerini bükmeden omuzlarını yukarı kaldır. / Kontrollü şekilde indir.
+! Boş barla başla. Bar başının tam üstünde kalsın.
+Oturarak dambıl omuz silkme|Seated Dumbbell Shrug|trapez|onkol|Dambıl|tekrar|otursilk()
+Sehpaya dik otur, dambılları yanlarında sarkıt. / Omuzlarını kulaklarına doğru kaldır. / Bir saniye bekle ve indir.
+! Oturunca bacakla yardım edemezsin, biraz daha hafif seç.
+Kürek kemiği şınavı|Scapular Push Up|omuz|gogus,sirt|Vücut ağırlığı|tekrar|kureksinav()
+Yüksek plank duruşu al, kolların düz olsun. / Dirseklerini bükmeden göğsünü kürek kemiklerinin arasına bırak. / Yeri iterek sırtının üstünü yükselt.
+! Hareket küçüktür. Belin çökmesin.
+Plaka direksiyon|Plate Steering Wheel|omuz|onkol,gogus|Plaka|sn|direksiyon()
+Plakayı iki yanından tut, kollarını omuz hizasında öne uzat. / Direksiyon çevirir gibi bir sağa bir sola döndür. / Kollarını indirmeden sürdür.
+! Geriye yaslanma, omuzların yukarı kalkmasın.
+Plakalı boyun fleksiyonu|Plate Neck Curl|boyun||Plaka|tekrar|boyunplaka()
+Sehpaya sırtüstü uzan, başın sehpanın dışında kalsın. Havluya sarılı küçük plakayı alnında iki elle tut. / Çeneni göğsüne doğru getir. / Yavaşça geri indir.
+! 1-2,5 kiloyla başla. Ani hareket yapma, uyuşma olursa bırak.
+Plakalı boyun ekstansiyonu|Plate Neck Extension|boyun|trapez|Plaka|tekrar|boyunplaka(True)
+Sehpaya yüzüstü uzan, başın dışarıda kalsın. Küçük plakayı başının arkasında tut. / Başını yavaşça yukarı kaldır. / Çenen göğsüne yaklaşana kadar indir.
+! Başını geriye zorlama, düz çizgiye gelince dur.

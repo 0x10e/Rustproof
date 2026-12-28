@@ -1,0 +1,198 @@
+Power clean|Power Clean|tum|arkabacak,trapez,omuz|Halter|tekrar|clean()
+Deadlift gibi barı kavra, sırtın düz olsun. / Yeri iterek barı bacaklarına yakın kaldır. / Bar dizlerini geçince kalçanı, dizlerini ve ayak bileklerini hızla aç, omuzlarını silk. / Barın altına gir, dirseklerini öne çevir ve dizlerin hafif bükükken barı ön omuzlarında karşıla.
+! Teknik ister. Boş barla ve mümkünse bir antrenörle öğren.
+Clean and press|Clean and Press|tum|omuz,arkabacak,triceps|Halter|tekrar|clean(press_=True)
+Barı yerden ön omuzlarına al. / Dik dur, karnını sık. / Barı başının üstüne it. / Önce omuzlara, sonra yere kontrollü indir.
+! Yorulunca teknik bozulur, az tekrar yap.
+Power snatch|Power Snatch|tum|omuz,arkabacak,trapez|Halter|tekrar|clean(True)
+Barı geniş tutuşla kavra, sırtını düz tut. / Yeri iterek kaldır, bar gövdene yakın gitsin. / Kalçanı patlayıcı aç, barın altına gir. / Barı kolların kilitliyken başının üstünde karşıla ve kalk.
+! En teknik harekettir, boş bar ya da sopayla başla.
+Dambıl clean|Dumbbell Clean|tum|arkabacak,omuz|Dambıl|tekrar|clean(p='db')
+Dambılları bacaklarının önünde tut, kalçadan eğil. / Yeri iterek hızla doğrul. / Omuzlarını silkip dirseklerini öne çevir. / Dambılları omuzlarında karşıla.
+! Dambılları kollarınla çekme.
+Thruster|Barbell Thruster|tum|onbacak,omuz,triceps|Halter|tekrar|thruster()
+Barı ön omuzlarında tut. / Tam squat yap. / Kalkarken hızını kullanıp barı başının üstüne it. / Omuzlarına indirirken yeniden otur.
+! Dirseklerin squat sırasında düşmesin.
+Dambıl thruster|Dumbbell Thruster|tum|onbacak,omuz,triceps|Dambıl|tekrar|thruster('db')
+Dambılları omuz hizasında tut. / Squat yap. / Kalkarken dambılları yukarı it. / Kontrollü indir.
+! Üstte belini geriye kırma.
+Wall ball|Wall Ball|tum|onbacak,omuz|Sağlık topu|tekrar|thruster('top')
+Topu göğsünde tut, duvara bir kol boyu uzak dur. / Squat yap. / Kalkarken topu duvardaki hedefe fırlat. / Topu yakalayıp yeniden otur.
+! Topu yüzüne yakın değil kollarınla karşıla.
+Kettlebell swing|Kettlebell Swing|kalca|arkabacak,bel,omuz|Kettlebell|tekrar|swing()
+Kettlebelli iki elinle tut, kalçanı geriye it. / Ağırlığı bacaklarının arasından geriye geçir. / Kalçanı hızla öne itip dik dur, ağırlık göğüs hizasına çıksın. / Geri inerken yeniden kalçandan katlan.
+! Bu bir squat değil. Kollarınla kaldırma, belini yuvarlama.
+Turkish get up|Turkish Get Up|tum|omuz,karin,kalca|Kettlebell|tekrar|tgu()
+Sırtüstü uzan, ağırlığı tek kolunla yukarıda tut, o taraftaki dizini bük. / Önce dirseğine, sonra eline dayanarak otur. / Kalçanı kaldır, bacağını altından geçirip diz üstüne gel. / Ayağa kalk, aynı adımları tersine yaparak in.
+! Gözün hep ağırlıkta, kolun kilitli olsun. Önce ağırlıksız öğren.
+Farmer's walk|Farmer's Walk|tum|onkol,trapez,karin|Dambıl|sn|tasi()
+Ağır dambılları yanlarında tut. / Omuzların geride, göğsün açık dik dur. / Kısa ve kontrollü adımlarla yürü. / Süre dolunca dizlerini bükerek bırak.
+! Yana sallanma, omuzların öne düşmesin.
+Valiz taşıma|Suitcase Carry|tum|karin,onkol,trapez|Dambıl|sn|valiz()
+Tek elinle ağır bir dambıl tut. / Dik dur, karnını sık. / Yana eğilmeden kısa adımlarla yürü. / Süre dolunca el değiştir.
+! Omzun ağırlık tarafına düşmesin.
+Kızak itme|Sled Push|tum|onbacak,kalca,baldir|Diğer|sn|kizak()
+Kollarını kızağın direklerine yerleştir, öne eğil. / Sırtını düz, karnını sıkı tut. / Kısa ve güçlü adımlarla it. / Tüm mesafede aynı açıyı koru.
+! Belini yuvarlama.
+Medicine ball slam|Medicine Ball Slam|tum|sirt,karin,omuz|Sağlık topu|tekrar|slam()
+Topu başının üstüne kaldır, parmak ucunda yüksel. / Karnını sıkarak topu önüne yere çarp. / Kalçanı geriye vererek öne katlan. / Squat yaparak topu al ve tekrarla.
+! Sekmeyen top kullan, yoksa yüzüne gelebilir.
+Battle rope|Battle Ropes|kardiyo|omuz,karin|Diğer|sn|halat()
+Dizlerini hafif bük, kalçanı geriye ver. / Halatın uçlarını tut. / Kollarını sırayla yukarı aşağı hızlıca hareket ettir. / Karnını sıkı tut.
+! Dik ve kilitli dizlerle yapma.
+Burpee|Burpee|kardiyo|gogus,onbacak,karin|Vücut ağırlığı|tekrar|burpee()
+Ayakta başla, çömelip ellerini yere koy. / Ayaklarını geriye atıp plank ol, şınav yap. / Ayaklarını ellerine geri çek. / Yukarı sıçra.
+! Yorulunca belin çökmesin. Gerekirse sıçramayı ve şınavı çıkar.
+Jumping jack|Jumping Jacks|kardiyo|baldir,omuz|Vücut ağırlığı|sn|jack()
+Dik dur, kolların yanında olsun. / Sıçrayarak ayaklarını aç, kollarını başının üstüne getir. / Sıçrayarak kapat. / Yumuşak in.
+! Dizlerin kilitli inmesin.
+İp atlama|Jump Rope|kardiyo|baldir|Diğer|dk|ip()
+Dirseklerini gövdene yakın tut, ipi bileklerinle çevir. / Yerden 2-3 santim sıçra. / Ayak uçlarının üstüne yumuşak in. / Ritmini koru.
+! Çok yükseğe sıçrama, baldırın ve kaval kemiğin yorulur.
+Box jump|Box Jump|onbacak|kalca,baldir|Diğer|tekrar|kutuzip()
+Kutunun bir karış gerisinde dur. / Kollarını geriye al, dizlerini bük. / Yukarı sıçra, iki ayağınla kutunun ortasına yumuşak in. / Dikleş, adım atarak in.
+! Kutudan geriye sıçrayarak inme, aşil tendonu zorlanır.
+Diz çekerek koşu|High Knees|kardiyo|karin,onbacak|Vücut ağırlığı|sn|kos('diz')
+Dik dur, karnını sık. / Dizlerini sırayla kalça hizasına çek. / Ayak uçlarının üstüne in. / Kollarını koşar gibi kullan.
+! Geriye yaslanma.
+Ayı yürüyüşü|Bear Crawl|tum|karin,omuz,onbacak|Vücut ağırlığı|sn|ayi()
+Dört ayak dur, dizlerini yerden biraz kaldır. / Sırtın düz kalsın. / Ters el ve ayağını aynı anda küçük adımlarla ilerlet. / Kalçanı alçakta tut.
+! Kalçan sağa sola sallanmasın.
+Gölge boksu|Shadow Boxing|kardiyo|omuz,karin|Vücut ağırlığı|dk|boks()
+Bir ayağın önde, ellerin çenenin yanında dur. / Öndeki elinle düz yumruk at, hemen geri çek. / Arka elinle kalçanı çevirerek yumruk at. / Ayaklarının üstünde hafif kal.
+! Dirseğini sertçe kilitleme.
+Koşu bandı|Treadmill Run|kardiyo|onbacak,arkabacak,baldir|Makine|dk|kos()
+Yavaş yürüyüşle başla, hızı kademeli artır. / Dik dur, karşıya bak. / Ayağın gövdenin altına bassın. / Son 3-5 dakikada yavaşlayarak bitir.
+! Koşarken tutunma, güvenlik klipsini tak.
+Tempolu yürüyüş|Brisk Walk|kardiyo|baldir,onbacak|Makine|dk|kos('yuru')
+Dik dur, omuzlarını gevşet. / Topuktan basıp ayak ucundan it. / Kollarını doğal salla. / Konuşabilecek ama şarkı söyleyemeyecek tempoda yürü.
+! Eğim eklediğinde banda tutunarak yürüme.
+Kondisyon bisikleti|Stationary Bike|kardiyo|onbacak,arkabacak|Makine|dk|bisiklet()
+Seleyi pedal en alttayken dizin hafif bükük kalacak şekilde ayarla. / Sırtını düz, omuzlarını gevşek tut. / Akıcı şekilde pedal çevir. / Direnci kademeli artır.
+! Kalçan sağa sola kayıyorsa sele yüksektir.
+Hava bisikleti|Air Bike|kardiyo|onbacak,arkabacak,omuz|Makine|dk|havabisiklet()
+Seleyi pedal alttayken dizin hafif bükük kalacak şekilde ayarla. / Dik otur, kolları tut. / Pedal çevirirken kolları sırayla it ve çek. / Hızını nefesine göre ayarla.
+! İlk dakikalarda yüklenme, direnç hızınla birlikte artar.
+Eliptik|Elliptical Trainer|kardiyo|onbacak,kalca|Makine|dk|kos('elips')
+Ayaklarını pedallara tam yerleştir. / Dik dur, karnını sık. / Kollarını ve bacaklarını birlikte hareket ettir. / Topuklarını pedaldan ayırma.
+! Tutamaklara yaslanma.
+Merdiven makinesi|Stair Climber|kardiyo|kalca,onbacak,baldir|Makine|dk|kos('merdiven')
+Hızı düşük başlat. / Ayağını basamağa tamamen koy. / Dik dur, basamağı iterek çık. / Tempoyu koru.
+! Kollarınla tutamaklara yüklenme, yükü bacaklardan alır.
+Kürek makinesi|Rowing Machine|kardiyo|sirt,onbacak,bel|Makine|dk|kurek()
+Ayaklarını sabitle, dizler bükük, kollar uzun başla. / Önce bacaklarınla it. / Sonra gövdeni hafif geriye al, en son kollarını karnına çek. / Dönüşte tersini yap: kol, gövde, bacak.
+! Kollarla başlama ve sırtını yuvarlama.
+Squat clean|Clean|tum|onbacak,kalca,trapez|Halter|tekrar|olimpik(tam=True)
+Barı yerden düz sırtla kaldır. / Kalçanı patlayıcı şekilde aç, omuzlarını silk. / Barın altına in, ön squatta yakala. / Dirseklerin önde, ayağa kalk.
+! Teknik iş, önce hafif bar ve bir antrenörle öğren.
+Askıdan power clean|Hang Power Clean|tum|kalca,trapez,omuz|Halter|tekrar|olimpik(bas='aski')
+Barı ayakta tut, dizinin hemen üstüne indir. / Kalçanı hızla aç, omuzlarını silk. / Dirseklerini öne geçir, barı omuzlarında yakala. / Doğrul ve kontrollü indir.
+! Barı kollarınla çekme, güç kalçadan gelsin.
+Clean and jerk|Clean and Jerk|tum|onbacak,omuz,kalca|Halter|tekrar|olimpik(tam=True,jerk='split')
+Barı yerden omuzlarına al, ön squattan kalk. / Dizlerini hafif kırıp hızla it. / Bir ayak önde bir ayak arkada, barı kollar düz yakala. / Ayaklarını birleştir, dik dur.
+! Barı düşürebileceğin bir alanda yap.
+Push jerk|Push Jerk|omuz|triceps,onbacak|Halter|tekrar|omuzjerk()
+Bar ön omuzlarında, dik dur. / Dizlerini kısa kır, hızla it. / Barın altına in, kolların düz yakala. / Dizlerini açarak doğrul.
+! Barı yakalarken dirseklerin kilitli olsun.
+Split jerk|Split Jerk|omuz|triceps,onbacak|Halter|tekrar|omuzjerk(True)
+Bar ön omuzlarında, dizlerini kısa kır ve it. / Bir ayağını öne, diğerini arkaya at. / Barı başının üstünde kollar düz yakala. / Önce ön, sonra arka ayağını topla.
+! Ön dizin ayak bileğinin üstünde olsun.
+Squat snatch|Snatch|tum|onbacak,omuz,kalca|Halter|tekrar|olimpik(kop=True,tam=True)
+Barı çok geniş tut, düz sırtla yerden kaldır. / Kalçanı patlayıcı aç, omuzlarını silk. / Barın altına in, baş üstü squatta yakala. / Kolların kilitli, ayağa kalk.
+! En teknik kaldırış. Önce boş barla öğren.
+Askıdan power snatch|Hang Power Snatch|tum|kalca,omuz,trapez|Halter|tekrar|olimpik(kop=True,bas='aski')
+Geniş tutuşla barı diz üstüne indir. / Kalçanı hızla aç, omuzlarını silk. / Barı tek harekette başının üstüne al. / Kolların düz yakala, doğrul.
+! Barı gövdene yakın tut.
+Yüksek çekiş|Clean High Pull|tum|kalca,trapez,omuz|Halter|tekrar|yuksekcek()
+Barı yerden düz sırtla kaldır. / Dizini geçince kalçanı hızla aç. / Omuzlarını silk, dirseklerini yukarı çek. / Barı kontrollü indir.
+! Önce kalça, sonra kol. Kolunla başlama.
+Tek kol kettlebell swing|One Arm Kettlebell Swing|kalca|arkabacak,bel,omuz|Kettlebell|tekrar|tekswing()
+Kettlebelli tek elinle tut, kalçanı geriye it. / Bacaklarının arasından geriye geçir. / Kalçanı hızla açıp göğüs hizasına savur. / Süre ya da tekrar bitince el değiştir.
+! Omzunu öne düşürme, gövden dönmesin.
+Kettlebell clean|Kettlebell Clean|tum|kalca,onkol,omuz|Kettlebell|tekrar|kbclean()
+Kettlebelli tek elinle bacaklarının arasından geriye al. / Kalçanı aç, dirseğin gövdene yakın yukarı çek. / Elini kulpun içinden geçirip omzunda yakala. / Aynı yoldan geri indir.
+! Koluna çarpıyorsa çekişi gövdene daha yakın yap.
+Kettlebell snatch|Kettlebell Snatch|tum|kalca,omuz,sirt|Kettlebell|tekrar|kbclean(True)
+Kettlebelli bacaklarının arasından geriye al. / Kalçanı aç, tek harekette yukarı çek. / Yukarı çıkarken elini kulpun içinden geçir. / Kolun düz, başının üstünde dur.
+! Önce clean ve press hareketlerini öğren.
+Dambıl snatch|Dumbbell Snatch|tum|kalca,omuz,trapez|Dambıl|tekrar|dbsnatch()
+Dambılı ayaklarının arasında tek elinle tut. / Belin düz, kalçanı ve dizlerini hızla aç. / Dambılı gövdene yakın yukarı çek. / Kolun düz, başının üstünde yakala ve doğrul.
+! Dambılı önden savurma.
+Kızak çekme|Backward Sled Drag|tum|onbacak,kalca,baldir|Diğer|sn|kizakcek()
+Kayışları tut, kızağa dönük dur, geriye yaslan. / Kolların düz, dizlerin kırık. / Kısa adımlarla geri geri yürü. / Ayak uçlarınla iterek devam et.
+! Arkanda engel olmasın.
+Baş üstü taşıma|Overhead Carry|tum|omuz,karin,trapez|Dambıl|sn|ustasi()
+Dambılları başının üstüne al, kolların düz. / Kaburganı indir, karnını sık. / Kısa ve dengeli adımlarla yürü. / Bitince kontrollü indir.
+! Belin kavisleniyorsa ağırlığı azalt.
+Koşu|Outdoor Run|kardiyo|onbacak,arkabacak,baldir|Vücut ağırlığı|dk|kosu()
+İlk beş dakika yavaş başla. / Dik dur, omuzların gevşek. / Ayağın gövdenin altına bassın. / Son dakikalarda yavaşlayarak bitir.
+! Konuşabildiğin tempo çoğu gün yeterlidir.
+Sprint|Sprint|kardiyo|onbacak,arkabacak,kalca|Vücut ağırlığı|sn|kosu(True)
+En az on dakika ısın. / Hafif öne eğik, güçlü adımlarla hızlan. / Kolların 90 derece kırık, hızlı sallansın. / Süre bitince yürüyerek toparlan.
+! Isınmadan yapma. Arka bacağında çekilme olursa dur.
+Eğimli koşu bandı yürüyüşü|Incline Treadmill Walk|kardiyo|kalca,baldir,arkabacak|Makine|dk|egimyuru()
+Bandın eğimini 8-12 arasına getir. / Rahat bir yürüyüş hızı seç. / Dik yürü, topuğunu tam bas. / Kollarını doğal salla.
+! Kulplara asılma, zorlanıyorsan eğimi düşür.
+Topuk vurma koşusu|Butt Kicks|kardiyo|arkabacak,baldir|Vücut ağırlığı|sn|topukvur()
+Olduğun yerde koş. / Topuklarını kalçana doğru çek. / Dizlerin aşağıyı göstersin. / Ayak uçlarında hafif kal.
+! Belini kavislendirme.
+Patenci sıçrayışı|Skater Jump|kardiyo|kalca,onbacak,baldir|Vücut ağırlığı|sn|buzpaten()
+Tek ayak üstünde hafif çömel. / Yana doğru sıçra, diğer ayağının üstüne in. / Arkadaki bacağın geride çapraz kalsın. / Ritimli şekilde sağa sola devam et.
+! Dizin içe düşmesin, yumuşak in.
+Diz çekerek sıçrama|Tuck Jump|kardiyo|onbacak,karin,baldir|Vücut ağırlığı|tekrar|dizcekzipla()
+Hafif çömel, kollarını geriye al. / Yukarı sıçra, dizlerini göğsüne çek. / Ayak uçlarınla yumuşak in. / Dengeni kur ve tekrarla.
+! Sert zeminde ya da diz ağrısında yapma.
+Squat thrust|Squat Thrust|kardiyo|karin,onbacak,omuz|Vücut ağırlığı|tekrar|squatthrust()
+Ayakta başla, çömelip ellerini yere koy. / Ayaklarını geriye atıp plank ol. / Ayaklarını ellerine geri çek. / Ayağa kalk.
+! Plankta belin çökmesin.
+Kayak makinesi|Ski Erg|kardiyo|sirt,karin,triceps|Makine|dk|kayak()
+Kulpları başının üstünde tut, dik dur. / Karnını sıkarak kollarınla aşağı çek. / Kalçandan katlan, eller kalçanı geçsin. / Doğrularak kollarını yukarı götür.
+! Belini yuvarlama, güç gövdeden gelsin.
+Tırtıl yürüyüşü|Inchworm|kardiyo|karin,omuz,arkabacak|Vücut ağırlığı|tekrar|tirtil()
+Ayakta öne katlan, ellerini yere koy. / Ellerinle öne yürüyerek yüksek planka geç. / Karnını sık, bir an dur. / Ellerinle geri yürüyüp doğrul.
+! Arka bacakların gerginse dizlerini biraz kır.
+Yatık bisiklet|Recumbent Bike|kardiyo|onbacak,arkabacak,baldir|Makine|dk|yatikbisiklet()
+Koltuğu ayarla, bacağın uzayınca dizin hafif kırık kalsın. / Sırtını yasla, kulpları tut. / Düzenli tempoda pedal çevir. / Son dakikalarda direnci düşür.
+! Dizin tam kilitleniyorsa koltuğu yaklaştır.
+Dambıl swing|Dumbbell Swing|kalca|arkabacak,bel,omuz|Dambıl|tekrar|dbswing()
+Dambılı bir başından iki elle tut, ayakların omuzdan geniş olsun. / Kalçanı geriye iterek dambılı bacaklarının arasına salla. / Kalçanı sertçe öne iterek göğüs hizasına çıkar.
+! Ellerin terliyse kurula, dambıl kayabilir.
+Sumo deadlift high pull|Sumo Deadlift High Pull|tum|kalca,trapez,omuz|Kettlebell|tekrar|sumocek()
+Ayakların geniş, kettlebell bacaklarının arasında olsun. / Bacaklarınla iterek hızla doğrul. / Hızın bitince dirseklerini kaldırıp göğsüne çek, sonra indir.
+! Omzunda sıkışma hissedersen dirseklerini omuz hizasının altında tut.
+Goblet taşıma|Goblet Carry|tum|karin,onbacak,trapez|Dambıl|sn|ontasi()
+Dambılı göğsünün önünde dik tut. / Karnını sık ve küçük adımlarla yürü. / Gövden dik kalarak süreyi tamamla.
+! Geriye yaslanma.
+Ön raf taşıma|Front Rack Carry|tum|karin,omuz,trapez|Kettlebell|sn|ontasi('kb')
+İki kettlebell'i göğsünün önünde, ön kollarına yaslı tut. / Karnını sıkıp düzgün adımlarla yürü. / Nefesini tutmadan sürdür.
+! Dirseklerin gövdene yakın kalsın, belin çukurlaşmasın.
+Zercher taşıma|Zercher Carry|tum|karin,sirt,onbacak|Halter|sn|ontasi('zer')
+Barı dirseklerinin içinde tut, ellerini göğsünde birleştir. / Karnını sıkıp küçük adımlarla yürü. / Bitince barı sehpaya bırak.
+! Bara ped sar, dirsek içini acıtabilir.
+Tek kol baş üstü taşıma|Waiter Walk|tum|omuz,karin,trapez|Kettlebell|sn|tekusttasi()
+Kettlebell'i tek kolla başının üstüne kaldır, kolun düz olsun. / Kaburgaların aşağıda, düzgün adımlarla yürü. / Yarısında kol değiştir.
+! Kolun titremeye başlarsa indir.
+Yengeç yürüyüşü|Crab Walk|tum|triceps,kalca,omuz|Vücut ağırlığı|sn|yengec()
+Otur, ellerini arkana koy ve kalçanı kaldır. / Karşı el ve ayağınla birlikte küçük adımlar at. / Kalçan düşmeden ileri geri yürü.
+! Bileğin ağrırsa parmaklarını yana çevir.
+Hızlı ayak|Fast Feet|kardiyo|baldir,onbacak|Vücut ağırlığı|sn|hizliayak()
+Dizlerin bükük, hafif öne eğik dur. / Ayaklarını yerden az kaldırarak olabildiğince hızlı adım at. / Parmak ucunda kal.
+! Kısa sür: 15-20 saniye yeter.
+Yerinde yürüyüş|Marching in Place|kardiyo|onbacak,karin|Vücut ağırlığı|dk|yerindeyuru()
+Dik dur. / Dizlerini sırayla kalça hizasına doğru kaldır. / Kollarını ritimle salla.
+! Eklemleri yormaz, ısınma için uygundur.
+Açık hava yürüyüşü|Outdoor Walk|kardiyo|baldir,onbacak,kalca|Vücut ağırlığı|dk|kos('yuru')
+Dik yürü, bakışın ileride olsun. / Topuğunla bas, parmak ucunla it. / Konuşabileceğin ama şarkı söyleyemeyeceğin bir tempo tut.
+! Rahat bir ayakkabı giy, sıcak havada su al.
+Yüzme|Freestyle Swimming|kardiyo|sirt,omuz,karin|Diğer|dk|yuzme()
+Yüzün suda, vücudun düz uzan. / Kollarını sırayla öne uzatıp suyu kalçana doğru çek. / Bacaklarını kalçadan küçük vuruşlarla çırp, yana dönerek nefes al.
+! Yüzme bilmiyorsan yalnız çalışma. Cankurtaranlı havuz seç.
+Spinning|Spin Bike|kardiyo|onbacak,arkabacak,kalca|Makine|dk|bisiklet()
+Seleyi, pedal en alttayken dizin hafif bükük kalacak yüksekliğe ayarla. / Direnci seç, düzgün bir ritimle çevir. / Hızlı ve yavaş bölümleri değiştir.
+! Direnç çok düşükken aşırı hızlı çevirme, dizini yorar.
+Kum torbası|Heavy Bag|kardiyo|omuz,karin,gogus|Diğer|dk|torba()
+Gardını al, torbadan bir kol boyu uzakta dur. / Kalçanı çevirerek düz yumruklar at. / Her yumruktan sonra elini çenene geri çek.
+! Bandaj ve eldiven kullan, bileğin düz kalsın.
+Önde jumping jack|Seal Jacks|kardiyo|baldir,gogus,omuz|Vücut ağırlığı|sn|onjack()
+Ayakların bitişik, kollarını önünde birleştir. / Sıçrayarak ayaklarını ve kollarını yana aç. / Yine sıçrayarak kapat.
+! Yumuşak in, dizlerin hafif bükük olsun.

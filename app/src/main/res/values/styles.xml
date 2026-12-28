@@ -1,0 +1,19 @@
+<resources>
+    <color name="window">#FFFFFF</color>
+    <color name="icon_bg">#D3231C</color>
+    <style name="Theme.Rustproof" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:windowSplashScreenBackground">@color/window</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash</item>
+        <item name="android:windowSplashScreenAnimationDuration">860</item>
+    </style>
+    <!-- Uygulama içinden beyaz ya da siyah seçilince açılışın rengi telefona değil seçime uyar. -->
+    <style name="OpeningLight" parent="Theme.Rustproof">
+        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="OpeningDark" parent="Theme.Rustproof">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:windowSplashScreenBackground">#000000</item>
+    </style>
+</resources>

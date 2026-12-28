@@ -26,6 +26,8 @@ object Library {
 
     fun indexOf(name: String) = index[key(name)] ?: -1
     fun find(name: String) = all.getOrNull(indexOf(name))
+    /** Kilosu yardım olan hareketler: ne kadar az, o kadar iyi. */
+    fun assisted(name: String) = key(name).let { it == "destekli barfiks" || it == "destekli dips" }
     fun unit(name: String) = find(name)?.u ?: "tekrar"
 
     /** Dosyaları açılışta arka planda okur, liste ilk açıldığında beklemesin. */
@@ -35,7 +37,7 @@ object Library {
 
     /** Türkçe harf farkı gözetmeden, her kelimeyi ayrı arar. */
     fun search(q: String, muscle: String?, gear: String?): List<Int> {
-        val words = fold(q).split(' ').filter { it.isNotEmpty() }
+        val words = fold(q).split(Regex("\\s+")).filter { it.isNotEmpty() }
         return all.indices.filter { i -> (muscle == null || all[i].k == muscle) && (gear == null || all[i].q == gear) && words.all { it in searchable[i] } }
     }
 

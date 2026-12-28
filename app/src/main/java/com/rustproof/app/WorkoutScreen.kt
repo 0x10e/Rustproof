@@ -26,7 +26,8 @@ fun WorkoutScreen() {
     val st = Store.state; val day = st.active ?: Store.today
     val plan = st.planOn(day); val sets = st.sets(day)
     val valid = plan != null && sets.isNotEmpty() && (st.active != null || st.openOn(day))
-    LaunchedEffect(valid) { if (!valid && Nav.stack.lastOrNull() == Page.Workout) Nav.back() }
+    // Telafi edilen günün hareketleri programdan silinmiş olabilir; takılı kalma, bugüne dön.
+    LaunchedEffect(valid) { if (!valid) Store.update { it.startToday() }; if (!valid && Nav.stack.lastOrNull() == Page.Workout) Nav.back() }
     if (!valid) return
     val view = LocalView.current
     DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
@@ -45,6 +46,7 @@ fun WorkoutScreen() {
         val len = st.settings.restSeconds * 1000L
         Store.update { it.tick(day, c).copy(rest = if (left > 0 && len > 0) Rest(System.currentTimeMillis() + len, len) else null) }
         record = pr; picked = null
+        if (st.active == null) Reminders.started(App.ctx)
         if (pr) Fx.record() else Fx.tick(c.index)
     }
     fun finish() {
@@ -54,7 +56,7 @@ fun WorkoutScreen() {
             val f = it.finish(day)
             if (s.proteinOn && f.supplements[today]?.protein != true) f.copy(snooze = f.snooze + ("PROTEIN" to System.currentTimeMillis() + s.proteinAfter * 60_000L)) else f
         }
-        Reminders.cancel(App.ctx, if (cleaned) Kind.RUST else Kind.TRAIN)
+        if (cleaned) Reminders.cancel(App.ctx, Kind.RUST) else Reminders.started(App.ctx)
         Nav.back(); Nav.open(Page.Finish(day, before, cleaned))
     }
 

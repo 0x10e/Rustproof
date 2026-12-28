@@ -116,7 +116,7 @@ def boya(x):
         if any(t in ad for t in('incline','low cable')) and 'push up' not in ad or ad in('decline push up',):ana=['ustgogus'];yan=['altgogus']+yan
         elif any(t in ad for t in('decline','dip','incline push')) or ad=='cable crossover':ana=['altgogus'];yan=['ustgogus']+yan
         yan=c(yan,'omuz',['onomuz'])
-    if k=='omuz' and ad.endswith(('external rotation','internal rotation')):return ['kurek'],(['arkaomuz'] if 'external' in ad else ['gogus','kanat'])
+    if k=='omuz' and ad.endswith(('external rotation','internal rotation')):return (['kurek'],['arkaomuz']) if 'external' in ad else (['onomuz'],['gogus','kanat'])   # kürekaltı kası önden de arkadan da görünmez
     if k=='omuz':
         arka=any(t in ad for t in('rear','reverse','pull apart','face pull','external rotation'));yn=any(t in ad for t in('lateral raise','upright','cable lateral','side lateral'))
         ana=['arkaomuz'] if arka else ['yanomuz'] if yn else ['onomuz'] if 'front raise' in ad or 'internal' in ad else ['onomuz','yanomuz']

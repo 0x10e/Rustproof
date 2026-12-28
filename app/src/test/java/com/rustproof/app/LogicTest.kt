@@ -2,9 +2,14 @@ package com.rustproof.app
 
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.time.LocalDateTime
 import java.time.ZoneId
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class LogicTest {
     private val mon = "2026-12-21"
     private val w = Workout("A", PlateColor.RED, listOf(Exercise("Bench press", 3, 8, 60.0), Exercise("Dips", 2, 10, 0.0)))
@@ -85,6 +90,64 @@ class LogicTest {
         val z = s.copy(snooze = mapOf("CUSTOM:x" to ms("2026-12-21T10:15:00")))
         assertEquals(ms("2026-12-21T10:15:00"), Reminders.nextTimes(z, mon, ms("2026-12-21T10:00:00"))[Kind.CUSTOM])
         assertNull(Reminders.nextTimes(s.copy(custom = listOf(r.copy(on = false))), mon, ms("2026-12-21T10:00:00"))[Kind.CUSTOM])
+    }
+    @Test fun `telafide yapilan setler durur ve yarisi yetince sayilir`() {
+        val tue = plus(mon, 1); val a = base.tick(mon, base.sets(mon)[0]).tick(mon, base.sets(mon)[1]).roll(tue)
+        assertEquals(Status.MISSED, a.history[mon]!!.status)
+        val r = a.recover(tue); assertEquals(2, r.sets(mon).count { it.done }); assertSame(r, r.recover(tue))
+        val t = r.tick(mon, r.sets(mon)[2]); assertEquals(t.startToday().sets(mon), t.sets(mon)); assertNull(t.startToday().active)
+        assertEquals(Status.SHORT, t.roll(plus(mon, 2)).history[mon]!!.status)
+        assertNull("programi silinen gun telafi edilmez", a.copy(program = emptyMap()).rusty(tue))
+    }
+    @Test fun `gece yarisini gecen antrenman kesilmez`() {
+        val s = base.tick(mon, base.sets(mon)[0]); val t0 = s.sessions[mon]!!.startedAt; val h = 3_600_000L
+        assertTrue(s.running(t0 + 2 * h)); assertFalse(s.running(t0 + 4 * h)); assertFalse(base.running(t0)); assertFalse(s.all(mon).finish(mon).running(t0 + h))
+        val tue = plus(mon, 1); val r = base.roll(tue).recover(tue).let { it.tick(mon, it.sets(mon)[0]) }
+        assertTrue(r.running(r.sessions[mon]!!.startedAt + h))
+    }
+    @Test fun `saat geri alininca ileri gunler acilir, ayni aralik iki kez paslanmaz`() {
+        val far = plus(mon, 9); val s = base.all(mon).finish(mon).roll(far)
+        assertEquals(2, s.history.values.count { it.status == Status.MISSED })
+        val back = s.roll(plus(mon, 1)); assertEquals(setOf(mon), back.history.keys)
+        assertEquals(s.history, back.roll(far).history); assertEquals("", back.roll(far).high)
+        val gone = s.copy(history = s.history - plus(mon, 2)).roll(mon) // elle silinen gun geri gelmez
+        assertNull(gone.roll(far).history[plus(mon, 2)])
+    }
+    @Test fun `mola haftasi seriyi kesmez, mola yapilan setleri silmez`() {
+        fun rec(st: Status) = Record("A", PlateColor.RED, st, 5, 5, 0.0);
+        val t = "2026-12-23"
+        val h = mapOf(plus(mon, -7) to rec(Status.DONE), plus(mon, -14) to rec(Status.PAUSED), plus(mon, -21) to rec(Status.DONE), plus(mon, -28) to rec(Status.MISSED))
+        assertEquals(2, base.copy(history = h).stats(t).perfectWeeks)
+        val s = base.sets(mon).take(3).fold(base) { a, x -> a.tick(mon, x) }.pauseFor(mon, 7)
+        assertEquals(Status.SHORT, s.history[mon]!!.status); assertEquals(0, s.history[mon]!!.minutes)
+    }
+    @Test fun `program degisince bugun yapilanlar kaybolmaz`() {
+        val yeni = mapOf(1 to w.copy(name = "Yeni")); val s = base.all(mon).adopt(mon, yeni)
+        assertEquals(Status.DONE, s.history[mon]!!.status); assertEquals("A", s.history[mon]!!.name); assertEquals(yeni, s.program)
+    }
+    @Test fun `eklenen set son kiloyla gelir, tekrar degisince kilo kalir`() {
+        val a = base.adjust(mon, base.sets(mon)[0], kg = 70.0).all(mon).finish(mon); val e = w.exercises[0]; val d = plus(mon, 7)
+        fun AppState.with(x: Exercise) = edited(e, x).copy(program = program + (1 to w.copy(exercises = listOf(x) + w.exercises.drop(1))))
+        assertEquals(List(5) { 70.0 }, a.with(e.copy(sets = 5)).sets(d).filter { it.ex.id == e.id }.map { it.kg })
+        assertEquals(List(3) { 70.0 to 5 }, a.with(e.copy(reps = 5)).sets(d).filter { it.ex.id == e.id }.map { it.kg to it.reps })
+        assertEquals(List(3) { 80.0 }, a.with(e.copy(kg = 80.0)).sets(d).filter { it.ex.id == e.id }.map { it.kg })
+    }
+    @Test fun `destekli harekette az destek rekordur`() {
+        assertTrue(better("Destekli barfiks", 30.0, 8, 40.0, 8)); assertFalse(better("Destekli barfiks", 50.0, 8, 40.0, 8)); assertTrue(better("Bench press", 50.0, 8, 40.0, 8)); assertTrue(better("Destekli barfiks", 40.0, 9, 40.0, 8))
+    }
+    @Test fun `gece icilen protein biten antrenmanindir`() {
+        val tue = plus(mon, 1); val s = base.all(mon).finish(mon).roll(tue)
+        assertEquals(mon, s.proteinDay(tue, 1)); assertEquals(tue, s.proteinDay(tue, 9)); assertEquals(tue, s.take(mon, false, true).proteinDay(tue, 1)); assertEquals(tue, base.roll(tue).proteinDay(tue, 1))
+    }
+    @Test fun `telefon kapaliyken gecen hatirlatma ayni gun calar`() {
+        val now = ms("2026-12-21T21:00:00"); val six = ms("2026-12-21T18:30:00"); val eight = ms("2026-12-21T20:30:00")
+        assertEquals(setOf(Kind.TRAIN), Reminders.late(base, mon, now, mapOf(Kind.TRAIN to six))); assertEquals(setOf(Kind.LATE), Reminders.late(base, mon, now, mapOf(Kind.TRAIN to six, Kind.LATE to eight)))
+        assertEquals(emptySet<Kind>(), Reminders.late(base, mon, now, mapOf(Kind.TRAIN to six - 86_400_000L))); assertEquals(emptySet<Kind>(), Reminders.late(base.all(mon).finish(mon), mon, now, mapOf(Kind.TRAIN to six)))
+        assertFalse(Reminders.due(base.copy(settings = Settings(trainOn = false)), mon, Kind.TRAIN)); assertTrue(Reminders.due(base, mon, Kind.TRAIN))
+    }
+    @Test fun `kisisel hatirlatma gece yarisindan sonra takvim gununu izler`() {
+        val s = base.copy(custom = listOf(Reminder("Su", "00:30", setOf(2), id = "x")))
+        assertEquals(ms("2026-12-22T00:30:00"), Reminders.nextTimes(s, mon, ms("2026-12-22T00:10:00"))[Kind.CUSTOM])
     }
     @Test fun `plaka hesabi`() {
         assertEquals(listOf(20.0), platesPerSide(60.0)); assertEquals(listOf(25.0, 5.0, 2.5), platesPerSide(85.0))

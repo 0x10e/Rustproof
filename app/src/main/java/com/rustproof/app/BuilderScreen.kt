@@ -137,7 +137,7 @@ fun PasteScreen() {
     var t by rememberSaveable { mutableStateOf("") }; var busy by remember { mutableStateOf(false) }; var note by rememberSaveable { mutableStateOf<String?>(null) }
     fun read() {
         val d = PlanText.draft(t) ?: PlanText.wish(t, Store.state.settings.profile)?.let { w ->
-            if (w.profile.gear.key !in (w.split?.let { Builder.split(it).yer } ?: listOf(w.profile.gear.key)) || (w.split != null && w.profile.days.size !in Builder.split(w.split).gun)) { note = "Bu tür bu kadar günle ya da bu yerde olmuyor. ${Builder.split(w.split!!).counts.joinToString(" ya da ")} gün dene."; return }
+            Builder.refuse(w.split, w.profile)?.let { note = it; return }
             Store.update { s -> s.copy(settings = s.settings.copy(profile = w.profile, heightCm = w.cm ?: s.settings.heightCm), weights = if (w.kg != null) s.weights + (Store.today to w.kg) else s.weights) }
             val p = w.profile; Builder.draft(w.split, p, Store.state, listOf("Anladığım: ${p.days.size} gün, ${p.level.label.lowercase()} düzey, hedef ${p.goal.label.lowercase()}, ${p.gear.label.lowercase()}."))
         }
@@ -209,7 +209,7 @@ fun PreviewScreen() {
     var days by remember(d.title, d.split) { mutableStateOf(d.program.keys.toSet()) }; var pick by remember { mutableStateOf<String?>(null) }
     val plan = if (days.size == d.program.size) days.sorted().zip(d.program.toSortedMap().values).toMap() else d.program
     fun use() {
-        val first = !st.onboarded; val f = { s: AppState -> s.copy(program = plan, own = emptyMap(), onboarded = true, last = Store.today, moved = s.moved.filterKeys { it < Store.today }) }
+        val first = !st.onboarded; val f = { s: AppState -> s.adopt(Store.today, plan) }
         Nav.stack.clear(); Nav.tab = if (weekday(Store.today) in plan) Tab.TODAY else Tab.PROGRAM
         if (first) { Store.update(f); Nav.say("Programın hazır.") } else Nav.change("Programın hazır.", f)
         Nav.draft = null

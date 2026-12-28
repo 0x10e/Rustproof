@@ -64,7 +64,7 @@ Bir ayağın önde, ellerin çenenin yanında dur. / Öndeki elinle düz yumruk 
 Koşu bandı|Treadmill Run|kardiyo|onbacak,arkabacak,baldir|Makine|dk|kos()
 Yavaş yürüyüşle başla, hızı kademeli artır. / Dik dur, karşıya bak. / Ayağın gövdenin altına bassın. / Son 3-5 dakikada yavaşlayarak bitir.
 ! Koşarken tutunma, güvenlik klipsini tak.
-Tempolu yürüyüş|Brisk Walk|kardiyo|baldir,onbacak|Makine|dk|kos('yuru')
+Tempolu yürüyüş|Brisk Walk|kardiyo|baldir,onbacak|Makine|dk|egimyuru(0)
 Dik dur, omuzlarını gevşet. / Topuktan basıp ayak ucundan it. / Kollarını doğal salla. / Konuşabilecek ama şarkı söyleyemeyecek tempoda yürü.
 ! Eğim eklediğinde banda tutunarak yürüme.
 Kondisyon bisikleti|Stationary Bike|kardiyo|onbacak,arkabacak|Makine|dk|bisiklet()

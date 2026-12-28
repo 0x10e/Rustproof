@@ -130,7 +130,10 @@ def coz(isk,a,JJ=None):
         C=[birim(dik(Fa[i],U[i])) if bk[i]>1 else None for i in range(n)];D=[float(yum(6,17,b)) for b in bk]
         def d0(i):
             g=R[i]['gov'];d=-g[:,1];return birim(dik(cevir(d,U[i])@birim(g[:,2]-.25*s*g[:,0]),U[i])),math.acos(np.clip(d@U[i],-1,1))
-        C=tasi(C,D,d0)(U);ou=birim(J0['el'+q]-J0['sh'+q]);H=[np.cross(U[i],C[i]) for i in range(n)];rd=None
+        C=tasi(C,D,d0)(U)
+        if a.dongu and max(D)<.35:   # düz kol daire çizince biriken burulma tura yayılır, baş ve son aynı olur
+            v=cevir(U[-1],U[0])@C[-1];w=math.atan2(np.cross(C[0],v)@U[0],C[0]@v);C=[don(U[i],-w*i/(n-1))@C[i] for i in range(n)]
+        ou=birim(J0['el'+q]-J0['sh'+q]);H=[np.cross(U[i],C[i]) for i in range(n)];rd=None
         kls=G_kla(isk,q)
         tau=[]
         for i in range(n):

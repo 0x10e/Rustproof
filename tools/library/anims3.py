@@ -72,7 +72,9 @@ def gogusbara():
 def havlu(dur_=False):
     y=205;a=pullup(12,notr=True);d=26
     for k in a.keys:k['hip']=(k['hip'][0],k['hip'][1]-d);h=k['hand'];k['hand']=(h[0],h[1]-d,10)
-    a.props=[lambda J,t:[('arka',[(3,[((0,y,-60),1.7),((0,y,60),1.7)])]),*[(4,[(6,[((x,y+1,s*10),1.1),((x,y-d-14,s*10),1.7)]) for x in(-.8,.8)]) for s in(1,-1)]]];return sabit(a) if dur_ else a
+    a.props=[lambda J,t:[('arka',[(3,[((0,y,-60),1.7),((0,y,60),1.7)])]),*[(4,[(6,[((x,y+1,s*10),1.1),((x,y-d-14,s*10),1.7)]) for x in(-.8,.8)]) for s in(1,-1)]]]
+    if dur_:a.el={'*':'notr'};return sabit(a)
+    return a
 def meadows():
     """bar ucu yerde, tek kolla ucundan çekiş; öndeki dize dayanılır"""
     k=dict(hip=(-30,76),torso=64,head=-16,foot=[(-52,AN+2,16),(16,AN,-14)],toe=[14,0],knee=(1,0,.1));S=omuz_(k)['shL'];r=(17,57,-15)
@@ -97,7 +99,7 @@ def karmelegi():
     o.bag=B;return o
 def yuzharf(h='y'):
     """yüzüstü Y, T, W: kollar yerden kalkar"""
-    a,b={'y':((84,30,86,30),(108,32,110,32)),'t':((0,84,0,84),(180,78,180,78)),'w':((20,70,100,20),(150,66,118,20))}[h];k=M(YUZ,curl=0,head=-2);B=M(YUZ,curl=-8);return Anim([M(k,arm=a),M(B,arm=b)],[floor(-95,110,60)],yaw=30,pitch=26)
+    a,b={'y':((84,30,86,30),(108,32,110,32)),'t':((0,84,0,84),(180,78,180,78)),'w':((-88,56,88,27),(-107,56,104,27))}[h];k=M(YUZ,curl=0,head=-2);B=M(YUZ,curl=-8);return Anim([M(k,arm=a),M(B,arm=b)],[floor(-95,110,60)],yaw=30,pitch=26)
 def yuzucu():
     u,d=(110,10,112,8),(92,8,92,6);U,D_=(-104,4,-106,3,-20),(-84,4,-86,3,-10);k=M(YUZ,curl=-12,head=-8);A,B=M(k,arm=[u,d],leg=[D_,U]),M(k,arm=[d,u],leg=[U,D_]);return don_(Anim([A,B,A],[floor(-95,110)],yaw=28,n=16),1300)
 def jefferson():
@@ -195,7 +197,7 @@ def smithon():
     for k in a.keys:
         for _ in range(3):k['hip']=(k['hip'][0]+X-f(k),k['hip'][1])
         k.update(onraf(k))
-    return degis(a,bar(r=18,at=lambda J:(X,mid(J['shL'],J['shR'])[1]+5.5,0)),rail(X)) if 0 else kopya(a,props=[bar(r=18,at=lambda J:(X,mid(J['shL'],J['shR'])[1]+5.5,0)),rail(X)]+list(a.props)[1:])
+    return degis(a,bar(r=18,at=lambda J:(X,mid(J['shL'],J['shR'])[1]+7,0)),rail(X)) if 0 else kopya(a,props=[bar(r=18,at=lambda J:(X,mid(J['shL'],J['shR'])[1]+7,0)),rail(X)]+list(a.props)[1:])
 def dbon(kb_=False):
     a=squat('onbar')
     for k in a.keys:S=ordan(k);k.update(hand=(S[0]+8,S[1]+8,20) if not kb_ else (S[0]+10,S[1]+2,14),elbow=(.6,-1,.3) if not kb_ else (.5,-1,.35))
@@ -285,7 +287,7 @@ def dirsekel():
     G=M(gg,hip=w(gg['hip'],g['hip']),torso=(gg['torso']+g['torso'])/2,foot=g['foot']);B=M(G,hand=[hi[0],lo[1]],duz=[1,0],elbow=[(-1,0,.3),(-1,-1,.2)],twist=6);C=M(G,hand=[lo[0],hi[1]],duz=[0,1],elbow=[(-1,-1,.2),(-1,0,.3)],twist=-6)
     return don_(Anim([A,B,D_,D_,C,A],[floor(-95,75)],yaw=30,n=20),4600)
 def plankbacak():
-    g,sx=duzgovde();k=M(g,hand=(sx+2,5,20),elbow=(-1,0,.1),duz=1);f=k['foot'];n=(f[0],f[1],-f[2]);u=(f[0]+4,f[1]+24,f[2]);A=M(k,foot=[f,n]);return don_(Anim([A,M(k,foot=[u,n],toe=[78,k['toe']]),A,M(k,foot=[f,yanlis(u)],toe=[k['toe'],78]),A],[floor(-95,75)],yaw=30,n=20),4200)
+    g,sx=duzgovde();k=M(g,hand=(sx+2,5,20),elbow=(-1,0,.1),duz=1);f=k['foot'];n=(f[0],f[1],-f[2]);u=(f[0]-3.4,f[1]+21,f[2]);A=M(k,foot=[f,n]);return don_(Anim([A,M(k,foot=[u,n],toe=[78,k['toe']]),A,M(k,foot=[f,yanlis(u)],toe=[k['toe'],78]),A],[floor(-95,75)],yaw=30,n=20),4200)
 def topkaristir():
     """ön kollar topta, dirsekler küçük daire çizer"""
     K=[];B=(38,27)
@@ -339,7 +341,7 @@ def pelvik():
 def dbswing():
     a=swing();return degis(a,lambda J,t:(lambda h,d:[(12,[silindir(add(h,d,-1),add(h,d,3),6),(3,[(add(h,d,3),1.5),(add(h,d,14),1.5)]),silindir(add(h,d,13),add(h,d,17),6)])])(mid(J['haL'],J['haR']),nrm(sub(mid(J['haL'],J['haR']),mid(J['elL'],J['elR'])))))
 def sumocek():
-    a=dbsumo('kb');k=a.keys;X=lambda t:6+13*max(0,t*1.3-.3);B=k[-1];U=M(B,hip=(0,90),foot=(0,9,32),toe=16,hand=(20,118,4.5),elbow=(-.5,.55,.8));KK=[*k,U];n=len(KK)-1;o=Anim(KK,[kb('mid',lambda J,q:(0,-1,0)),floor(-50,50)],yaw=-42,n=21);m=2/3
+    a=dbsumo('kb');k=a.keys;X=lambda t:6+13*max(0,t*1.3-.3);B=k[-1];U=M(B,hip=(0,90),foot=(0,9,32),toe=16,hand=(20,130,4.5),elbow=(-.35,.45,.85));KK=[*k,U];n=len(KK)-1;o=Anim(KK,[kb('mid',lambda J,q:(0,-1,0)),floor(-50,50)],yaw=-42,n=21);m=2/3
     o.bag=lambda q,t:sarkan(q,X(min(1,t/m))) if t<=m+1e-6 else q;return o
 def ontasi(p='goblet'):
     a=tasi();K=[]
@@ -391,11 +393,11 @@ def esneme3(ad):
     if ad=='sfenks':
         k=dict(leg=(-85,4,-88,3,-20));return esne(M(k,hip=(0,13),torso=88,head=-6,hand=(62,6,16),elbow=(-1,-.4,.3)),M(k,hip=(0,11),torso=74,curl=-24,head=-8,hand=(62,6,16),elbow=(-1,-1,.2)),yaw=-30,P=[F(-95,85)])
     if ad=='duvarbacak':
-        k=dict(torso=-90,head=4,arm=(84,34,88,30));return esne(M(k,hip=(14,10),foot=(30,50,9),toe=-90,knee=(-1,.5,.2)),M(k,hip=(16,10),leg=(172,4,172,3,258)),yaw=-32,P=[duvar_(33,42,150) if 0 else box([(38,2,42),(38,2,-42),(38,150,42),(38,150,-42)],r=1.5,z='arka'),F(-85,35)])
+        k=dict(torso=-90,head=4,arm=(84,34,88,30));return esne(M(k,hip=(14,10),foot=(30,50,9),toe=-90,knee=(-1,.5,.2)),M(k,hip=(16,10),leg=(172,4,172,3,258)),yaw=58,P=[duvar_(33,42,150) if 0 else box([(38,2,42),(38,2,-42),(38,150,42),(38,150,-42)],r=1.5,z='arka'),F(-85,35)])
     if ad=='bilekduvar':
         k=dict(foot=[(18,AN,8),(-42,8,-10)],toe=[0,70],knee=(1,-.3,.05));W=box([(42,2,40),(42,2,-40),(42,150,40),(42,150,-40)],r=1.5,z='arka');h=dict(hand=(38,100,15),duz=1,avuc=(-.8,-3,0),parmak=(0,1,.1),elyon=(1,0,0),elbow=(-.3,-1,.5));return don_(esne(M(k,h,hip=(-14,48),torso=6),M(k,h,hip=(-3,47),torso=4),M(k,h,hip=(-14,48),torso=6),yaw=34,P=[W,F(-65,40)],n=12),3600)
     if ad=='tekuzan':
         k=dict(hip=(0,10),foot=[(82,9,10),(36,7,-7)],toe=[-80,0],tout=[0,0],knee=[(0,1,.1),(.1,.12,1)]);return esne(M(k,torso=2,arm=(50,8,70,2)),M(k,torso=32,curl=16,head=8,hand=[(72,22,14),(72,22,4)],elbow=(0,-.6,1)),yaw=36,P=[F(-35,105,50)])
     if ad=='savasci':
-        k=dict(foot=[(44,AN,10),(-50,AN,-14)],toe=0,tout=[0,62],knee=[(1,0,.05),(1,0,.3)]);return esne(M(k,hip=(-4,74),arm=(4,40,4,40)),M(k,hip=(4,60),twist=0,arm=(178,14,180,8)),yaw=-35,P=[F(-75,65)])
+        k=dict(foot=[(44,AN,10),(-57,AN,-14)],toe=0,tout=[0,62],knee=[(1,0,.05),(1,0,.3)]);return esne(M(k,hip=(-4,74),arm=(4,40,4,40)),M(k,hip=(4,60),twist=0,arm=(178,14,180,8)),yaw=-35,P=[F(-75,65)])
     raise KeyError(ad)

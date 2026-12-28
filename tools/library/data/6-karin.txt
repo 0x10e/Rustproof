@@ -92,7 +92,7 @@ Yana eğilme|Dumbbell Side Bend|karin||Dambıl|tekrar|yanbuk()
 Dambılı bir elinle tut, dik dur. / Dambıl tarafına doğru yana eğil. / Karşı yan karnınla doğrul. / Taraf değiştir.
 ! Öne ya da arkaya eğilme. İki elde dambıl tutarsan ağırlıklar birbirini dengeler, tek dambılla çalış.
 L sit|L Sit|karin|triceps,onbacak|Vücut ağırlığı|sn|lsit()
-Yere otur, ellerini kalçanın yanına koy. / Yeri iterek omuzlarını aşağı bastır. / Kalçanı ve bacaklarını yerden kaldır. / Bacakların düzken bekle.
+Yere otur, ellerini kalçanın iki yanındaki alçak barlara ya da yere koy. / Kollarını düzelt, omuzlarını aşağı bastır. / Kalçanı ve bacaklarını yerden kaldır. / Bacakların düzken bekle.
 ! Zor geliyorsa önce tek bacağını kaldır.
 Dragon flag|Dragon Flag|karin|sirt,kalca|Vücut ağırlığı|tekrar|ejder()
 Sehpaya uzan, başının arkasından sehpayı tut. / Vücudunu omuzlarının üstünde dik kaldır. / Vücudunu tek parça tutarak yavaşça indir. / Sehpaya değmeden geri kaldır.

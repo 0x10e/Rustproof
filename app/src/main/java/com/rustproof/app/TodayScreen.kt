@@ -92,8 +92,8 @@ private fun ColumnScope.OpenWorkout(st: AppState, today: String, plan: Workout) 
     val sets = st.sets(today); val done = sets.count { it.done }
     PlateProgress(sets, plan.color, 216.dp, Modifier.align(Alignment.CenterHorizontally))
     Spacer(Modifier.height(24.dp))
-    if (sets.isEmpty()) { Btn("Hareket ekle", { Nav.open(Page.EditDay(weekday(today))) }, Modifier.fillMaxWidth()); return }
-    Btn(if (done > 0) "Devam et" else "Antrenmana başla", { Nav.open(Page.Workout) }, Modifier.fillMaxWidth(), height = 56.dp)
+    if (sets.isEmpty()) { Btn("Hareket ekle", { Nav.open(Page.EditDay(st.moved[today] ?: weekday(today))) }, Modifier.fillMaxWidth()); return }
+    Btn(if (done > 0) "Devam et" else "Antrenmana başla", { Store.update { it.startToday() }; Nav.open(Page.Workout) }, Modifier.fillMaxWidth(), height = 56.dp)
     if (done == 0) Row(Modifier.fillMaxWidth().padding(top = 4.dp), Arrangement.SpaceEvenly) {
         val short = st.sessions[today]?.short == true
         TextBtn(if (short) "Tam antrenmana dön" else "Kısa yap, 6 set", color = pal.muted) { Store.update { if (short) it.copy(sessions = it.sessions - today) else it.startShort(today) } }
@@ -153,7 +153,7 @@ private fun RustSheet(onClose: () -> Unit) {
 fun ColumnScope.PauseOptions(onClose: () -> Unit) {
     val today = Store.today
     Text("Mola ver", style = Type.head)
-    Text("Hastalık, sakatlık ya da tatil. Mola günleri paslanmaz ve oranını düşürmez." + if (Store.state.rusty(today) != null) " Dün de molaya sayılır." else "", Modifier.padding(top = 8.dp, bottom = 8.dp), style = Type.body, color = pal.muted)
+    Text("Hastalık, sakatlık ya da tatil. Mola günleri paslanmaz ve oranını düşürmez." + if (Store.state.pauseFor(today, 1).history[plus(today, -1)]?.status == Status.PAUSED) " Dün de molaya sayılır." else "", Modifier.padding(top = 8.dp, bottom = 8.dp), style = Type.body, color = pal.muted)
     for ((d, l) in listOf(3 to "3 gün", 7 to "1 hafta", 14 to "2 hafta")) {
         ListRow(l, value = null, sub = "Dönüş ${longDate(plus(today, d))}", trail = { Icon(Icons.chevron, null, tint = pal.muted) }) { onClose(); Nav.change("Mola başladı.") { it.pauseFor(today, d) } }
         Line()
@@ -170,7 +170,7 @@ private fun SupplementRows(st: AppState, today: String) {
     if (s.proteinOn) CheckRow("Protein", if (x.protein) "Alındı" else "${s.proteinDose}, antrenmandan ${s.proteinAfter} dk sonra", x.protein) { take(false, !x.protein) }
 }
 fun take(creatine: Boolean, on: Boolean, day: String = Store.today) {
-    Store.update { it.take(day, creatine, on) }
+    Store.update { it.take(day, creatine, on, reminded = day == Store.today) }
     if (on) { Fx.supplement(); if (day == Store.today) Reminders.cancel(App.ctx, if (creatine) Kind.CREATINE else Kind.PROTEIN) } else Fx.undo()
 }
 

@@ -8,6 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonObject
 import java.io.File
 import java.time.LocalDate
 
@@ -56,9 +58,7 @@ object Store {
     fun refreshDay() {
         val now = LocalDate.now().toString()
         val last = state.last
-        // Gece yarısını geçen bir antrenman ortada kesilmesin: başlayalı üç saat olmadıysa gün hâlâ o gün.
-        val started = state.sessions[last]?.startedAt ?: 0L
-        if (last.isNotEmpty() && now > last && state.history[last] == null && System.currentTimeMillis() - started < 3 * 3_600_000L) {
+        if (last.isNotEmpty() && now > last && state.running(System.currentTimeMillis())) {
             today = last
             return
         }
@@ -93,7 +93,8 @@ object Store {
 
     fun export(): String = json.encodeToString(AppState.serializer(), state)
     fun import(text: String): Boolean {
-        val s = runCatching { json.decodeFromString<AppState>(text) }.getOrNull() ?: return false
+        // Bütün alanların varsayılanı var; imzası olmayan bir dosya boş kayıt gibi açılıp her şeyi silerdi.
+        val s = runCatching { json.parseToJsonElement(text).jsonObject.takeIf { "last" in it && "program" in it && "history" in it }?.let { json.decodeFromJsonElement<AppState>(it) } }.getOrNull() ?: return false
         update { s.upgrade().copy(rest = null).roll(today) }
         return true
     }

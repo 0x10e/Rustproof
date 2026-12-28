@@ -79,8 +79,8 @@ Barı diz hizasına ayarla, omuzdan biraz geniş tut. / Kalçadan öne eğil, s�
 Kettlebell row|Kettlebell Row|sirt|biceps|Kettlebell|tekrar|row('kb',one=True)
 Bir elini ve dizini sehpaya koy. / Kettlebelli kolun uzunken tut. / Dirseğini kalçana doğru çek. / Kontrollü indir.
 ! Omzun öne düşmesin.
-Lastikle row|Seated Band Row|sirt|biceps|Direnç lastiği|tekrar|cablerow(10)
-Yere otur, lastiği ayak tabanlarından ya da karşındaki sabit noktadan geçir. / Dik otur, dizlerini hafif bük. / Lastiği göbeğine doğru çek. / Yavaşça bırak.
+Lastikle row|Seated Band Row|sirt|biceps|Direnç lastiği|tekrar|lastikrow()
+Yere otur, lastiği ayak tabanlarından geçir. / Dik otur, dizlerini hafif bük. / Lastiği göbeğine doğru çek. / Yavaşça bırak.
 ! Lastiğin ayağından kayıp yüzüne gelmemesi için iyice sabitle.
 Kablo pullover|Lying Cable Pullover|sirt|triceps|Kablo|tekrar|pullover(True,'cable')
 Sehpayı alt makaraya baş tarafı bakacak şekilde koy ve uzan. / Barı kollar neredeyse düzken tut. / Barı göğsünün üstüne getir. / Sırtın gerilene kadar başının arkasına bırak.

@@ -75,6 +75,9 @@ data class Stats(val done: Int, val planned: Int, val perfectWeeks: Int) {
 @Serializable
 data class AppState(
     val last: String = "",
+    /** Saat geri alındıysa görülmüş en ileri gün ve oradan silinen, yeniden kapanacak günler. */
+    val high: String = "",
+    val reopen: Set<String> = emptySet(),
     val onboarded: Boolean = false,
     val sample: Boolean = false,
     val program: Map<Int, Workout> = emptyMap(),
@@ -117,9 +120,11 @@ data class AppState(
         val s = sessions[day] ?: Session()
         val list = if (s.short) plan.exercises.take(3).map { it.copy(sets = minOf(2, it.sets)) } else plan.exercises
         return list.flatMap { e ->
+            val known = lastSets[e.id]
             (0 until e.sets).map { i ->
                 val l = s.log[e.id]?.get(i)
-                val prev = lastSets[e.id]?.get(i)
+                // Sonradan eklenen sette bir önceki setin kilosu gelir, programa ilk yazılan değil.
+                val prev = known?.let { k -> k[i] ?: k.entries.minByOrNull { (n) -> if (n < i) i - n else 1000 + n }?.value }
                 SetItem(e, i, l?.kg ?: prev?.kg ?: e.kg, l?.reps ?: prev?.reps ?: e.reps, l?.done == true, l?.pr == true)
             }
         }
@@ -139,13 +144,14 @@ data class AppState(
 
     fun isRecord(day: String, item: SetItem): Boolean {
         val b = best[item.ex.name] ?: return false
-        fun beats(kg: Double, reps: Int) = item.kg > kg || (item.kg == kg && item.reps > reps)
+        fun beats(kg: Double, reps: Int) = better(item.ex.name, item.kg, item.reps, kg, reps)
         return beats(b.kg, b.reps) && sets(day).filter { it.ex.name == item.ex.name && it.done }.all { beats(it.kg, it.reps) }
     }
 
     fun tick(day: String, item: SetItem) = put(day, item, SetLog(item.kg, item.reps, true, isRecord(day, item)))
     fun untick(day: String, item: SetItem) = put(day, item, SetLog(item.kg, item.reps))
 
+    /** now 0 ise antrenmanın ne zaman bittiği bilinmiyor demektir, süre yazılmaz. */
     fun finish(day: String, now: Long = System.currentTimeMillis()): AppState {
         val plan = planOn(day) ?: return this
         val all = sets(day)
@@ -157,48 +163,75 @@ data class AppState(
             lastSets = lastSets + (x.ex.id to ((lastSets[x.ex.id] ?: emptyMap()) + (x.index to Lift(x.kg, x.reps))))
             val b = best[x.ex.name]
             if (b == null) best = best + (x.ex.name to Best(x.kg, x.reps, x.kg, day))
-            else if (x.kg > b.kg || (x.kg == b.kg && x.reps > b.reps)) best = best + (x.ex.name to b.copy(kg = x.kg, reps = x.reps, at = day))
+            else if (better(x.ex.name, x.kg, x.reps, b.kg, b.reps)) best = best + (x.ex.name to b.copy(kg = x.kg, reps = x.reps, at = day))
             val h = lifts[x.ex.name] ?: emptyMap()
             val t = h[day]
-            if (t == null || x.kg > t.kg || (x.kg == t.kg && x.reps > t.reps)) lifts = lifts + (x.ex.name to (h + (day to Lift(x.kg, x.reps))))
+            if (t == null || better(x.ex.name, x.kg, x.reps, t.kg, t.reps)) lifts = lifts + (x.ex.name to (h + (day to Lift(x.kg, x.reps))))
         }
-        val minutes = if (s.startedAt > 0) ((now - s.startedAt) / 60000).toInt().coerceIn(1, 300) else 0
+        val minutes = if (s.startedAt in 1..now) ((now - s.startedAt) / 60000).toInt().coerceIn(1, 300) else 0
         val status = if (s.short || done.size < all.size * .7) Status.SHORT else Status.DONE
-        val rec = Record(plan.name, plan.color, status, done.size, all.size, done.filter { Library.unit(it.ex.name) == "tekrar" }.sumOf { it.kg * it.reps }, done.count { it.pr }, minutes)
+        val rec = Record(plan.name, plan.color, status, done.size, all.size, done.filter { Library.unit(it.ex.name) == "tekrar" && !Library.assisted(it.ex.name) }.sumOf { it.kg * it.reps }, done.count { it.pr }, minutes)
         return copy(history = history + (day to rec), best = best, lifts = lifts, lastSets = lastSets, active = null, rest = null)
+    }
+
+    /** Gün kapanırken: setlerin en az yarısı yapıldıysa antrenman sayılır. */
+    private fun half(day: String) = sets(day).let { l -> val d = l.count { it.done }; d > 0 && d * 2 >= l.size }
+    /** Program değişmeden ya da mola başlamadan önce, bugün yapılmış setler kaybolmasın. */
+    fun wrap(today: String): AppState {
+        val a = active
+        val s = if (a != null && half(a)) finish(a, 0) else this
+        return (if (s.openOn(today) && s.half(today)) s.finish(today, 0) else s).copy(active = null, rest = null)
+    }
+    /** Gece yarısını geçen antrenman ortada kesilmesin: başlayalı üç saat olmadıysa gün hâlâ o gün. Telafi de buna girer. */
+    fun running(now: Long): Boolean {
+        val day = active ?: last
+        val from = sessions[day]?.startedAt ?: 0L
+        return (active != null || history[day] == null) && from > 0 && now - from in 0 until 3 * 3_600_000L
     }
 
     /** Gün değiştiyse geçen günleri kapatır: yapılmayan antrenman paslanır, yarısı yapılmış olan kısa sayılır. */
     fun roll(today: String): AppState {
         if (last == today) return this
-        if (last.isEmpty() || last > today) return copy(last = today)
-        var st = this
+        if (last.isEmpty()) return copy(last = today)
+        if (last > today) {
+            // Saat geri alındı: ileri tarihte kendiliğinden kapanan günler yeniden açılır.
+            val again = history.filter { (d, r) -> d >= today && (r.status == Status.MISSED || r.status == Status.PAUSED) }.keys
+            return copy(last = today, high = maxOf(high, last), reopen = reopen + again, history = history - again, active = active?.takeIf { it < today })
+        }
+        var st = active?.let { if (half(it)) finish(it, 0) else this } ?: this
         var d = last
         while (d < today) {
             val plan = st.planOn(d)
-            if (plan != null && st.history[d] == null) {
+            // Bir kez kapanmış aralık ikinci kez paslanmaz.
+            if (plan != null && st.history[d] == null && (d >= high || d in reopen)) {
                 val all = st.sets(d); val done = all.count { it.done }
                 st = when {
                     st.pausedOn(d) -> st.copy(history = st.history + (d to Record(plan.name, plan.color, Status.PAUSED, 0, all.size, 0.0)))
-                    done > 0 && done * 2 >= all.size -> st.finish(d, st.sessions[d]!!.startedAt)
+                    done > 0 && done * 2 >= all.size -> st.finish(d, 0)
                     all.isEmpty() -> st
                     else -> st.copy(history = st.history + (d to Record(plan.name, plan.color, Status.MISSED, 0, all.size, 0.0)))
                 }
             }
             d = plus(d, 1)
         }
-        return st.copy(last = today, active = null, rest = null, pause = st.pause?.takeIf { today < it.to })
+        val over = today >= high
+        return st.copy(last = today, active = null, rest = null, pause = st.pause?.takeIf { today < it.to }, high = if (over) "" else high, reopen = if (over) emptySet() else reopen.filterTo(HashSet()) { it >= today })
     }
 
-    /** Telafi edilebilecek paslı gün. Yalnızca dün. */
-    fun rusty(today: String): String? = plus(today, -1).takeIf { history[it]?.status == Status.MISSED && it !in closed }
+    private fun missed(today: String): String? = plus(today, -1).takeIf { history[it]?.status == Status.MISSED && it !in closed }
+    /** Telafi edilebilecek paslı gün. Yalnızca dün, o günün programda hâlâ hareketi varsa. */
+    fun rusty(today: String): String? = missed(today)?.takeIf { planOn(it)?.exercises?.isNotEmpty() == true }
 
     fun startShort(day: String) = copy(active = null, sessions = sessions + (day to Session(short = true)))
+    /** Telafiyi başlatır. Zaten sürüyorsa ya da dün birkaç set yapıldıysa o setler durur. */
     fun recover(today: String): AppState {
         val y = rusty(today) ?: return this
+        if (active == y) return this
         // Aynı güne iki ağır antrenman yığma: bugün de antrenman varsa telafi kısa olur.
-        return copy(active = y, sessions = sessions + (y to Session(short = openOn(today))), rest = null)
+        return copy(active = y, sessions = sessions + (y to (sessions[y] ?: Session()).copy(short = openOn(today), startedAt = 0)), rest = null)
     }
+    /** Bugünün antrenmanına geçer. Yarım kalan telafinin setleri durur, sonra dönülebilir. */
+    fun startToday() = if (active == null) this else copy(active = null, rest = null)
 
     fun move(from: String, to: String): AppState {
         val src = moved[from]?.takeIf { it != 0 } ?: weekday(from)
@@ -207,9 +240,20 @@ data class AppState(
     }
 
     fun pauseFor(today: String, days: Int): AppState {
-        val y = rusty(today)
-        val h = if (y == null) history else history + (y to history[y]!!.copy(status = Status.PAUSED))
-        return copy(history = h, pause = Pause(today, plus(today, days)), active = null, rest = null)
+        val s = wrap(today); val y = s.missed(today)
+        val h = if (y == null) s.history else s.history + (y to s.history[y]!!.copy(status = Status.PAUSED))
+        return s.copy(history = h, pause = Pause(today, plus(today, days)))
+    }
+    /** Yeni programa geçer. */
+    fun adopt(today: String, plan: Map<Int, Workout>) = wrap(today).let { s -> s.copy(program = plan, own = emptyMap(), onboarded = true, last = today, moved = s.moved.filterKeys { it < today }) }
+    /** Programda hareketin kilosu ya da tekrarı değişince: yeni değer gelir, dokunulmayan değer son seferki gibi kalır. */
+    fun edited(old: Exercise, new: Exercise): AppState {
+        val k = lastSets[old.id] ?: return this
+        return when {
+            new.kg != old.kg -> copy(lastSets = lastSets - old.id)
+            new.reps != old.reps -> copy(lastSets = lastSets + (old.id to k.mapValues { it.value.copy(reps = new.reps) }))
+            else -> this
+        }
     }
 
     fun stats(today: String): Stats {
@@ -218,16 +262,23 @@ data class AppState(
         var monday = plus(today, 1 - weekday(today))
         while (true) {
             monday = plus(monday, -7)
-            val w = (0..6).mapNotNull { history[plus(monday, it)] }.filter { it.status != Status.PAUSED }
+            val all = (0..6).mapNotNull { history[plus(monday, it)] }; val w = all.filter { it.status != Status.PAUSED }
+            if (all.isNotEmpty() && w.isEmpty()) continue // baştan sona mola: seriyi ne uzatır ne keser
             if (w.isEmpty() || w.any { it.status == Status.MISSED }) break
             weeks++
         }
         return Stats(recent.count { it.status != Status.MISSED }, recent.size, weeks)
     }
 
-    fun take(day: String, creatine: Boolean, on: Boolean): AppState {
+    /** Gece yarısından sonra içilen protein, yeni günün değil biten antrenmanın proteinidir. */
+    fun proteinDay(today: String, hour: Int): String {
+        val y = plus(today, -1); val r = history[y]?.status
+        return if (hour < 4 && history[today] == null && (r == Status.DONE || r == Status.SHORT) && supplements[y]?.protein != true) y else today
+    }
+
+    fun take(day: String, creatine: Boolean, on: Boolean, reminded: Boolean = true): AppState {
         val x = supplements[day] ?: Supplements()
-        return copy(supplements = supplements + (day to if (creatine) x.copy(creatine = on) else x.copy(protein = on)), snooze = if (on) snooze - (if (creatine) "CREATINE" else "PROTEIN") else snooze)
+        return copy(supplements = supplements + (day to if (creatine) x.copy(creatine = on) else x.copy(protein = on)), snooze = if (on && reminded) snooze - (if (creatine) "CREATINE" else "PROTEIN") else snooze)
     }
 
     /** İlk sürümdeki kayıtları yeni hareket adlarına ve sürelere taşır. */
@@ -240,6 +291,10 @@ data class AppState(
 
     fun weightNow(today: String) = weights.keys.filter { it <= today }.maxOrNull()?.let { weights[it] }
 }
+
+/** Bu set ötekinden iyi mi? Destekli hareketlerde yazılan kilo makinenin yardımıdır, azı daha iyidir. */
+fun better(name: String, kg: Double, reps: Int, thanKg: Double, thanReps: Int) =
+    if (kg == thanKg) reps > thanReps else if (Library.assisted(name)) kg < thanKg else kg > thanKg
 
 fun date(s: String): LocalDate = LocalDate.parse(s)
 fun plus(day: String, n: Int): String = date(day).plusDays(n.toLong()).toString()

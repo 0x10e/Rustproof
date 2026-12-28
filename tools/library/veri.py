@@ -24,7 +24,7 @@ def tutus(x):
     if a[:5]=='curl(' and not any(t in a for t in('notr','rope','rev','plaka')):return 'alt'
 # çalışan kasın göründüğü bakış: kalıp -> (yön, eğim)
 BAKIS=[(r"^pushup\((?!.*dar)|^(tekkolsinav|alkissinav|askisinav|pike)\(",(-45,4)),(r"^(thrust|smiththrust|dbthrust|topcurl)\(",(-42,5)),(r"^(plank|teker|dagci|barteker|topcek|omuzdokun|orumcek)\(",(-36,1)),
-    (r"^amutdur|^pike\(True",(-48,10)),(r"^yanbacak",(75,18)),(r"rotasyon\(",(55,14)),(r"^pushdown\('rope",(48,12)),(r"^raise_.*'mak'",(-60,14))]
+    (r"^amutdur|^pike\(True",(-48,10)),(r"^yanbacak",(75,18)),(r"rotasyon\(True",(-52,10)),(r"rotasyon\(",(55,14)),(r"^pushdown\('rope",(48,12)),(r"^raise_.*'mak'",(-60,14))]
 def yap(x):
     a=eval(x['anim'],vars(anims));h=x.get('tutus') or tutus(x)
     if h and not getattr(a,'el',None):a.el={'*':h}

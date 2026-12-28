@@ -43,14 +43,16 @@ const val NEW_DAY = "Antrenman"
 
 @Composable
 fun EditDayScreen(w: Int, own: Boolean = false) {
-    val plan = Store.state.plan(own)[w] ?: run { LaunchedEffect(Unit) { if (Nav.stack.lastOrNull() == Page.EditDay(w, own)) Nav.back() }; return }
+    val live = Store.state.plan(own)[w]; val kept = remember { arrayOf(live) }
+    if (live != null) kept[0] = live else LaunchedEffect(Unit) { if (Nav.stack.lastOrNull() == Page.EditDay(w, own)) Nav.back() }
+    val plan = kept[0] ?: return // gün silinince sayfa kapanırken son hali görünsün
     var name by remember { mutableStateOf(plan.name) }
     var openEx by remember { mutableStateOf(Nav.fresh) }
     LaunchedEffect(Unit) { Nav.fresh = null }
     fun edit(f: (Workout) -> Workout) = Store.update { s -> s.plan(own)[w]?.let { s.withPlan(own, s.plan(own) + (w to f(it))) } ?: s }
     Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
         PageBar(dayName(w), { Nav.back() }) {
-            IconBtn(Icons.trash, "Bu günü dinlenme yap") { Nav.back(); Nav.change("${dayName(w)} dinlenme günü oldu.") { it.withPlan(own, it.plan(own) - w) } }
+            IconBtn(Icons.trash, "Bu günü dinlenme yap") { val empty = plan.exercises.isEmpty(); Nav.back(); if (!empty || own) Nav.change("${dayName(w)} dinlenme günü oldu.") { it.withPlan(own, it.plan(own) - w) } }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
             Field(name, "Antrenmanın adı", max = 24) { name = it; if (it.isNotBlank()) edit { d -> d.copy(name = it.trim()) } }
@@ -67,7 +69,7 @@ fun EditDayScreen(w: Int, own: Boolean = false) {
             if (plan.exercises.isEmpty()) Text("İlk hareketi ekle, plakan dilimlere bölünsün.", Modifier.padding(vertical = 8.dp), style = Type.body, color = pal.muted)
             plan.exercises.forEachIndexed { i, e ->
                 key(e.id) { ExerciseRow(e, openEx == e.id, i > 0, i < plan.exercises.lastIndex, { openEx = if (openEx == e.id) null else e.id },
-                    onChange = { n -> edit { d -> d.copy(exercises = d.exercises.map { if (it.id == e.id) n else it }) }; if (n.kg != e.kg || n.reps != e.reps) Store.update { it.copy(lastSets = it.lastSets - e.id) } },
+                    onChange = { n -> edit { d -> d.copy(exercises = d.exercises.map { if (it.id == e.id) n else it }) }; Store.update { it.edited(e, n) } },
                     onMove = { by -> edit { d -> d.copy(exercises = d.exercises.toMutableList().apply { add(i + by, removeAt(i)) }) } },
                     onDelete = { Nav.change("${e.name} silindi.") { s -> s.withPlan(own, s.plan(own) + (w to plan.copy(exercises = plan.exercises - e))) } }) }
                 Line()

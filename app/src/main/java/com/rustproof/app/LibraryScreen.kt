@@ -182,7 +182,7 @@ fun PickScreen(w: Int, own: Boolean = false) = Column(Modifier.fillMaxSize().sys
 private fun AppState.has(w: Int, name: String, own: Boolean) = plan(own)[w]?.exercises.orEmpty().any { it.name == name }
 private fun AppState.toggled(w: Int, name: String, own: Boolean, before: List<Exercise> = emptyList()): AppState {
     val p = plan(own); val d = p[w] ?: blank(p)
-    val ex = if (has(w, name, own)) d.exercises.filter { it.name != name } else d.exercises + (before.firstOrNull { it.name == name } ?: Library.starter(name, best[name]))
+    val ex = if (has(w, name, own)) d.exercises.filter { it.name != name } else d.exercises + before.filter { it.name == name }.ifEmpty { listOf(Library.starter(name, best[name])) }
     // Adını elle koymadıysan gün, çalışan kasların adını alır.
     val auto = d.name == NEW_DAY || d.name == PlanText.name(d.exercises)
     return withPlan(own, p + (w to d.copy(name = if (auto) PlanText.name(ex) ?: NEW_DAY else d.name, exercises = ex)))

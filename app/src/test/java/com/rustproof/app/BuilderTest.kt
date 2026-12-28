@@ -42,7 +42,21 @@ class BuilderTest {
         val a = Builder.build("tum", p, 180, 80.0)[1]!!.exercises.map { it.name }; assertEquals(listOf("Hack squat", "Dambıl bench press"), a.take(2))
         // Rekoru olan harekette ağırlık rekordan gelir, 20 kilonun altında halter olmaz.
         assertEquals(80.0, Builder.build("tum", Profile(), 180, 80.0, mapOf("Bench press" to Best(80.0, 10, 60.0, "2026-01-01")))[1]!!.exercises.first { it.name == "Bench press" }.kg, 0.01)
-        assertEquals(20.0, Builder.build("tum", Profile(), 160, 50.0)[1]!!.exercises.first { it.name == "Bench press" }.kg, 0.01)
+        // Boş bar bile ağır gelecek kişiye dambıl: 50 kilo, yeni başlayan.
+        val hafif = Builder.build("tum", Profile(), 160, 50.0).values.flatMap { it.exercises }; assertTrue(hafif.none { it.name == "Bench press" }); assertEquals(6.0, hafif.first { it.name == "Dambıl bench press" }.kg, 0.01)
+        // Rekor çok tekrarlıysa bile başlangıç rekorun üstüne en çok yüzde 10 çıkar.
+        assertTrue(Builder.build("guc", Profile(Level.MID, Goal.STRENGTH), 180, 80.0, mapOf("Squat" to Best(60.0, 30, 60.0, "2026-01-01"))).values.flatMap { it.exercises }.first { it.name == "Squat" }.kg <= 66.0)
+    }
+
+    @Test fun gunSirasiVeZorluk() {
+        fun guc(vararg d: Int) = Builder.build("guc", Profile(Level.MID, Goal.STRENGTH, Gear.GYM, d.toSet()), 180, 80.0).mapValues { it.value.name.substringBefore(' ') }
+        assertEquals(mapOf(1 to "Squat", 3 to "Deadlift", 5 to "Bench"), guc(1, 3, 5)); assertEquals(mapOf(1 to "Bench", 2 to "Deadlift", 4 to "Squat"), guc(1, 2, 4)); assertEquals(mapOf(1 to "Squat", 4 to "Bench", 5 to "Deadlift"), guc(1, 4, 5))
+        assertEquals(mapOf(1 to "Bench", 2 to "Deadlift", 7 to "Squat"), guc(1, 2, 7)); assertEquals(mapOf(2 to "Squat", 3 to "Bench", 4 to "Deadlift"), guc(2, 3, 4))
+        // Ana hareketler önce gelir; aletsiz yeni başlayana pike şınav ve barfiks çıkmaz.
+        for (s in Builder.data.tur) for ((c, _) in s.gun) for (g in Gear.entries) if (g.key in s.yer) for (d in Builder.build(s.id, Profile(Level.PRO, Goal.MUSCLE, g, Builder.spread(c).toSet()), 180, 80.0).values) { assertEquals("${s.id} $c $g ${d.exercises.map { it.name }}", d.exercises.filter { it.reps in listOf(8, 10, 12) && Library.find(it.name)!!.q != "Vücut ağırlığı" }.map { it.reps }.sorted(), d.exercises.filter { it.reps in listOf(8, 10, 12) && Library.find(it.name)!!.q != "Vücut ağırlığı" }.map { it.reps }) }
+        for (id in listOf("tum", "ustalt")) for (kg in listOf(80.0, 120.0)) for (e in Builder.build(id, Profile(Level.NEW, Goal.FIT, Gear.BODY, if (id == "tum") setOf(1, 3, 5) else setOf(1, 2, 4, 5)), 180, kg).values.flatMap { it.exercises }) assertTrue(e.name, e.name != "Pike şınav" && "barfiks" !in e.name.lowercase() && "bandı" !in e.name && e.name != "Tempolu yürüyüş")
+        // Ölçü hareketi değiştirmiyorsa değiştirdiği söylenmez.
+        val p = Profile(Level.MID, spanCm = 192, legCm = 88); assertTrue(Builder.why("tum", p, 180, 80.0).any { "Kolların uzun" in it }); assertTrue(Builder.why("tum", Profile(Level.MID, spanCm = 170), 180, 80.0).none { "Kolların kısa" in it })
     }
 
     @Test fun yaziyiOkur() {
@@ -106,7 +120,23 @@ class BuilderTest {
         assertEquals(emptyList<String>(), bad)
     }
 
+    /** Setin, kilonun, sürenin yazılış biçimleri. Web'deki tools/program/dene.js ile aynı liste. */
+    @Test fun yaziBicimleri() {
+        val bad = File("../tools/program/yazilar.txt").readLines().filter { it.isNotBlank() && it[0] != '#' }.mapNotNull { l ->
+            val (q, want) = l.split(" => "); val r = PlanText.parse(q.replace("\\n", "\n"))
+            val got = r.days.joinToString(" / ") { d -> "${d.weekday ?: "-"} ${d.name}: " + d.ex.joinToString(", ") { (if (r.notes[it.id] == "") "?" else "") + "${it.name} ${it.sets}x${it.reps} ${num(it.kg).replace(',', '.')}" } }.ifEmpty { "-" } + if (r.skipped.isEmpty()) "" else " # " + r.skipped.joinToString("; ")
+            if (got == want) null else "$q\n  beklenen $want\n  çıkan    $got"
+        }
+        assertEquals("", bad.joinToString("\n"))
+        assertTrue(PlanText.draft("Pazartesi\nBench press 4x8\nPazartesi\nSquat 5x5")!!.let { d -> d.program.size == 2 && d.why.any { "iki kez" in it } })
+    }
+
     @Test fun istekCumlesi() {
+        val p0 = Profile(Level.NEW, Goal.MUSCLE, Gear.GYM, setOf(1, 3, 5))
+        fun w(s: String) = PlanText.wish(s, p0)!!
+        assertNull(w("3 gün evde 2x10 kg dambıl ile kas yapmak istiyorum").kg); assertNull(w("bench 100 kg basıyorum güç istiyorum 4 gün").kg); assertEquals(92.0, w("kilom 92 kg, 3 gün zayıflamak istiyorum").kg!!, .0); assertEquals(85.0, w("3 gün kas 85 kg").kg!!, .0)
+        assertEquals(Goal.MUSCLE, w("performans için 3 gün").profile.goal)
+        assertEquals("Aletsiz program haftada 2, 3 ya da 4 gün olur. Gün sayısını değiştir.", w("haftada 6 gün aletsiz").let { Builder.refuse(it.split, it.profile) }); assertNotNull(w("arnold aletsiz 3 gün").let { Builder.refuse(it.split, it.profile) }); assertNull(w("4 gün üst alt").let { Builder.refuse(it.split, it.profile) })
         val w = PlanText.wish("Haftada 4 gün üst alt istiyorum, evde dambılım var, yeni başlıyorum, 1.82 boyundayım 90 kiloyum, yağ yakmak istiyorum", Profile())!!
         assertEquals("ustalt", w.split); assertEquals(Profile(Level.NEW, Goal.FIT, Gear.DUMBBELL, setOf(1, 2, 4, 5)), w.profile); assertEquals(182, w.cm); assertEquals(90.0, w.kg!!, .0)
         assertEquals(setOf(2, 4, 6), PlanText.wish("salı perşembe cumartesi salona gidiyorum", Profile())!!.profile.days)

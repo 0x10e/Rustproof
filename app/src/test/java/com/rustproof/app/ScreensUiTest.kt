@@ -28,8 +28,9 @@ class ProgramUiTest : UiBase() {
         tap("Program"); tap("Pazartesi"); tap("Bench press"); shot("p1-duzenle")
         tap("Hareket ekle"); rule.onNodeWithContentDescription("${Library.all.size} hareket içinde ara").performTextInput("Zercher yürüyüş"); settle(); shot("p2-ara"); tap("\"Zercher yürüyüş\" ekle"); tap("Tamam, 6 hareket")
         assertEquals("Zercher yürüyüş", Store.state.program[1]!!.exercises.last().name)
-        desc("Geri"); tap("Çarşamba"); see("İlk hareketi ekle"); desc("Bu günü dinlenme yap"); assertNull(Store.state.program[3]); tap("Geri al"); assertNotNull(Store.state.program[3])
-        val a = Store.export(); rule.runOnUiThread { assertFalse(Store.import("bozuk")); assertTrue(Store.import(a)); Store.loadSample(); Store.leaveSample() }; assertEquals(4 + 1, Store.state.program.size)
+        desc("Geri"); tap("Çarşamba"); see("İlk hareketi ekle"); desc("Geri"); assertNull("boş bırakılan gün kalmaz", Store.state.program[3])
+        tap("Salı"); desc("Bu günü dinlenme yap"); assertNull(Store.state.program[2]); tap("Geri al"); assertNotNull(Store.state.program[2])
+        val a = Store.export(); rule.runOnUiThread { assertFalse(Store.import("bozuk")); assertFalse(Store.import("{}")); assertTrue(Store.import(a)); Store.loadSample(); Store.leaveSample() }; assertEquals(4, Store.state.program.size)
     }
 }
 @org.robolectric.annotation.Config(sdk = [31], qualifiers = "w360dp-h640dp-xhdpi")

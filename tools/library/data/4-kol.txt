@@ -1,7 +1,7 @@
 Barbell curl|Standing Barbell Curl|biceps|onkol|Halter|tekrar|curl('bar')
 Barı omuz genişliğinde, avuçların karşıya bakacak şekilde tut. / Dirseklerini gövdenin yanında sabitle. / Barı omuzlarına doğru kaldır, bicepsini sık. / Kolların uzayana kadar yavaşça indir.
 ! Belini geriye atıp gövdenle sallama.
-Dar tutuş barbell curl|Close Grip Barbell Curl|biceps|onkol|Halter|tekrar|curl('bar',wide=-3)
+Dar tutuş barbell curl|Close Grip Barbell Curl|biceps|onkol|Halter|tekrar|curl('bar',wide=-5)
 Barı omuzdan dar tut. / Dirseklerini gövdene yapıştır. / Barı kaldırıp üstte sık. / Yavaşça indir.
 ! Bileklerin ağrırsa EZ bar kullan.
 Geniş tutuş barbell curl|Wide Grip Barbell Curl|biceps|onkol|Halter|tekrar|curl('bar',wide=8)
@@ -113,7 +113,7 @@ Tek kol pushdown|One Arm Pushdown|triceps||Kablo|tekrar|pushdown(one=True)
 Tek tutamağı tut, dirseğini gövdende sabitle. / Kolunu tamamen aşağı uzat. / Tricepsini sık. / Yavaşça geri bırak.
 ! Omzunu öne düşürme.
 Baş üstü kablo extension|Overhead Cable Extension|triceps||Kablo|tekrar|ustext('cable')
-Alt makaraya sırtını dön, ipi başının arkasında tut. / Dirseklerin yukarı, kulaklarına yakın olsun. / Kollarını yukarı uzat. / Tricepsin gerilene kadar yavaşça indir.
+Alt makaraya sırtını dön, barı başının arkasında tut. / Dirseklerin yukarı, kulaklarına yakın olsun. / Kollarını yukarı uzat. / Tricepsin gerilene kadar yavaşça indir.
 ! Belini geriye kırma, karnını sık.
 Tek kol baş üstü kablo extension|One Arm Low Pulley Extension|triceps||Kablo|tekrar|ustext('cable',one=True)
 Alt makaraya sırtını dön, tutamağı başının arkasında tut. / Dirseğin yukarı baksın. / Kolunu yukarı uzat. / Yavaşça başının arkasına indir.

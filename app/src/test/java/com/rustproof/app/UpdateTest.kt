@@ -24,6 +24,6 @@ class UpdateTest : UiBase() {
         val g = File(App.ctx.cacheDir, "a").apply { writeText("abc") }; assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", Update.sha(g))
     }
     @Test fun ayarlarda() {
-        sample(ThemeMode.LIGHT); desc("Ayarlar"); see("Sürüm 1.1"); shot("u1-ayar"); assertTrue(Store.state.settings.updates)
+        sample(ThemeMode.LIGHT); desc("Ayarlar"); see("Sürüm ${App.ctx.packageManager.getPackageInfo(App.ctx.packageName, 0).versionName}"); shot("u1-ayar"); assertTrue(Store.state.settings.updates)
     }
 }

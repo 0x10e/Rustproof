@@ -67,7 +67,7 @@ def sarkan(k,x=None):
     return M(k,hand=(X,y,z),elbow=(-1,0,.1))
 def onraf(k):
     """ön omuz rafı: üst kol yere yakın paralel"""
-    J=omuz_(k);S=mid(J['shL'],J['shR']);return M(k,hand=(S[0]+8.5,S[1]+5.5,25),elbow=(1,-.1,.1))
+    J=omuz_(k);S=mid(J['shL'],J['shR']);return M(k,hand=(S[0]+8.5,S[1]+7,20),elbow=(.65,-.6,-.5))
 def duzgovde(y=5):
     """kollar düzken omzun el üstünde kaldığı düz gövde"""
     a,b=8,45
@@ -79,6 +79,7 @@ def duzgovde(y=5):
 # ---- kol: biceps ----
 def curl(p='db',pos='ayak',side=None,rev=False,wide=0,drag=False,yaw=48):
     a,b=((7,4+wide,17,3+wide) if p in('bar','ez','cable','plaka') else (6,8,15,7) if p=='db' else (2,4+wide,8,3+wide)),(12,4+wide,148,3+wide);k=dict(hip=(0,89));pr_=[floor()]
+    if wide<0:a,b=(11,1,24,3+2.5*wide),(12,1,148,3+2.5*wide)
     if p=='plaka':a,b=(7,-1,17,-5),(12,-1,146,-6)
     if drag:b=(-42,6,112,3)
     if pos=='otur':k=M(SEAT,hip=(0,51));pr_=[bench(-14,20),floor()];a,b=((2,15,8,17),(12,12,148,8)) if p in('db','notr') else (a,b)
@@ -161,11 +162,11 @@ def rear(p='db',pos='egil',one=False,yaw=66):
     if pos=='yuzustu':k=dict(hip=(-20,57),torso=86,foot=(-99,38,10),knee=(0,-1,0),toe=60);P=[bench(-26,38,46),floor(-80,60)]
     if pos=='otur':k=M(SEAT,hip=(0,51),torso=66,foot=(34,AN,9));P=[bench(-20,16),floor()]
     if pos=='pec':k=M(SEAT,hip=(0,51));a,b=(88,4,88,2),(88,84,88,76);P=[bench(-14,20),box([(12,62,9),(12,62,-9),(12,92,9),(12,92,-9)]),floor()];yaw=45
-    if pos=='bant':k=dict(hip=(0,89));a,b=(88,4,88,2),(88,82,88,78);P=[floor()];yaw=45
+    if pos=='bant':k=dict(hip=(0,89));a,b=(88,4,88,2),(88,82,88,78);P=[floor()];yaw=-15
     if pos=='yuz':k=dict(hip=(0,89),torso=-4);a,b=(88,4,88,-6),(94,82,152,-32);P=[floor()];yaw=48
     A,B=M(k,arm=a),M(k,arm=b)
     if one:A,B=M(k,arm=[a,(2,6,2,3)]),M(k,arm=[b,(2,6,2,3)])
-    q={'db':lambda:[db((1,0,0),side='L' if one else 'LR')],'cable':lambda:[cable([(6,20,-70),(6,20,70)],to='LR')],'band':lambda:[(lambda J,t:[(2,[(3,[(J['haL'],.7),(J['haR'],.7)])])])],'pec':lambda:[lambda J,t:[(3,[(3,[(add(J['ha'+q],(0,-7,0)),1.6),(add(J['ha'+q],(0,9,0)),1.6)])]) for q in 'LR']],'face':lambda:[lambda J,t:[('arka',[(3,[((110,136,0),.5),(mid(J['haL'],J['haR']),.5)])]),(2,[(6,[(add(J['ha'+q],nrm(sub(J['ha'+q],add(mid(J['haL'],J['haR']),(6,0,0)))),5),1.2),(add(mid(J['haL'],J['haR']),(6,0,0)),1.2)]) for q in 'LR'])]]}[p]()
+    q={'db':lambda:[db((1,0,0),side='L' if one else 'LR')],'cable':lambda:[cable([(6,20,-70),(6,20,70)],to='LR')],'band':lambda:[(lambda J,t:[(2,[(3,[(p,.7) for p in(J['haL'],*[(max(mid(J['haL'],J['haR'])[0],J['nek'][0]+17),J['haL'][1],z) for z in((15,-15) if mid(J['haL'],J['haR'])[0]<J['nek'][0]+34 else ())],J['haR'])])])])],'pec':lambda:[lambda J,t:[(3,[(3,[(add(J['ha'+q],(0,-7,0)),1.6),(add(J['ha'+q],(0,9,0)),1.6)])]) for q in 'LR']],'face':lambda:[halatuc((110,136,0),30)]}[p]()
     return Anim([A,B],q+P,yaw=yaw)
 def rotasyon(ic=False):
     k=dict(hip=(0,89));a,b=(2,4,88,-38),(2,4,88,56)
@@ -267,7 +268,7 @@ def gogusdestek(p='db'):
     def tkol(J,t):
         n=(.69,-.72,0);H=[J['haL'],J['haR']];A=[add(h,n,23) for h in H];c=mid(*A);P=(-78,8,0);u=nrm(sub(c,P));g=nrm(cross(n,(0,0,1)));e=add(c,u,16)
         return [(8,[(3,[(add(h,g,-6),1.5),(add(h,g,6),1.5)]) for h in H]+[(3,[(h,1.4),(a,1.4)]) for h,a in zip(H,A)]+[(3,[(A[0],1.6),(A[1],1.6)]),(3,[(P,2),(e,2)])]),(-8,[(4,ring(add(c,u,11),14,u))])]
-    k=dict(hip=(-26,58),torso=46,foot=(-62,10,14),toe=50,knee=(1,-.4,.1));S=mid(solve(k)['shL'],solve(k)['shR']);return Anim([M(k,hand=(S[0]+2,S[1]-58,18 if p=='db' else 24),elbow=(-1,.3,.3 if p=='db' else .9)),M(k,hand=(S[0]-22,S[1]-24,24 if p=='db' else 28),elbow=(-1,.3,.3 if p=='db' else .9))],[db(neu) if p=='db' else tkol,box([(-15,53,13),(-15,53,-13),(22,88,13),(22,88,-13)]),*([post(0,64)] if p=='db' else [post(0,64,10),post(0,64,-10)]),floor(-75,45)],yaw=40)
+    k=dict(hip=(-34,72),torso=48,foot=(-60,AN,14),knee=(1,-.1,.1));S=mid(solve(k)['shL'],solve(k)['shR']);return Anim([M(k,hand=(S[0]+2,S[1]-58,18 if p=='db' else 24),elbow=(-1,.3,.3 if p=='db' else .9)),M(k,hand=(S[0]-22,S[1]-24,24 if p=='db' else 28),elbow=(-1,.3,.3 if p=='db' else .9))],[db(neu) if p=='db' else tkol,box([(-22,68,13),(-22,68,-13),(14,101,13),(14,101,-13)]),*([post(0,84)] if p=='db' else [post(0,84,10),post(0,84,-10)]),floor(-75,45)],yaw=40)
 def tekcablerow():
     k=dict(hip=(-12,24),foot=(62,22,10),knee=(.2,1,.1),toe=-50);r=(30,42,-15)
     return Anim([M(k,torso=6,hand=[(50,60,12),r],elbow=[(-1,-.3,.1),(-.3,-1,.2)]),M(k,torso=-4,hand=[(0,48,21),r],elbow=[(-1,-.1,.1),(-.3,-1,.2)])],[cable((130,50,8),to='L'),box([(-30,13,15),(-30,13,-15),(6,13,15),(6,13,-15)]),box([(72,6,18),(72,6,-18),(80,34,18),(80,34,-18)],r=2),floor(-35,90)],yaw=36)
@@ -275,6 +276,13 @@ def cablerow(w=8,yaw=36,makine=False):
     k=dict(hip=(-12,24),foot=(62,22,10),knee=(.2,1,.1),toe=-50);q=[cable((130,50,0))] if not makine else [lambda J,t:[(3,[(3,[(add(J['ha'+q],(0,-7,0)),1.8),(add(J['ha'+q],(0,7,0)),1.8)])]) for q in 'LR'],box([(15,46,15),(15,46,-15),(15,76,15),(15,76,-15)],z=-60),lambda J,t:[('arka',[(3,[((17,60,0),2),((40,8,0),2)])])]]
     el=(-1,-.3,.1) if w<18 else (-.8,.2,1)
     return Anim([M(k,torso=8 if not makine else 0,hand=(50 if not makine else 54,60 if not makine else 56,w),elbow=el),M(k,torso=-6 if not makine else 0,hand=((5,47,w+3) if w<18 else (6,58,w+2)),elbow=el)],q+[box([(-30,13,15),(-30,13,-15),(6,13,15),(6,13,-15)]),box([(72,6,18),(72,6,-18),(80,34,18),(80,34,-18)],r=2),floor(-35,90)],yaw=yaw)
+def lastikrow():
+    k=dict(hip=(-12,10),foot=(66,12,10),knee=(.2,1,.1),toe=8)
+    def bant(J,t):
+        o=[]
+        for q,s in(('L',1),('R',-1)):f=add(J['an'+q],(9,-1,0));o.append((3,[(J['ha'+q],.7),(f,.7)]))
+        o.append((3,[(add(J['anL'],(9,-1,0)),.7),(add(J['anR'],(9,-1,0)),.7)]));return [(2,o)]
+    return Anim([M(k,torso=8,hand=(46,42,11),elbow=(-1,-.3,.2)),M(k,torso=-5,hand=(6,36,17),elbow=(-1,-.1,.3))],[bant,floor(-45,95)],yaw=40)
 def makinerow():
     k=M(SEAT,hip=(-4,51),torso=2)
     return Anim([M(k,hand=(56,97,18),elbow=(-.4,-1,.4)),M(k,torso=0,hand=(20,86,24),elbow=(-1,-.4,.6))],[lambda J,t:[(3,[(3,[(add(J['ha'+q],(0,-8,0)),1.8),(add(J['ha'+q],(0,8,0)),1.8)]),(3,[(add(J['ha'+q],(0,-8,0)),1.4),((66,58,14 if q=='L' else -14),1.4)])]) for q in 'LR'],box([(13,72,12),(13,72,-12),(13,98,12),(13,98,-12)],z=-60),lambda J,t:[('arka',[(3,[((15,84,0),2),((60,70,0),2)]),(3,[((66,58,-14),2),((66,58,14),2)]),(3,[((66,58,0),2.4),((66,2,0),2.4)])])],bench(-20,14),floor(-40,80)],yaw=36)
@@ -290,7 +298,7 @@ def duzkol(p='cable'):return Anim([dict(hip=(-6,87),torso=20,arm=(128,4,132,2)),
 def pullup(w=26,yaw=140,notr=False,one=False,hedef=None,p=[],arka=0):
     y=205;k=dict(leg=(10,3,-62,2));top=(0,y,w);el=(.25,-1,.5) if w<20 else (-.05,-1,.7)
     A,B=M(k,hip=(-2,y-106),hand=top,elbow=el),M(k,hip=(-11,y-55),torso=-10,hand=top,elbow=el)
-    bars=[lambda J,t:[('arka',[(3,[((0,y,-60),1.7),((0,y,60),1.7)])])]] if not notr else [lambda J,t:[(-8*s,[(3,[((-26,y,s*w),1.7),((26,y,s*w),1.7)])]) for s in(1,-1)]]
+    bars=[lambda J,t:[('arka',[(3,[((0,y,-60),1.7),((0,y,60),1.7)])])]] if not notr else [lambda J,t:[(-8*s,[(3,[((-14,y,s*w),1.7),((22,y,s*w),1.7)])]) for s in(1,-1)]+[('arka',[(3,[((22,y,-52),1.7),((22,y,52),1.7)])])]]
     return Anim([A,B],bars+list(p),yaw=yaw)
 def aski(kind='diz',yaw=35):
     y=205;k=dict(hip=(0,y-107),hand=(0,y,24),elbow=(0,-1,.4),**(dict(bilekac=50) if kind=='bar' else {}));B={'diz':dict(leg=(122,4,18,3),torso=-14,curl=20,hip=(-8,y-104)),'bacak':dict(leg=(92,3,92,2,170),curl=10),'bar':dict(foot=(3,y-13,8),toe=-122,knee=(1,-.3,.1),torso=-46,curl=16,hip=(-4,y-88)),'dur':None}[kind]
@@ -310,14 +318,19 @@ def halatuc(F,L=26):
     def f(J,t):
         c=mid(J['haL'],J['haR']);w=math.dist(J['haL'],J['haR'])/2;u=nrm(sub(F,c));d=add(c,u,math.sqrt(max(16,L*L-w*w)));return [('arka',[(3,[(F,.5),(d,.5)])]),(4,[(6,[(d,1.3),(add(J['ha'+q],nrm(sub(J['ha'+q],d)),6),1.3)]) for q in 'LR'])]
     return f
+def vkulp(F):
+    """kısa V bar: iki kol ortadaki halkadan aşağı ve dışa iner"""
+    def f(J,t):
+        c=mid(J['haL'],J['haR']);u=nrm(sub(F,c));d=add(c,u,4.5);return [('arka',[(3,[(F,.5),(d,.5)])]),(6,[(6,[(d,1.4),(add(J['ha'+q],nrm(sub(J['ha'+q],d)),5),1.4)]) for q in 'LR'])]
+    return f
 def pushdown(p='bar',one=False,yaw=48,diz=False):
     if p=='rope':yaw=-50
-    k=dict(hip=(0,88),torso=8);a,b=((6,4,118,2),(2,4,8,3)) if p!='rope' else ((6,4,118,-18),(2,5,8,3))
+    k=dict(hip=(0,88),torso=8);a,b=((6,4,118,-18),(2,5,8,3)) if p=='rope' else ((6,3,118,-12),(8,3,16,-7)) if p=='v' else ((6,4,118,2),(2,4,8,3))
     if diz:k=dict(hip=(0,50),torso=10,foot=[(28,AN,11),(-34,8,-11)],knee=(1,-.2,.1));
     A,B=M(k,arm=a),M(k,arm=b)
     if one:A,B=M(k,arm=[a,(4,8,30,-10)]),M(k,arm=[b,(4,8,30,-10)])
     y=195 if not diz else 165
-    q=[cable((34,y,17),to='L')] if one else [halatuc((34,y,0))] if p=='rope' else [cable((34,y,0),grip=10 if p=='bar' else 2)]
+    q=[cable((34,y,17),to='L')] if one else [halatuc((34,y,0))] if p=='rope' else [vkulp((34,y,0))] if p=='v' else [cable((34,y,0),grip=10)]
     return Anim([A,B],q+[floor()],yaw=yaw)
 def ustext(p='db1',pos='ayak',one=False,yaw=42):
     k=dict(hip=(0,89));P=[floor()]
@@ -393,7 +406,7 @@ def squat(p='bar',w=12,d=50,kutu=False,torso=None,yaw=42,tout=14,zipla=False,top
             S=omuz_(k)['shL'];return M(k,hand=(S[0]-1,kolboyu(k,S[0]-1,38,1),38),elbow=(0,.2,1))
         o.bag=dik
     return o
-def duvarotur():return Anim([dict(hip=(0,48),foot=(40,AN,11),hand=(25,59,12),elbow=(-.5,-1,.6))],[box([(-13,2,34),(-13,2,-34),(-13,150,34),(-13,150,-34)],r=1.5,z=-1500),floor(-12,65)],yaw=42)
+def duvarotur():return Anim([dict(hip=(0,48),foot=(40,AN,11),arm=(4,16,6,10))],[box([(-13,2,34),(-13,2,-34),(-13,150,34),(-13,150,-34)],r=1.5,z=-1500),floor(-12,65)],yaw=42)
 def pistol():return Anim([dict(hip=(0,88),leg=None,foot=[(0,AN,6),(34,16,-9)],arm=(80,4,84,2)),dict(hip=(-20,34),torso=44,foot=[(0,AN,6),(58,28,-9)],toe=[0,-40],arm=(88,4,90,2),head=-14)],[floor(-45,70)],yaw=38)
 def sissy():return Anim([dict(hip=(0,88),torso=0,hand=(33,106,3),elbow=(0,-1,.5),foot=(0,AN,9)),dict(hip=(12,62),torso=-28,foot=(-7,13,9),toe=48,hand=(33,106,3),elbow=(0,-1,.4),knee=(1,0,.1))],[post(36,150),floor(-45,60)],yaw=35)
 def hack(dar=11):
@@ -599,7 +612,7 @@ def crunch(kind='crunch',yaw=32):
     P=[floor(-85,60)]
     if kind in('crunch','situp'):return Anim([H(M(A,f)),H(M(B,f))],P,yaw=yaw)
     if kind=='bisiklet':
-        a,b=(140,3,40,2,120),(101,3,98,2,160);return Anim([H(dict(hip=(0,y),torso=-88,curl=32,head=10,twist=-32,leg=[a,b])),H(dict(hip=(0,y),torso=-88,curl=32,head=10,twist=32,leg=[b,a]))],[floor(-80,90)],yaw=yaw)
+        a,b=(163,3,78,2,140),(101,3,98,2,160);return Anim([H(dict(hip=(0,y),torso=-88,curl=32,head=10,twist=-32,leg=[a,b])),H(dict(hip=(0,y),torso=-88,curl=32,head=10,twist=32,leg=[b,a]))],[floor(-80,90)],yaw=yaw)
     if kind=='kalkik':return Anim([H(M(A,leg=(170,5,92,3,170))),H(M(A,curl=34,head=14,leg=(170,5,92,3,170)))],P,yaw=yaw)
     if kind=='tersmekik':return Anim([dict(hip=(0,y),torso=-90,arm=(86,14,88,8),leg=(170,4,70,2,150)),dict(hip=(-6,22),torso=-112,curl=22,arm=(78,14,84,8),leg=(212,4,110,2,190))],P,yaw=yaw)
     if kind=='bacak':return Anim([dict(hip=(0,y),torso=-90,arm=(86,14,88,8),leg=(96,3,94,2,150)),dict(hip=(0,y),torso=-90,arm=(86,14,88,8),leg=(178,3,178,2,250))],[floor(-85,95)],yaw=yaw)
@@ -665,8 +678,8 @@ def ayakrulo(k):
 def hiper(ters=False):
     k=dict(hip=(0,78),leg=(-58,4,-58,3,30));f=lambda t,h:M(k,torso=t,head=h,arm=(t+10,30,t+120,-70));ar=lambda t:dict()
     def K(t,c):
-        q=M(k,torso=t,curl=c);J=solve(M(q,arm=(0,5,4,4)));H=add(mid(J['shL'],J['shR']),nrm(sub(J['wai'],J['nek'])),12);n=cross(nrm(sub(J['nek'],J['pel'])),(0,0,1));H=add(H,n,17.5);q.update(hand=[(H[0],H[1],-7),(H[0]+n[0]*3.5,H[1]+n[1]*3.5,7)],elbow=(n[0]*.4-0,n[1]*.4-.6,1));return q
-    return Anim([K(32,0),K(100,18)],[box([(.2,64,16),(.2,64,-16),(-13.4,55.6,16),(-13.4,55.6,-16)]),post(-6.6,57),ayakrulo(k),lambda J,t:[('arka',[(3,[((-86,2,0),1.8),((10,2,0),1.8)]),(3,[((-84,2,0),1.6),(solve(k)['anL'][:2]+(0,),1.6)])])],floor(-100,70)],yaw=35)
+        q=M(k,torso=t,curl=c);J=solve(M(q,arm=(0,5,4,4)));H=add(mid(J['shL'],J['shR']),nrm(sub(J['wai'],J['nek'])),12);n=cross(nrm(sub(J['nek'],J['pel'])),(0,0,1));H=add(H,n,18.5);q.update(hand=[(H[0],H[1],-7),(H[0]+n[0]*3.5,H[1]+n[1]*3.5,7)],elbow=(n[0]*.4-0,n[1]*.4-.6,1));return q
+    return Anim([K(56,0),K(124,16)],[box([(.2,64,16),(.2,64,-16),(-13.4,55.6,16),(-13.4,55.6,-16)]),post(-6.6,57),ayakrulo(k),lambda J,t:[('arka',[(3,[((-86,2,0),1.8),((10,2,0),1.8)]),(3,[((-84,2,0),1.6),(solve(k)['anL'][:2]+(0,),1.6)])])],floor(-100,70)],yaw=35)
 # ---- tüm vücut, kardiyo ----
 def rafta(W,t):
     """barın elin ortasına göre yeri; W: barın ön omuzda durduğu anahtarlar"""
@@ -915,5 +928,5 @@ def esneme(ad):
     if ad=='sallama':
         k=dict(hip=(0,89.6),hand=[(4,79,24),(30,110,-36)],elbow=(-.4,-1,.4));return esne(M(k,torso=8,leg=[(-34,3,-46,2,40),(0,3,0,2,90)]),M(k,torso=2,leg=[(12,3,-12,2,85),(0,3,0,2,90)]),M(k,torso=-4,leg=[(62,3,54,2,140),(0,3,0,2,90)]),yaw=30,P=[post(30,150,-40),F()])
     if ad=='kolcevir':
-        return don_(esne(*[M(std,arm=(90+26*math.cos(b),90-26*math.sin(b) if 0 else 74+22*math.sin(b),90+26*math.cos(b),74+22*math.sin(b))) for b in[2*math.pi*i/12 for i in range(13)]],yaw=-35,n=24),1800)
+        return don_(esne(*[M(std,arm=(a,w,a,w)) for a,w in[(30*i,60) for i in range(13)]],yaw=-35,n=24),1800)
     raise KeyError(ad)

@@ -133,13 +133,13 @@ private fun ColumnScope.Lifts(range: Int, onRange: (Int) -> Unit) {
     }
     Spacer(Modifier.height(16.dp))
     Text(load(b.kg, b.reps, n), style = Type.hero)
-    Text("Rekorun, ${shortDate(b.at)}" + if (kg && b.kg > b.first) ". İlk günden beri ${signed(b.kg - b.first)} kg." else "", Modifier.padding(top = 4.dp), style = Type.meta, color = pal.muted)
+    Text("Rekorun, ${shortDate(b.at)}" + if (kg && b.kg != b.first) ". İlk günden beri ${signed(b.kg - b.first)} kg." else "", Modifier.padding(top = 4.dp), style = Type.meta, color = pal.muted)
     val color = st.program.values.firstOrNull { w -> w.exercises.any { it.name == n } }?.color ?: PlateColor.RED
     Chart(pts, if (kg) "kg" else Library.unit(n), null, color)
     Ranges(range, onRange)
     Section("Rekorların")
     for ((name, r) in st.best.entries.sortedByDescending { it.value.kg }) {
-        ListRow(name, if (r.kg > r.first) "${signed(r.kg - r.first)} kg, ${shortDate(r.at)}" else shortDate(r.at), load(r.kg, r.reps, name)) { pick = name }
+        ListRow(name, if (r.kg != r.first) "${signed(r.kg - r.first)} kg, ${shortDate(r.at)}" else shortDate(r.at), load(r.kg, r.reps, name)) { pick = name }
         Line()
     }
     if (sheet) Sheet({ sheet = false }) {

@@ -69,8 +69,9 @@ fun SettingsScreen() {
             ListRow("Yedekten yükle", trail = { Chev() }) { import.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }; Line()
             if (st.sample) ListRow("Örnek verilerden çık", "Kendi kayıtlarına dönersin", trail = { Chev() }) { Store.leaveSample(); Nav.stack.clear(); Nav.tab = Tab.TODAY }
             else ListRow("Örnek verilerle gez", "Kendi kayıtların saklanır, istediğinde dönersin", trail = { Chev() }) { Store.loadSample(); Nav.stack.clear(); Nav.tab = Tab.TODAY }
-            Line()
-            ListRow("Geçmişi sil", "Programın ve ayarların kalır", trail = { Chev() }) { Nav.change("Geçmiş silindi.") { AppState(last = it.last, onboarded = true, program = it.program, settings = it.settings, custom = it.custom) } }
+            // Örnekteyken silinecek şey örnek; kendi kayıtlarına dönmenin tek yolu yukarıdaki satır.
+            if (!st.sample) Line()
+            if (!st.sample) ListRow("Geçmişi sil", "Programın ve ayarların kalır", trail = { Chev() }) { Nav.change("Geçmiş silindi.") { AppState(last = it.last, onboarded = true, program = it.program, own = it.own, settings = it.settings, custom = it.custom) } }
         }
     }
     when (sheet) {
@@ -103,18 +104,18 @@ fun RemindersScreen() {
                 ctx.startActivity(Intent(Sys.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${ctx.packageName}")))
             }
             Rem("Antrenman", "Her antrenman günü", s.trainAt, s.trainOn, { sheet = "train" }) { v -> set { it.copy(trainOn = v) } }; Line()
-            Rem("Kreatin", "Her gün, ${s.creatineDose}", s.creatineAt, s.creatineOn, { sheet = "creatine" }) { v -> set { it.copy(creatineOn = v) } }
+            Rem("Kreatin", "Her gün, ${s.creatineDose}", s.creatineAt, s.creatineOn, { sheet = "creatine" }) { v -> Store.update { it.copy(settings = it.settings.copy(creatineOn = v), snooze = it.snooze - "CREATINE") } }
             if (s.creatineOn) ListRow("Kreatin miktarı", value = s.creatineDose, trail = { Chev() }) { sheet = "cdose" }
             Line()
-            Rem("Protein", "Antrenman bitince", "${s.proteinAfter} dk", s.proteinOn, { sheet = "protein" }) { v -> set { it.copy(proteinOn = v) } }
+            Rem("Protein", "Antrenman bitince", "${s.proteinAfter} dk", s.proteinOn, { sheet = "protein" }) { v -> Store.update { it.copy(settings = it.settings.copy(proteinOn = v), snooze = it.snooze - "PROTEIN") } }
             if (s.proteinOn) ListRow("Protein miktarı", value = s.proteinDose, trail = { Chev() }) { sheet = "pdose" }
             Line()
-            Rem("Tartı", "Her ${dayName(s.weighDay).lowercase(java.util.Locale.forLanguageTag("tr"))}", s.weighAt, s.weighOn, { sheet = "weigh" }) { v -> set { it.copy(weighOn = v) } }
+            Rem("Tartı", "Her ${dayName(s.weighDay).lowercase(java.util.Locale.forLanguageTag("tr"))}", s.weighAt, s.weighOn, { sheet = "weigh" }) { v -> Store.update { it.copy(settings = it.settings.copy(weighOn = v), snooze = it.snooze - "WEIGH") } }
             if (s.weighOn) DayPick(setOf(s.weighDay)) { d -> set { it.copy(weighDay = d) } }
             Section("Kendi hatırlatmaların")
             if (st.custom.isEmpty()) Text("Su, vitamin, uyku. Ne istersen ekle.", Modifier.padding(bottom = 16.dp), style = Type.body, color = pal.muted)
             for (r in st.custom) {
-                Rem(r.title, dayText(r.days), r.time, r.on, { own = r }, { own = r }) { v -> Store.update { x -> x.copy(custom = x.custom.map { if (it.id == r.id) Reminders.settle(r.copy(on = v)) else it }) } }; Line()
+                Rem(r.title, dayText(r.days), r.time, r.on, { own = r }, { own = r }) { v -> Store.update { x -> x.copy(custom = x.custom.map { if (it.id == r.id) Reminders.settle(r.copy(on = v)) else it }, snooze = x.snooze - "CUSTOM:${r.id}") } }; Line()
             }
             Spacer(Modifier.height(16.dp))
             Btn("Hatırlatma ekle", { own = Reminder("", "20:00", (1..7).toSet(), id = "") }, Modifier.fillMaxWidth(), primary = false, icon = Icons.plus)

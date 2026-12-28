@@ -80,7 +80,11 @@ object Nav {
     var draft by mutableStateOf<Draft?>(null)
 
     fun open(p: Page) { if (stack.lastOrNull() != p) stack += p }
-    fun back() { if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex) }
+    fun back() {
+        val p = stack.removeLastOrNull() as? Page.EditDay ?: return
+        // Bakılıp hareket eklenmeden çıkılan gün dinlenme günü olarak kalır.
+        if (!p.own && Store.state.program[p.weekday]?.exercises?.isEmpty() == true) Store.update { it.copy(program = it.program - p.weekday) }
+    }
     fun say(text: String, undo: AppState? = null) { toast = Toast(text, undo) }
     /** Değişikliği yapar ve altta "Geri al" gösterir. */
     fun change(text: String, f: (AppState) -> AppState) { val before = Store.state; Store.update(f); say(text, before) }
@@ -88,10 +92,11 @@ object Nav {
     fun go(where: String?) {
         val st = Store.state; val today = Store.today
         when (where) {
+            "start" -> { Reminders.started(App.ctx); if (st.openOn(today)) Store.update { it.startToday() }; go("workout") }
             "workout" -> { tab = Tab.TODAY; stack.clear(); if (st.active != null || st.openOn(today)) stack += Page.Workout }
-            "short" -> { stack.clear(); tab = Tab.TODAY; if (st.openOn(today)) { if (st.sets(today).none { it.done }) Store.update { it.startShort(today) }; stack += Page.Workout } }
+            "short" -> { Reminders.started(App.ctx); stack.clear(); tab = Tab.TODAY; if (st.openOn(today)) { Store.update { if (st.sets(today).none { x -> x.done }) it.startShort(today) else it.startToday() }; stack += Page.Workout } }
             "recover" -> { stack.clear(); tab = Tab.TODAY; if (st.rusty(today) != null) { Reminders.cancel(App.ctx, Kind.RUST); Store.update { it.recover(today) }; stack += Page.Workout } }
-            "weight" -> { stack.clear(); tab = Tab.PROGRESS; askWeight = true }
+            "weight" -> { Reminders.cancel(App.ctx, Kind.WEIGH); stack.clear(); tab = Tab.PROGRESS; askWeight = true }
             "today" -> { stack.clear(); tab = Tab.TODAY }
         }
     }

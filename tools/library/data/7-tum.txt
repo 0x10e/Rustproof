@@ -1,13 +1,13 @@
-Power clean|Power Clean|tum|arkabacak,trapez,omuz|Halter|tekrar|clean()
+Power clean|Power Clean|tum|onbacak,kalca,arkabacak,trapez,omuz|Halter|tekrar|clean()
 Deadlift gibi barı kavra, sırtın düz olsun. / Yeri iterek barı bacaklarına yakın kaldır. / Bar dizlerini geçince kalçanı, dizlerini ve ayak bileklerini hızla aç, omuzlarını silk. / Barın altına gir, dirseklerini öne çevir ve dizlerin hafif bükükken barı ön omuzlarında karşıla.
 ! Teknik ister. Boş barla ve mümkünse bir antrenörle öğren.
-Clean and press|Clean and Press|tum|omuz,arkabacak,triceps|Halter|tekrar|clean(press_=True)
+Clean and press|Clean and Press|tum|onbacak,kalca,omuz,arkabacak,triceps|Halter|tekrar|clean(press_=True)
 Barı yerden ön omuzlarına al. / Dik dur, karnını sık. / Barı başının üstüne it. / Önce omuzlara, sonra yere kontrollü indir.
 ! Yorulunca teknik bozulur, az tekrar yap.
-Power snatch|Power Snatch|tum|omuz,arkabacak,trapez|Halter|tekrar|clean(True)
+Power snatch|Power Snatch|tum|onbacak,kalca,arkabacak,omuz,trapez|Halter|tekrar|clean(True)
 Barı geniş tutuşla kavra, sırtını düz tut. / Yeri iterek kaldır, bar gövdene yakın gitsin. / Kalçanı patlayıcı aç, barın altına gir. / Barı kolların kilitliyken başının üstünde karşıla ve kalk.
 ! En teknik harekettir, boş bar ya da sopayla başla.
-Dambıl clean|Dumbbell Clean|tum|arkabacak,omuz|Dambıl|tekrar|clean(p='db')
+Dambıl clean|Dumbbell Clean|tum|onbacak,kalca,arkabacak,omuz|Dambıl|tekrar|clean(p='db')
 Dambılları bacaklarının önünde tut, kalçadan eğil. / Yeri iterek hızla doğrul. / Omuzlarını silkip dirseklerini öne çevir. / Dambılları omuzlarında karşıla.
 ! Dambılları kollarınla çekme.
 Thruster|Barbell Thruster|tum|onbacak,omuz,triceps|Halter|tekrar|thruster()
@@ -61,13 +61,13 @@ Dört ayak dur, dizlerini yerden biraz kaldır. / Sırtın düz kalsın. / Ters 
 Gölge boksu|Shadow Boxing|kardiyo|omuz,karin|Vücut ağırlığı|dk|boks()
 Bir ayağın önde, ellerin çenenin yanında dur. / Öndeki elinle düz yumruk at, hemen geri çek. / Arka elinle kalçanı çevirerek yumruk at. / Ayaklarının üstünde hafif kal.
 ! Dirseğini sertçe kilitleme.
-Koşu bandı|Treadmill Run|kardiyo|onbacak,arkabacak,baldir|Makine|dk|kos()
+Koşu bandı|Treadmill Run|kardiyo|onbacak,arkabacak,baldir|Makine|dk|kosband()
 Yavaş yürüyüşle başla, hızı kademeli artır. / Dik dur, karşıya bak. / Ayağın gövdenin altına bassın. / Son 3-5 dakikada yavaşlayarak bitir.
 ! Koşarken tutunma, güvenlik klipsini tak.
 Tempolu yürüyüş|Brisk Walk|kardiyo|baldir,onbacak|Makine|dk|egimyuru(0)
 Dik dur, omuzlarını gevşet. / Topuktan basıp ayak ucundan it. / Kollarını doğal salla. / Konuşabilecek ama şarkı söyleyemeyecek tempoda yürü.
 ! Eğim eklediğinde banda tutunarak yürüme.
-Kondisyon bisikleti|Stationary Bike|kardiyo|onbacak,arkabacak|Makine|dk|bisiklet()
+Kondisyon bisikleti|Stationary Bike|kardiyo|onbacak,arkabacak|Makine|dk|bisiklet(True)
 Seleyi pedal en alttayken dizin hafif bükük kalacak şekilde ayarla. / Sırtını düz, omuzlarını gevşek tut. / Akıcı şekilde pedal çevir. / Direnci kademeli artır.
 ! Kalçan sağa sola kayıyorsa sele yüksektir.
 Hava bisikleti|Air Bike|kardiyo|onbacak,arkabacak,omuz|Makine|dk|havabisiklet()
@@ -196,3 +196,9 @@ Gardını al, torbadan bir kol boyu uzakta dur. / Kalçanı çevirerek düz yumr
 Önde jumping jack|Seal Jacks|kardiyo|baldir,gogus,omuz|Vücut ağırlığı|sn|onjack()
 Ayakların bitişik, kollarını önünde birleştir. / Sıçrayarak ayaklarını ve kollarını yana aç. / Yine sıçrayarak kapat.
 ! Yumuşak in, dizlerin hafif bükük olsun.
+Kol bisikleti|Arm Bike|kardiyo|omuz,sirt,biceps,triceps|Makine|dk|kolergo()
+Koltuğu, pedal mili omuz hizana gelecek ve uzaktaki kolun hafif bükülü kalacak şekilde ayarla. / Ayaklarını yere bas, gövdeni dik tut. / Pedalları akıcı daireler çizerek çevir. / Birkaç dakikada bir yön değiştir.
+! Omuzlarını kulaklarına çekme. Bacağını kullanamadığın dönemlerde de iyi bir kardiyodur, ama omuz ağrısında bırak.
+Dikey tırmanma makinesi|Vertical Climber|kardiyo|onbacak,kalca,omuz,sirt|Makine|dk|tirman()
+Ayaklarını pedallara koy, tutamakları kavra. / Sağ elin yukarı çıkarken sol dizin yukarı gelecek şekilde tırmanmaya başla. / Karnını sıkı, gövdeni makineye yakın ve dik tut. / Kısa ve hızlı ya da uzun ve yavaş adımlarla tempoyu koru.
+! Ağırlığını kollarına asma, bacaklarınla it. İlk günlerde kısa aralıklarla başla.

@@ -10,10 +10,10 @@ class LibraryTest : UiBase() {
 
     @Test fun veriTam() {
         val all = Library.all
-        assertTrue("${all.size}", all.size >= 640); assertEquals(all.size, all.map { it.a.lowercase() }.toSet().size)
+        assertTrue("${all.size}", all.size >= 679); assertEquals(all.size, all.map { it.a.lowercase() }.toSet().size)
         for ((i, m) in all.withIndex()) {
             assertTrue(m.a, m.s.size >= 2 && m.d.isNotBlank() && m.k in Library.muscles && m.y.all { it in Library.muscles } && m.u in setOf("tekrar", "sn", "dk"))
-            val h = Body.motion(i); assertTrue(m.a, h.ends.isNotEmpty() && h.kind in 0..3 && (h.kind != 1 || h.ms > 0) && h.yaw == Body.head(i).yaw && h.parts.all { it.type == 0 || it.a in Body.shapes.indices } && h.parts.all { it.stuff in 0..4 })
+            val h = Body.motion(i); assertTrue(m.a, h.ends.isNotEmpty() && h.kind in 0..3 && (h.kind != 1 || h.ms > 0) && h.yaw == Body.head(i).yaw && h.parts.all { it.type in 0..2 && (it.type != 1 || it.a in Body.shapes.indices) && it.stuff in 0..6 })
             for (t in 0L..12_000L step 37) assertTrue(m.a, phase(h.kind, h.ms, t) in 0f..1f)
             val c = cycle(h.kind, h.ms); for (t in listOf(0L, 400L, 1900L)) assertEquals(m.a, phase(h.kind, h.ms, t), phase(h.kind, h.ms, t + c), 1e-4f)
             if (m.k !in setOf("tum", "kardiyo", "esneme")) assertTrue(m.a, h.main != 0)

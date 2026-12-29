@@ -50,6 +50,7 @@ fun SettingsScreen() {
             Segments(listOf(ThemeMode.LIGHT to "Beyaz", ThemeMode.DARK to "Siyah", ThemeMode.SYSTEM to "Telefona uy"), s.theme) { v -> set { it.copy(theme = v) } }
             Section("Hareket gösterimi")
             FigureSwitch()
+            Text("Kas haritası BodyParts3D, © DBCLS, CC BY 4.0", Modifier.padding(top = 8.dp), style = Type.label, color = pal.muted)
             Section("Hatırlatmalar")
             ListRow("Hatırlatma ayarları", listOf(s.trainOn, s.creatineOn, s.proteinOn, s.weighOn).count { it }.plus(st.custom.count { it.on }).let { "$it hatırlatma açık" }, trail = { Chev() }) { Nav.open(Page.Reminders) }
             Section("Antrenman")

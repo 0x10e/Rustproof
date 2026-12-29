@@ -10,6 +10,8 @@ __pycache__/
 # Yerelde üretilen önbellek
 tools/karakter/kaynak/.govde-*.pkl
 tools/karakter/kaynak/.onb/
+*.blend1
+tools/karakter/blender/hareketler.blend
 # İmza anahtarları depoya girmez
 *.keystore
 *.jks

@@ -89,8 +89,8 @@ Ters dambıl curl|Dumbbell Reverse Curl|onkol|biceps|Dambıl|tekrar|curl('db',re
 Dambılları avuçların geriye bakacak şekilde tut. / Dirseklerin yanında kalsın. / Dambılları kaldır. / Yavaşça indir.
 ! Normal curl'den daha hafif çalış.
 Plaka ters curl|Plate Reverse Curl|onkol|biceps|Plaka|tekrar|curl('plaka')
-Tutma delikleri olan plakayı üst kenarından, avuçların aşağı bakacak şekilde tut. / Dirseklerini sabitle. / Plakayı göğsüne doğru kaldır. / Yavaşça indir.
-! Plakayı parmak uçlarınla değil tüm elinle kavra.
+Plakayı üst kenarından, avuçların uyluklarına bakacak şekilde iki elinle kavra. / Dirseklerini gövdenin yanında sabitle. / Avuçların yere bakarken plakayı omuz hizasına kaldır. / Yavaşça indir.
+! Tutma deliği olan bir plaka seç, düz plaka bu tutuşta elden kayabilir.
 Bilek curl|Barbell Wrist Curl|onkol||Halter|tekrar|bilek()
 Otur, ön kollarını uyluklarına yasla, avuçların yukarı baksın. / Bileklerin dizlerinin önünde serbest olsun. / Barı yalnız bileklerinle kaldır. / Bileklerini yavaşça aşağı bırak.
 ! Hafif çalış, hareket küçüktür.

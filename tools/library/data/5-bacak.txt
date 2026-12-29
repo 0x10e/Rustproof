@@ -169,7 +169,7 @@ Alt makaraya sırtını dön, ipi bacaklarının arasından tut. / Kalçanı ger
 Hip thrust|Barbell Hip Thrust|kalca|arkabacak|Halter|tekrar|thrust()
 Kürek kemiklerinin altını sehpanın kenarına yasla, bar kalçanın kıvrımında olsun. / Ayaklar omuz genişliğinde, üstte kaval kemiğin yere dik kalsın. / Topuklarınla iterek kalçanı kaldır. / Üstte bir saniye sık, yavaşça indir.
 ! Çenen hafif içeride, belin sabit kalsın. Bara ped sar.
-Makinede hip thrust|Machine Hip Thrust|kalca|arkabacak|Makine|tekrar|thrust('mak')
+Makinede hip thrust|Machine Hip Thrust|kalca|arkabacak|Makine|tekrar|thrustmak()
 Sırtını yastığa yasla, pedi kalça kemiklerinin üstüne getir. / Ayaklarını omuz genişliğinde yere bas. / Topuklarınla iterek kalçanı kaldır, tepede sık. / Yavaşça indir.
 ! Belini kavislendirme, çeneni hafif göğsüne çek.
 Tek bacak hip thrust|Single Leg Hip Thrust|kalca|arkabacak|Vücut ağırlığı|tekrar|thrust('none',True,tek=True)
@@ -211,7 +211,7 @@ Lastiği ayak bileklerine geçir. / Tek ayağının üstünde dik dur. / Diğer 
 Lastikle yan yürüyüş|Lateral Band Walk|kalca||Direnç lastiği|tekrar|yanyuru()
 Lastiği ayak bileklerinin üstüne geçir. / Dizlerini hafif bük, kalçanı geriye ver. / Bir ayağınla yana adım at. / Diğerini yavaşça yaklaştır, lastik hep gergin kalsın.
 ! Dizlerin içe düşmesin, gövdeni sallama.
-Calf raise|Standing Calf Raise|baldir||Makine|tekrar|calf('mak')
+Calf raise|Standing Calf Raise|baldir||Makine|tekrar|calfmak()
 Omuzlarını yastıkların altına koy, ayak parmaklarının dibini basamağa yerleştir. / Topuklarını olabildiğince aşağı indir. / Parmak ucunda yüksel, bir saniye sık. / Yavaşça in.
 ! Zıplayarak yapma, tam hareket aralığını kullan.
 Halter calf raise|Barbell Calf Raise|baldir||Halter|tekrar|calf('bar')
@@ -226,7 +226,7 @@ Barı sırtına al, basamağa çık. / Topuklarını indir. / Parmak ucunda yük
 Vücut ağırlığı calf raise|Bodyweight Calf Raise|baldir||Vücut ağırlığı|tekrar|calf('none')
 Basamağın kenarında dur, duvara hafifçe tutun. / Topuklarını indir. / Parmak ucunda yüksel. / Yavaşça in.
 ! Kolaysa tek ayakla yap.
-Oturarak calf raise|Seated Calf Raise|baldir||Makine|tekrar|calf('mak','otur')
+Oturarak calf raise|Seated Calf Raise|baldir||Makine|tekrar|calfmak('otur')
 Yastığı diz kapaklarının hemen gerisine, uyluklarının üstüne gelecek şekilde ayarla, ayak parmaklarının dibini basamağa koy. / Topuklarını indir. / Parmak ucunda yüksel ve sık. / Yavaşça in.
 ! Ellerinle yastığı kaldırarak yardım etme.
 Halterle oturarak calf raise|Seated Barbell Calf Raise|baldir||Halter|tekrar|calf('bar','otur')
@@ -433,3 +433,54 @@ Hafif çömel, kolların önünde olsun. / Yukarı sıçrarken kollarını ve ba
 Kurbağa sıçrayışı|Frog Jump|onbacak|kalca,icbacak,baldir|Vücut ağırlığı|tekrar|kurbagazip()
 Ayakların geniş, ellerin yere yakın derin çömel. / Tüm gücünle yukarı sıçra. / Yumuşak inip hemen yeniden çömel.
 ! Diz ağrın varsa yarım çömelerek yap.
+Sarkaç squat|Pendulum Squat|onbacak|kalca|Makine|tekrar|pendulum()
+Sırtını yastığa, omuzlarını omuz yastıklarının altına yerleştir. / Ayaklarını levhaya omuz genişliğinde koy, emniyeti aç. / Dizlerini öne bırakarak kalçan dizlerinin altına inene kadar çök. Makine bir yay çizer. / Bütün ayağınla iterek yüksel.
+! Topukların kalkıyorsa ayaklarını biraz yukarı al. Dipte sırtını ve kalçanı yastıktan ayırma.
+V squat|V Squat Machine|onbacak|kalca,arkabacak|Makine|tekrar|vsquat()
+Omuzlarını yastıkların altına yerleştir, sırtını yasla. / Ayaklarını levhada omuz genişliğinde, biraz önde tut. / Kalçanı geriye ve aşağı indir, dizlerin ayak uçlarının yönünü izlesin. / Levhayı bütün ayağınla iterek kalk.
+! Dizlerini üstte sertçe kilitleme. Setten önce emniyet kolunun yerini öğren.
+Ters hack squat|Reverse Hack Squat|onbacak|kalca,arkabacak|Makine|tekrar|hack(ters=True)
+Yüzün makineye dönük dur, göğsünü yastığa yasla ve omuzlarını yastıkların altına al. / Ayaklarını levhaya omuz genişliğinde koy. / Kalçanı geriye iterek uylukların levhaya paralel olana kadar in. / Topuklarından iterek yüksel.
+! Belini yuvarlama. Göğsünün yastıktan ayrılmasına izin verme.
+Dikey leg press|Vertical Leg Press|onbacak|kalca,arkabacak|Makine|tekrar|dikeylegpress()
+Sırtüstü yat, kalçan tam ayaklığın altında olsun. / Ayaklarını ayaklığa omuz genişliğinde koy, emniyeti aç. / Dizlerini göğsüne doğru yavaşça indir. / Ayaklığı dimdik yukarı it.
+! Kalçan yastıktan kalkmadan önce dur, yoksa yük beline biner. Emniyet pimleri takılı olmadan çalışma.
+Oturarak leg press|Seated Leg Press|onbacak|kalca,arkabacak|Makine|tekrar|otulegpress()
+Koltuğu, dizlerin yaklaşık 90 derece bükülü olacak kadar öne al. / Ayaklarını levhanın ortasına omuz genişliğinde koy, yan kolları tut. / Levhayı iterek koltuğu geriye kaydır. / Ağırlıklar birbirine değmeden yavaşça geri dön.
+! Dizlerini sonuna kadar kilitleme ve içe kaçırma. Belin yastığa yaslı kalsın.
+Oturarak leg press calf raise|Seated Leg Press Calf Raise|baldir||Makine|tekrar|otulegpress(True)
+Oturarak leg press'te ayaklarının ön yarısını levhanın alt kenarına koy. / Dizlerini neredeyse düz tut. / Parmak uçlarınla iterek ayak bileğini uzat, bir an bekle. / Topuklarını yavaşça kendine doğru indir.
+! Ayağın kaymaması için tabanı temiz ayakkabı giy. Hareketi dizlerinden yapma.
+Diz üstünde leg curl|Kneeling Leg Curl|arkabacak|baldir|Makine|tekrar|dizcurl()
+Bir dizini yastığa koy, gövdeni öne eğip önkollarını desteğe yasla. / Çalışan ayak bileğini rulonun altına yerleştir. / Topuğunu kalçana doğru çek. / Ruloyu yavaşça indir, sonra bacak değiştir.
+! Kalçanı kaldırıp belini çukurlaştırma. İnişte ağırlığı serbest bırakma.
+Kalça geri itme makinesi|Glute Kickback Machine|kalca|arkabacak|Makine|tekrar|kickbackmak()
+Göğsünü yastığa yasla, tutamakları kavra. / Bir ayağının tabanını hareketli levhaya koy. / Levhayı geriye ve yukarı it, kalçanı sık. / Yavaşça geri dön, set bitince bacak değiştir.
+! Bacağını geriye savurup belini bükme. Hareket kalçandan gelsin.
+Çok yönlü kalça makinesi, geriye|Multi Hip Machine Extension|kalca|arkabacak|Makine|tekrar|cokkalca()
+Makinenin milini kalça hizana getir, ruloyu uyluğunun arkasına yerleştir. / Tutamağı kavra ve destek bacağında dik dur. / Uyluğunla ruloyu aşağı ve geriye it. / Kalçanı sıkıp yavaşça başlangıca dön.
+! Gövdeni öne yatırarak hareketi uzatma. Belin sabit kalsın.
+Çok yönlü kalça makinesi, yana|Multi Hip Machine Abduction|kalca||Makine|tekrar|on(cokkalca('yan'))
+Makineye yüzün dönük dur, ruloyu uyluğunun dış tarafına yerleştir. / Tutamağı kavra, destek bacağının dizini hafif bükülü tut. / Bacağını düz şekilde yana aç. / Yavaşça ortaya dön, sonra bacak değiştir.
+! Gövdeni karşı yana yatırma. Ayak ucun öne baksın, tavana dönmesin.
+Donkey calf makinesi|Donkey Calf Raise Machine|baldir||Makine|tekrar|makesek()
+Ayaklarının ön yarısını basamağa koy, kalçadan öne eğilip önkollarını desteğe yasla. / Yastığı belinin altına, kuyruk sokumunun üstüne yerleştir. / Parmak uçlarına yüksel, üstte bir an bekle. / Topuklarını basamağın altına kadar yavaşça indir.
+! Yastık belinin ortasına değil kalçana otursun. Dizlerini büküp açma.
+Tibialis makinesi|Tibialis Raise Machine|baldir||Makine|tekrar|on(tibmak())
+Topuklarını basamağa koy, ayaklarının üstünü rulonun altına yerleştir. / Bacaklarını sabit tut. / Ayak uçlarını kendine doğru çek, bir an bekle. / Ayak uçlarını yavaşça aşağı uzat.
+! Hafif başla. Kaval kemiğinin önünde keskin ağrı olursa bırak.
+Smith sumo squat|Smith Machine Sumo Squat|icbacak|onbacak,kalca|Smith|tekrar|smithsumo()
+Ayaklarını omuzdan çok daha geniş aç, uçlarını 35 derece kadar dışa çevir. / Barı üst sırtına yerleştir ve kancadan çıkar. / Dizlerini ayak uçlarının yönünde açarak in. / Topuklarından iterek kalk.
+! Dizlerin içe kaçıyorsa duruşunu daralt ya da ağırlığı azalt.
+Smith geri lunge|Smith Machine Reverse Lunge|onbacak|kalca,arkabacak|Smith|tekrar|smithgeri()
+Barı üst sırtına al, ayaklarını barın biraz önüne koy. / Bir ayağınla geriye uzun bir adım at. / Arka dizin yere yaklaşana kadar dik in. / Öndeki topuğundan iterek ayağını yanına getir, sonra bacak değiştir.
+! Bar dümdüz iner, öne kaymaz. Öndeki dizin içe düşmesin.
+Smith oturarak calf raise|Smith Machine Seated Calf Raise|baldir||Smith|tekrar|smithcalfotur()
+Sehpaya otur, ayaklarının ön yarısını basamağa koy. / Yastıklı barı dizlerinin hemen gerisine, uyluklarına yerleştir. / Topuklarını yukarı kaldır ve bir an bekle. / Baldırın gerilene kadar yavaşça indir.
+! Barı diz kapağının üstüne koyma. Kancayı setten önce kontrol et.
+Kablo squat|Cable Goblet Squat|onbacak|kalca,karin|Kablo|tekrar|kablogoblet()
+Alt makaranın karşısında dur, tutamağı iki elinle göğsünün önünde tut. / Bir iki adım geri çekil, ayaklarını omuz genişliğinde aç. / Göğsünü dik tutarak uylukların yere paralel olana kadar in. / Topuklarından iterek kalk.
+! Kablonun seni öne çekmesine izin verme. Dizlerin ayak uçlarının yönünü izlesin.
+Kablo Romanian deadlift|Cable Romanian Deadlift|arkabacak|kalca,bel|Kablo|tekrar|kablordl()
+Alt makaraya düz bar tak, yüzün makaraya dönük dik dur. / Dizlerini hafif bük, kalçanı geriye it. / Barı bacaklarına yakın tutarak uyluğunun arkası gerilene kadar indir. / Kalçanı öne iterek doğrul.
+! Sırtını yuvarlama. Barı kollarınla çekme, hareket kalçadan gelsin.

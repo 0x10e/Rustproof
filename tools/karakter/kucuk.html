@@ -5,7 +5,7 @@
  const z=document.createElement('canvas');z.width=z.height=H*K;const zx=z.getContext('2d'),kenar=()=>{zx.globalCompositeOperation='copy';zx.drawImage(c,0,0);zx.globalCompositeOperation='destination-in';for(const e of[[H*K,0],[0,H*K]]){const g=zx.createLinearGradient(0,0,...e);g.addColorStop(0,'#0000');g.addColorStop(.06,'#000');g.addColorStop(.94,'#000');g.addColorStop(1,'#0000');zx.fillStyle=g;zx.fillRect(0,0,H*K,H*K)}};
  try{await UC.hazir();const s=new UC.Sahne(c,{sakla:true}),out=[];
   for(let y=bas;y<son;y++){const t=document.createElement('canvas');t.width=t.height=H*8;const x=t.getContext('2d');x.imageSmoothingQuality='high';
-   for(let j=0;j<64;j++){const i=y*64+j;if(i>=LIBRARY.length)break;s.ciz(i,UC.bilgi(i).tur===1?.25:.6,{koyu,pay:1.1,enaz:50,cizim,cizgi:5});kenar();x.drawImage(z,j%8*H,(j>>3)*H,H,H)}
+   for(let j=0;j<64;j++){const i=y*64+j;if(i>=LIBRARY.length)break;s.ciz(i,UC.bilgi(i).tur===1?.25:.6,{koyu,pay:1.14,enaz:50,cizim,cizgi:5});kenar();x.drawImage(z,j%8*H,(j>>3)*H,H,H)}
    out.push(y+' '+t.toDataURL('image/png').slice(22))}
   o.textContent='TAMAM\n'+out.join('\n')+'\nSON'}catch(e){o.textContent='HATA '+e}})()
 </script>

@@ -28,7 +28,7 @@ Android için ücretsiz, reklamsız, hesapsız antrenman takibi.
 <tr>
 <td valign="top"><b>Plakanı doldur.</b> Her set bir dilim. Antrenman bitince plaka senin olur. Kaçırırsan ertesi gün paslanır, o gün telafi edersen temizlenir.</td>
 <td valign="top"><b>Her yönden bak.</b> Karakteri parmağınla çevir, yavaşlat, ileri geri sar. Çalışan kas kırmızı, yardımcı kas açık kırmızı.</td>
-<td valign="top"><b>644 hareket.</b> Hepsi canlandırmalı, adım adım anlatımlı. Türkçe ya da İngilizce adıyla ara, kasa ve ekipmana göre süz.</td>
+<td valign="top"><b>679 hareket.</b> Hepsi canlandırmalı, adım adım anlatımlı. Türkçe ya da İngilizce adıyla ara, kasa ve ekipmana göre süz.</td>
 </tr>
 </table>
 
@@ -78,7 +78,7 @@ Kendi derlediğin APK senin anahtarınla imzalanır, bu yüzden buradan indirile
 Python 3 ile `numpy`, `scipy` ve `pillow`, küçük resimler için Chrome gerekir.
 
 1. `tools/library/data/*.txt` içine üç satır ekle: `ad|İngilizcesi|kas|yardımcı kaslar|ekipman|birim|kalıp`, adımlar ` / ` ile ayrılmış, `! dikkat`.
-2. Kalıplar `anims.py`, `anims2.py` ve `anims3.py` içinde. Uygun olan yoksa yenisini yaz.
+2. Kalıplar `anims.py`, `anims2.py` ve `anims3.py`, makineler `makine.py` içinde. Uygun olan yoksa yenisini yaz.
 3. Üret ve denetle:
 
 ```sh
@@ -100,14 +100,14 @@ python tools/karakter/arakare.py                   # kareler arasında eklem kop
 - `Model.kt` bütün kurallar, yan etkisiz. `Store.kt` kayıt. `Reminders.kt` alarmlar. `Fx.kt` ses ve titreşim. `Update.kt` sürüm denetimi. `*Screen.kt` ekranlar.
 - `Library.kt`, `LibraryScreen.kt` hareket kütüphanesi. `Names.kt` yazılan adı kütüphanedekine bağlar.
 - `Builder.kt` program önerisi, `PlanText.kt` yazılmış programı anlama, `Scan.kt` fotoğraf. Web karşılığı `web/kur.js`; kurallar değişirse ikisi birlikte değişmeli.
-- `tools/library/body.py` eklemli manken. `tools/karakter` MakeHuman bedenini mankenin pozlarına giydirir ve kas bölgelerini hesaplar.
+- `tools/library/body.py` eklemli manken. `tools/karakter` bedeni mankenin pozlarına giydirir. Beden MakeHuman'dan, kas bölgeleri BodyParts3D'nin gerçek kaslarından Blender'da çıkar; düzenlenebilir hali `tools/karakter/blender/karakter.blend`.
 - `Body.kt` ve `web/uc.js` aynı veriyi aynı gölgelendiriciyle çizer, `LibraryTest` ikisinin aynı kaldığını denetler. Dosya biçimleri `uc.js` başında.
 - `tools/program` hazır programlar ve eş adlar, `tools/logo.py` ikon ve açılış, `tools/make_sounds.py` sesler, `tools/readme` bu sayfadaki canlandırmalar.
 </details>
 
 ## Lisans
 
-Kod [MIT](LICENSE). İçindeki başka eserler kendi lisanslarıyla gelir, tam liste [NOTICE.md](NOTICE.md) içinde: MakeHuman bedeni (CC0), Everkinetic çizimleri (CC BY-SA 4.0), Archivo yazı tipi (OFL) ve CC0 ses kayıtları.
+Kod [MIT](LICENSE). İçindeki başka eserler kendi lisanslarıyla gelir, tam liste [NOTICE.md](NOTICE.md) içinde: MakeHuman bedeni (CC0), BodyParts3D kasları (CC BY 4.0), Everkinetic çizimleri (CC BY-SA 4.0), Archivo yazı tipi (OFL) ve CC0 ses kayıtları.
 
 ---
 
@@ -115,7 +115,7 @@ Kod [MIT](LICENSE). İçindeki başka eserler kendi lisanslarıyla gelir, tam li
 
 Rustproof is a free workout tracker for Android 12+, with no ads and no account. The interface is in Turkish.
 
-Every set fills a slice of a weight plate. Finish the workout and the plate is yours; skip it and the plate rusts. It has 644 animated exercises you can rotate, slow down and scrub, as a 3D character or a 2D drawing. It builds programs from your schedule, goal, equipment and body measurements, reads a program you paste or photograph (on the device), and sends reminders for training, creatine, protein and weigh-ins.
+Every set fills a slice of a weight plate. Finish the workout and the plate is yours; skip it and the plate rusts. It has 679 animated exercises you can rotate, slow down and scrub, as a 3D character or a 2D drawing. It builds programs from your schedule, goal, equipment and body measurements, reads a program you paste or photograph (on the device), and sends reminders for training, creatine, protein and weigh-ins.
 
 Your data stays on the phone. The only network request is a version check against GitHub, at most once a day, which you can turn off.
 

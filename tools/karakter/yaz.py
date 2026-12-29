@@ -10,7 +10,7 @@ KOK=os.path.abspath(G.YOL+'/../..');WEB=KOK+'/web';AS=KOK+'/app/src/main/assets'
 i16=lambda a:np.clip(np.round(np.asarray(a,float)),-32768,32767).astype('<i2')
 def onbellek():
     import pickle,hashlib
-    h=hashlib.md5(open(G.__file__,'rb').read()+repr((G.B.UA,G.B.FA,G.B.TH,G.B.SH,G.B.HD)).encode()).hexdigest()[:12];p=G.YOL+'/kaynak/.govde-'+h+'.pkl'
+    h=hashlib.md5(open(G.__file__,'rb').read()+b''.join(open(G.KY+f,'rb').read() for f in('anatomi.npz','model.npz'))+repr((G.B.UA,G.B.FA,G.B.TH,G.B.SH,G.B.HD)).encode()).hexdigest()[:12];p=G.YOL+'/kaynak/.govde-'+h+'.pkl'
     if os.path.exists(p):return pickle.load(open(p,'rb'))
     m=G.pisir()
     for f in os.listdir(G.YOL+'/kaynak'):
@@ -26,6 +26,7 @@ def govde_yaz(m):
     for a in('gevsek','duz'):b+=i16(m['H'][a][el]*100).tobytes()
     b+=el.astype('<u2').tobytes()+T.astype('<u2').tobytes()+ix.astype('u1').tobytes()+w8.astype('u1').tobytes()+np.clip(np.round(m['S']*20),-127,127).astype('i1').tobytes()+n8(N)
     for a in('gevsek','duz'):b+=n8(G.normal(m['H'][a],T)[el])
+    b+=m['R'].tobytes()
     return b
 def sekil_yaz(S):
     b=np.array([len(S)],'<i4').tobytes()
@@ -51,15 +52,19 @@ def bir(x):
     ana,yan=G.boya(x)
     alt=lambda b:(b&65535)-(65536 if b&32768 else 0);zem=any(f==5 for pc in PP[0] for f,_ in pc);pts=[]
     for J in JJ:
-        for k,r in(('he2',9),('elL',5),('elR',5),('haL',7),('haR',7),('knL',6),('knR',6),('toL',4),('toR',4),('hlL',4),('hlR',4),('pel',11),('shL',7),('shR',7)):
+        for k,r in(('he2',11),('nos',4),('elL',5),('elR',5),('haL',7),('haR',7),('knL',6),('knR',6),('toL',4),('toR',4),('hlL',4),('hlR',4),('pel',11),('shL',7),('shR',7)):
             p=poz.V(J[k]);pts+=[p+r*np.array(d) for d in((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))]
-    for t in E:
+    ic=np.array(pts);alt_,ust_=ic.min(0)-[14,30,14],ic.max(0)+[14,34,14]   # makine iskeleti kareyi en çok bu kadar büyütür
+    for t in sorted(E,key=lambda t:t[1] in(5,6)):
         if t[1] in(3,4):continue
+        yb=len(pts)
         if t[0]==0:
             for a_,b_,r0,r1 in t[2]:pts+=[a_,b_] if max(abs(a_[1]),abs(b_[1]))<175 or True else []
         else:
-            A=[v for v in sk.values() if v[0]==t[2]][0][1]
+            A=[v for v in sk.values() if v[0]==t[2]][0][1] if t[0]==1 else poz.koseler(*t[2])
             for R,o in t[3]:pts+=list(A@R.T+o)
+        if t[1] in(5,6):pts[yb:]=[np.clip(p,alt_,ust_) for p in pts[yb:]]
+        else:g=np.array(pts[yb:]);alt_,ust_=np.minimum(alt_,g.min(0)-8),np.maximum(ust_,g.max(0)+8)
     pts=np.array(pts);d=poz.YON;uc=pts[np.unique([np.argmax(pts@v) for v in d])]
     H=[n,tip,a.sure or 0,el['L'],el['R'],a.yaw*10,a.pitch*10,alt(bit(ana)),alt(bit(yan)),int(zem),len(uc),len(E),bit(ana)>>16,bit(yan)>>16]
     o=[i16(H),i16(uc*50).ravel()]
@@ -70,7 +75,9 @@ def bir(x):
         if t[0]==0:
             c=np.array([np.concatenate([a_,b_]) for a_,b_,_,_ in t[2]])[:n]*50;c=c[:1] if np.ptp(c,axis=0).max()<4 else c;pr.append([0,t[1],len(c),t[2][0][2]*50,t[2][0][3]*50,fark(c.T)])
         else:
-            q=ayni(np.array([poz.quat(R) for R,_ in t[3]]))[:n];c=np.concatenate([q*32767,np.array([v for _,v in t[3]])[:n]*50],1);c=c[:1] if np.ptp(c[:,:4],axis=0).max()<60 and np.ptp(c[:,4:],axis=0).max()<4 else c;pr.append([1,t[1],len(c),('s',t[2]),0,fark(c.T)])
+            q=ayni(np.array([poz.quat(R) for R,_ in t[3]]))[:n];c=np.concatenate([q*32767,np.array([v for _,v in t[3]])[:n]*50],1);c=c[:1] if np.ptp(c[:,:4],axis=0).max()<60 and np.ptp(c[:,4:],axis=0).max()<4 else c
+            if t[0]==1:pr.append([1,t[1],len(c),('s',t[2]),0,fark(c.T)])
+            else:h,y=t[2];pr.append([2,t[1],len(c),y*50,0,fark(np.concatenate([c,np.tile((h+y)*50,(len(c),1))],1).T)])
     ters={v[0]:k for k,v in sk.items()};return o,pr,{i:(ters[i],[v for v in sk.values() if v[0]==i][0][1:]) for i in ters},bool(el)
 def main(secili=None):
     D=veri.oku()

@@ -1,5 +1,5 @@
 """Bedenin kendisini denetler: python tools/karakter/saglik.py ["ad;ad"]   (ekipman için denetle.py)
-Deriyi çizicideki yöntemle (çift dördey) hem karelerde hem kare aralarında kurar ve ölçer:
+Deriyi çizicideki yöntemle (çift dördey, omuzda doğrusal karışım) hem karelerde hem kare aralarında kurar ve ölçer:
 esneme  derinin dinlenmeye göre en çok uzadığı yer (kat)      gecme  bir uzvun başka bölgenin içine girdiği derinlik (cm)
 zemin   yerin altına inen nokta (cm)                          sicrama  bir ara adımda en çok giden nokta (cm)        dongu  döngünün başı ile sonu arası (cm)"""
 import os,sys;os.environ["OPENBLAS_NUM_THREADS"]="1";YER=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[YER,YER+'/../library'];sys.stdout.reconfigure(encoding='utf8')
@@ -14,7 +14,11 @@ def carp(a,b):
 def deri(P,ix,w,q,t):
     """q (kemik,4), t (kemik,3) -> çizicideki çift dördey karışımı"""
     q=q/np.linalg.norm(q,axis=1,keepdims=True);d=.5*carp(np.c_[np.zeros(len(t)),t],q);a=q[ix];b=d[ix];s=np.where((a*a[:,:1]).sum(2)<0,-w,w)[...,None];a=(a*s).sum(1);b=(b*s).sum(1);l=np.linalg.norm(a,axis=1,keepdims=True);a/=l;b/=l
-    v,u=a[:,1:],a[:,:1];return P+2*np.cross(v,np.cross(v,P)+u*P)+2*(u*b[:,1:]-b[:,:1]*v+np.cross(v,b[:,1:]))
+    v,u=a[:,1:],a[:,:1];Y=P+2*np.cross(v,np.cross(v,P)+u*P)+2*(u*b[:,1:]-b[:,:1]*v+np.cross(v,b[:,1:]))
+    # omuz çevresi (gövde ile üst kolun birlikte taşıdığı deri) çizicideki gibi doğrusal karışıma geçer
+    g=(w*np.isin(ix,(2,5,16))).sum(1);k=(w*np.isin(ix,(6,7,17,18))).sum(1);h=np.clip(g*k/.14,0,1);h=.9*h*h*(3-2*h);m=h>1e-4
+    if m.any():V=q[ix[m]];p=P[m][:,None];D=p+2*np.cross(V[...,1:],np.cross(V[...,1:],p)+V[...,:1]*p)+t[ix[m]];Y[m]+=h[m,None]*((D*w[m][...,None]).sum(1)-Y[m])
+    return Y
 def hazir():
     global I
     if I is None:

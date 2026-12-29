@@ -24,7 +24,7 @@ def bir(x):
                 if ok.any():
                     q=np.argmax(np.where(ok,de,-9));y=(f'çubuk{no}',b[q]);o[y]=max(o.get(y,(0,0)),(round(float(de[q]+r0),1),round(i/(n-1),2)))
             else:
-                _,A,r=S[t[2]];R,tt=t[3][min(i,len(t[3])-1)];B=A@R.T+tt
+                A,r=(S[t[2]][1],S[t[2]][2]) if t[0]==1 else (poz.koseler(*t[2]),np.array([t[2][1]]));R,tt=t[3][min(i,len(t[3])-1)];B=A@R.T+tt
                 try:h=ConvexHull(B,qhull_options='QJ').equations
                 except Exception:continue
                 c=B.mean(0);_,sv,vt=np.linalg.svd(B-c,full_matrices=True);nn=vt[2]

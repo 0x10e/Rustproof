@@ -2,6 +2,35 @@
 
 Newest first, grouped by date.
 
+## 2026-12-29
+
+### 1.3
+
+**Added**
+
+- 35 new exercises, mostly machines: pendulum, V and reverse hack squat, vertical and seated leg press, kneeling leg curl, glute kickback, multi-hip, donkey calf, tibialis, seated back extension, high, low and wide machine rows, plate loaded chest press, arm bike, vertical climber and more. The library now has 679.
+- Machines are drawn in full, with frame, pads, weight stack, cables and loaded sleds. Handles follow the arc of a real pivot and the weight moves with them.
+- The character and any exercise can be opened and played in Blender (`tools/karakter/model.py`).
+
+**Changed**
+
+- New character: natural proportions, a detailed face, short curly hair, eyes, brows and skin tones.
+- Muscle areas now come from real anatomical muscles (BodyParts3D) instead of hand-drawn regions, so the red area matches the muscle that works.
+- Joints stay inside human limits: elbows no longer fold flat, and the heel lifts before the ankle bends too far.
+
+**Fixed**
+
+- Grip direction: chin-ups, underhand pulldown and row, reverse grip bench press, flies, Arnold press, Zottman curl, overhead holds and kettlebell lifts could show the palm facing the wrong way. The bug was also in 1.2.
+- Kettlebell clean and snatch, sumo deadlift high pull, dumbbell pronation and supination, L-sit, dragon flag, drag curl, standing quad stretch and neck side stretch now follow the real technique.
+- Weight stacks and plates are connected to every machine that moves them, and rise when the handle is pulled. Neck machines keep the pad on the head through the whole movement.
+- The one-arm dumbbell extension is no longer drawn with two hands, and oblique, bicycle and standing cross crunches turn the head and elbow towards the opposite knee.
+- Bands are closed loops around both legs or tied to a post instead of ending in the air.
+- Hands grip bars, handles and balls instead of passing through them. Feet, knees and heels rest on the floor, bench or platform.
+- Arms no longer flip or twist suddenly in the middle of sit-ups, dumbbell sumo squats and several stretches.
+- Walking and carrying exercises land on the heel and push off from the ball of the foot.
+- Hack squats, leg presses, inverted row, hip thrust, Turkish get-up, archer push-up, couch stretch, legs up the wall, tricep kickback, squat thrust and many others were redrawn.
+- The hair is no longer cut off or faded at the edge of the pictures.
+
 ## 2026-12-28
 
 ### 1.2

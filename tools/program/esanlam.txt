@@ -146,7 +146,7 @@ Kablo kickback: glute kickback, cable kickback, kalca kickback, glute kickback m
 Aktif asılma: active hang
 Dips: chest dip, parallel bar dip, gogus dips
 Düz kol pulldown: lat pushdown, straight arm lat pulldown, cable pullover
-Leg press: seated leg press, leg press machine, oturarak leg press, horizontal leg press
+Leg press: seated leg press, leg press machine
 Karın makinesi: crunch machine, ab machine, machine crunch
 Diz çekerek sıçrama: knee tuck jump
 Topuk dokunuşu: heel toucher, alternate heel touch
@@ -158,7 +158,7 @@ Eller yüksekte şınav: elevated hand push up
 Dambıl hip thrust: hip thrust dumbbell
 Goblet squat: dumbbell goblet squat
 Gövde dönüş makinesi: rotary torso, twist machine, bel dondurme makinesi
-Hyperextension: roman chair, lower back extension, bel makinesi, bel extension
+Hyperextension: roman chair, lower back extension, bel extension
 Alt makara fly: low cable fly crossover
 Destekli dips: assisted dip, assisted chest dip, machine assisted dip
 Ağırlıklı dips: weighted dip, weighted chest dip
@@ -258,3 +258,38 @@ Sfenks: sphinx, sphinx pose
 Duvarda bacak yukarı: legs up wall, viparita karani
 Ayak bileği duvar esnetmesi: ankle mobility, wall ankle stretch
 Savaşçı pozu: warrior, warrior 2, warrior ii
+Plaka yüklü göğüs press: plate loaded chest press, hammer strength chest press, hammer strength press, iso lateral chest press
+Smith eğimli şınav: smith push up, smith machine push up, smith sinav, bar push up
+Makinede yüksek row: high row, high row machine, iso lateral high row, yuksek row
+Makinede alçak row: low row machine, iso lateral low row, alcak row
+Makinede geniş row: wide grip machine row, wide machine row, genis tutus makine row
+Tek kol makinede row: single arm machine row, one arm machine row, tek kol makine row
+Tek kol makinede pulldown: single arm machine pulldown, one arm machine pulldown
+Bel makinesi: back extension machine, lower back machine, seated back extension, bel acma makinesi
+Nötr tutuş makinede omuz press: neutral grip machine shoulder press
+Tek kol makinede omuz press: single arm machine shoulder press
+Smith arkadan omuz silkme: smith behind the back shrug, smith arkadan shrug
+Kablo Y açış: cable y raise, kablo y raise, cable y
+Çapraz kablo arka omuz: cable reverse fly, cross cable rear delt fly, cable rear delt fly, reverse cable crossover
+Boyun makinesi, öne: neck machine, neck flexion machine, boyun makinesi
+Boyun makinesi, arkaya: neck extension machine
+Makinede hip thrust: hip thrust machine, machine hip thrust, glute drive
+Sarkaç squat: pendulum squat, pendulum
+V squat: v squat machine, vsquat
+Ters hack squat: reverse hack squat, reverse hack
+Dikey leg press: vertical leg press
+Oturarak leg press: seated leg press, horizontal leg press, yatay leg press
+Oturarak leg press calf raise: seated leg press calf raise, seated leg press calf press
+Diz üstünde leg curl: kneeling leg curl, kneeling hamstring curl
+Kalça geri itme makinesi: glute kickback machine, kickback machine, glute machine, kalca makinesi
+Çok yönlü kalça makinesi, geriye: multi hip, multi hip machine, multi hip extension
+Çok yönlü kalça makinesi, yana: multi hip abduction
+Donkey calf makinesi: donkey calf machine, donkey calf raise machine
+Tibialis makinesi: tib machine, tibialis raise machine, tibialis machine
+Smith sumo squat: smith machine sumo squat
+Smith geri lunge: smith reverse lunge, smith machine reverse lunge
+Smith oturarak calf raise: smith seated calf raise, seated smith calf raise
+Kablo squat: cable squat, cable goblet squat
+Kablo Romanian deadlift: cable rdl, cable romanian deadlift, kablo rdl
+Kol bisikleti: arm bike, arm ergometer, hand bike, ube
+Dikey tırmanma makinesi: vertical climber, versaclimber, versa climber, climber machine

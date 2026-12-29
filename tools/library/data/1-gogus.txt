@@ -145,7 +145,7 @@ Askı kayışlarının kulplarını tut, gövden baştan topuğa düz olsun. / K
 Halka dips|Ring Dips|gogus|triceps,omuz|Diğer|tekrar|halkadips()
 Halkaları gövdenin yanında tut, kolların düz. / Hafif öne eğil, dirseklerini kırıp yavaşça in. / Omuz dirsek hizasına gelince dur. / İterek kalk, yukarıda halkaları sabitle.
 ! Önce normal dipste rahat olmalısın. Halkalar titriyorsa yarıda dur.
-Ters tutuş bench press|Reverse Grip Bench Press|gogus|triceps,omuz|Halter|tekrar|bench_('bar',w=26)
+Ters tutuş bench press|Reverse Grip Bench Press|gogus|triceps,omuz|Halter|tekrar|bench_('bar',w=22,ters=True)
 Sehpaya uzan. Barı omuz genişliğinden biraz açık, avuçların yüzüne bakacak şekilde tut. / Dirseklerini gövdene yakın tutarak barı alt göğsüne indir. / Barı yukarı ve hafif geriye it.
 ! Bar bu tutuşta elden kayabilir. Başparmağını barın çevresine sar, hafif çalış ve yanında biri dursun.
 Nötr tutuş dambıl press|Neutral Grip Dumbbell Press|gogus|triceps,omuz|Dambıl|tekrar|bench_('notr')
@@ -190,3 +190,9 @@ Lastiği sırtından geçir, uçlarını avuçlarının altına al. / Şınav du
 Kademeli şınav|Staggered Push Up|gogus|triceps,omuz|Vücut ağırlığı|tekrar|kademelisinav()
 Şınav duruşunda bir elini öne, öbürünü geriye koy. / Gövden düz kalarak in. / Yukarı it, setin yarısında ellerinin yerini değiştir.
 ! Omuzların yere paralel kalsın, bir yana dönme.
+Plaka yüklü göğüs press|Plate Loaded Chest Press|gogus|triceps,omuz|Makine|tekrar|makpress(plakali=True)
+Koltuğu tutamaklar göğüs ortana gelecek şekilde ayarla, iki kola eşit plaka tak. / Sırtını ve başını yastığa yasla, kürek kemiklerini geriye çek. / Tutamakları dirseklerin neredeyse düz olana kadar ileri it. / Kolları iki saniyede kontrollü geri getir.
+! Omuzların yastıktan öne kalkıyorsa ağırlık fazladır. Kolları dinlenme noktasına sertçe çarptırma.
+Smith eğimli şınav|Smith Bar Incline Push Up|gogus|triceps,omuz,karin|Smith|tekrar|smithsinav()
+Smith barını bel hizana kilitle ve ellerini omuzdan biraz geniş koy. / Ayaklarını geriye al, vücudunu topuktan başa düz bir çizgi yap. / Göğsünün alt kısmı bara yaklaşana kadar in. / Barı iterek başlangıca dön. Bar alçaldıkça hareket zorlaşır.
+! Başlamadan önce barın iki yandan da kancaya oturduğunu kontrol et. Belini çökertme.

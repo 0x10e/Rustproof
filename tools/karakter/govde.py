@@ -13,8 +13,12 @@ def hedef(V,ad,w):
     for l in open(KY+ad+'.target'):
         if l[0]!='#' and l.strip():
             q=l.split();V[int(q[0])]+=w*np.array([float(x) for x in q[1:4]])
-def ham(kas=1.,oran=.75):
-    V,F=obj();hedef(V,'caucasian-male-young',1);hedef(V,'universal-male-young-averagemuscle-averageweight',1-kas);hedef(V,'universal-male-young-maxmuscle-averageweight',kas);hedef(V,'male-young-maxmuscle-averageweight-idealproportions',oran)
+# atletik ölçü: baldırdan önce uyluk, omuz ve sırt büyür
+EKHEDEF={'upperleg-muscle-incr':1.,'lowerleg-muscle-incr':.12,'upperarm-shoulder-muscle-incr':.75,'upperarm-muscle-incr':.35,'lowerarm-muscle-incr':.3,'torso-muscle-dorsi-incr':.6,'torso-muscle-pectoral-incr':.35,'torso-vshape-incr':.25,'stomach-tone-incr':1.,'buttocks-volume-incr':.35,'mouth-angles-up':.7}
+def ham(kas=1.,oran=.75,yalin=.45):
+    V,F=obj();hedef(V,'caucasian-male-young',1);hedef(V,'universal-male-young-averagemuscle-averageweight',1-kas);hedef(V,'universal-male-young-maxmuscle-averageweight',kas*(1-yalin));hedef(V,'universal-male-young-maxmuscle-minweight',kas*yalin);hedef(V,'male-young-maxmuscle-averageweight-idealproportions',oran)
+    for k,w in EKHEDEF.items():
+        for f in([k] if os.path.exists(KY+k+'.target') else ['l-'+k,'r-'+k]):hedef(V,f,w)
     return V,F
 # ---------- iskelet ----------
 # Çizim eksenleri: X sola, Y yukarı, Z öne (body.py'deki z, y, x). Birim cm. Ölçüler body.py ile aynı olmalı.
@@ -37,18 +41,20 @@ def taban(y,x):
 def hazirla():
     V,F=ham();s=json.load(open(KY+'default.mhskel'));W=json.load(open(KY+'default_weights.mhw'))['weights'];y0=V[[i for g,f in F if g=='body' for i in f]][:,1].min()
     V=(V-[0,y0,0])*OLC;V[:,2]-=.8;J={k:V[v].mean(0) for k,v in s['joints'].items()};jb=lambda n,e='head':J[s['bones'][n][e]]
-    f=[f for g,f in F if g in('body','helper-l-eye','helper-r-eye')];u=sorted({i for q in f for i in q});m={i:k for k,i in enumerate(u)};f=[[m[i] for i in q] for q in f];n=len(u)
+    F=[(g,f) for g,f in F if g in('body','helper-l-eye','helper-r-eye') or 'lashes-2' in g];f=[f for _,f in F];u=sorted({i for q in f for i in q});m={i:k for k,i in enumerate(u)};f=[[m[i] for i in q] for q in f];n=len(u)
     w=np.zeros((n,len(KEM)));ham_=np.zeros((n,));ince={}
     for b,l in W.items():
         k=KI[sahip(b)]
         for i,x in l:
             if i in m:w[m[i],k]+=x
         if b[:6]=='finger' or b[:4]=='meta':ince[b]=[(m[i],x) for i,x in l if i in m]
-    goz=[i for g,q in F if 'eye' in g and g[:8]=='helper-l' and 'lash' not in g or g=='helper-r-eye' for i in q]
-    for i in set(goz):
-        if i in m:w[m[i]]=0;w[m[i],KI['kaf']]=1
+    yuz=np.zeros((n,4))   # göz küresi, kirpik, üst dudak, alt dudak
+    for g,q in F:
+        if g!='body':ix=[m[i] for i in q];w[ix]=0;w[ix,KI['kaf']]=1;yuz[ix,int('lash' in g)]=1
+    for k,t in((2,'upper'),(3,'lower')):
+        D=np.zeros_like(V);hedef(D,f'mouth-{t}lip-volume-incr',1);D=np.linalg.norm(D,axis=1)[u];yuz[:,k]=D/D.max()
     w/=w.sum(1,keepdims=True)
-    return dict(P=V[u],F=f,W=w,jb=jb,ince=ince,s=s)
+    return dict(P=V[u],F=f,W=w,jb=jb,ince=ince,s=s,yuz=yuz)
 # ---------- kas haritası (ham gövde, santimetre) ----------
 def pol(u,v,P):
     """noktaların çokgene işaretli uzaklığı: içeride artı"""
@@ -57,7 +63,7 @@ def pol(u,v,P):
         ex,ey=bx-ax,by-ay;t=np.clip(((u-ax)*ex+(v-ay)*ey)/(ex*ex+ey*ey+1e-9),0,1);d=np.minimum(d,np.hypot(u-ax-t*ex,v-ay-t*ey))
         if ay!=by:ic^=((ay>v)!=(by>v))&(u<(bx-ax)*(v-ay)/(by-ay)+ax)
     return np.where(ic,d,-d)
-KASLAR=['gogus','sirt','omuz','trapez','biceps','triceps','onkol','karin','bel','kalca','onbacak','arkabacak','icbacak','baldir','boyun','ustgogus','altgogus','onomuz','yanomuz','arkaomuz','kanat','ortasirt','yankarin','duzkarin','kaval','ortakalca','ustkol','kurek','don']
+KASLAR=['gogus','sirt','omuz','trapez','biceps','triceps','onkol','karin','bel','kalca','onbacak','arkabacak','icbacak','baldir','boyun','ustgogus','altgogus','onomuz','yanomuz','arkaomuz','kanat','ortasirt','yankarin','duzkarin','kaval','ortakalca','ustkol','kurek','disli','rektus','don']
 def kaslar(P,W,jb):
     x=np.abs(P[:,0]);y=P[:,1];z=P[:,2];n=len(P);S={};w=lambda *k:sum(W[:,KI[a+q]] if a+q in KI else W[:,KI[a]] for a in k for q in('LR' if a+'L' in KI else ('',)))
     kol=w('ua1','ua2','fa1','fa2','el');bacak=w('th1','th2','sh','ft','tp');A=lambda b:np.array(jb(b+'.L'))*[1,1,1]
@@ -98,6 +104,7 @@ def kaslar(P,W,jb):
     sr=S['sirt'];S['kanat']=np.minimum(sr,np.maximum(126.6-y,x-15.5));S['ortasirt']=np.minimum(np.maximum(sr,np.minimum(pol(x,y,[(1.4,118),(4.5,121),(8,125),(10.5,128),(9.6,134),(5,135),(1.4,134)]),ar-.2)+g),y-116)
     ka=S['karin'];S['yankarin']=yan+np.where(bacak>.7,-4,0);S['duzkarin']=np.minimum(ka,8.3-x)
     t,f,r,L=uzuv('lowerleg01','foot',[0,0,1]);S['kaval']=pol(t*L,f*.1,[(2.5,1),(6,-1.4),(16,-1.6),(27,-1.8),(34,-2),(34,.6),(25,4),(14,6.4),(6,6),(2.5,3.6)])+np.where(w('sh')>.4,0,-6)
+    S['disli']=np.full(n,-6.);S['rektus']=S['onbacak']   # asıl sınırlar anatomi.npz'de
     S['ortakalca']=np.minimum(pol(np.where(ar>-5.5,ar,-9),y,[(-4.5,98),(-3.5,92),(-1,89),(3,92.5),(6,96),(5,99.5),(0,100.5)]),x-7)
     t,f,r,L=uzuv('upperleg01','lowerleg01',[0,0,1]);S['don']=np.minimum(98.6+np.clip(ar,-3,3)*.25-y,(.36-t)*L*np.where(bacak>.02,1,9))
     S['don']=np.where(kol>.3,-6,np.where(y>105,-6,np.where(y<60,-6,S['don'])))
@@ -116,6 +123,8 @@ def boya(x):
         if any(t in ad for t in('incline','low cable')) and 'push up' not in ad or ad in('decline push up',):ana=['ustgogus'];yan=['altgogus']+yan
         elif any(t in ad for t in('decline','dip','incline push')) or ad=='cable crossover':ana=['altgogus'];yan=['ustgogus']+yan
         yan=c(yan,'omuz',['onomuz'])
+    if ad=='scapular push up':return ['disli'],['altgogus','ortasirt']   # dişli kas kürek kemiğini öne iter
+    if ad in('cable hip flexion','standing knee raise'):return ['rektus'],['duzkarin']+[t for t in yan if t!='karin']
     if k=='omuz' and ad.endswith(('external rotation','internal rotation')):return (['kurek'],['arkaomuz']) if 'external' in ad else (['onomuz'],['gogus','kanat'])   # kürekaltı kası önden de arkadan da görünmez
     if k=='omuz':
         arka=any(t in ad for t in('rear','reverse','pull apart','face pull','external rotation'));yn=any(t in ad for t in('lateral raise','upright','cable lateral','side lateral'))
@@ -175,10 +184,10 @@ def normal(P,T):
     n=np.zeros_like(P);f=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]])
     for i in range(3):np.add.at(n,T[:,i],f)
     return n/(np.linalg.norm(n,axis=1,keepdims=True)+1e-9)
-def sikla(P,T,ek,sinir=1.9,tur=3):
-    """uzun kenarları eğriye uyan orta noktalarla böler; ek: aynı biçimde ara değeri alınacak diziler"""
+def sikla(P,T,ek,sinir,tur=4):
+    """sinir(P, ek, a, b): kenarın en çok uzunluğu. Uzun kenarları eğriye uyan orta noktalarla böler; ek: aynı biçimde ara değeri alınacak diziler"""
     for _ in range(tur):
-        N=normal(P,T);E=np.sort(np.concatenate([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]),1);E=np.unique(E,axis=0);L=np.linalg.norm(P[E[:,0]]-P[E[:,1]],axis=1);E=E[L>sinir]
+        N=normal(P,T);E=np.sort(np.concatenate([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]),1);E=np.unique(E,axis=0);L=np.linalg.norm(P[E[:,0]]-P[E[:,1]],axis=1);E=E[L>sinir(P,ek,*E.T)]
         if not len(E):break
         a,b=E.T;d=P[b]-P[a];m=(P[a]+P[b])/2-((d*N[a]).sum(1)[:,None]*N[a]-(d*N[b]).sum(1)[:,None]*N[b])/8
         ix={(int(x),int(y)):len(P)+i for i,(x,y) in enumerate(E)};P=np.concatenate([P,m]);ek=[np.concatenate([e,(e[a]+e[b])/2]) for e in ek];Y=[]
@@ -192,7 +201,16 @@ def sikla(P,T,ek,sinir=1.9,tur=3):
                 else:Y+=[[k[0],t[1],k[1]],[t[0],k[0],k[1]],[t[0],k[1],t[2]]]
         T=np.array(Y)
     return P,T,ek
-def pisir():
+def harita(P,W):
+    """anatomi.py'nin çıktısı, noktalarımıza eşlenmiş. Yüz değişse de geçerlidir; bedenin geri kalanı değişmişse yeniden pişirmek gerekir"""
+    from scipy.spatial import cKDTree
+    A=np.load(KY+'anatomi.npz');d,i=cKDTree(A['P']).query(P)
+    if d[W[:,KI['kaf']]<.3].max()>.03:raise SystemExit('gövde değişmiş: önce anatomi.py ile kas haritasını yeniden pişir')
+    return {k:A[k][i] for k in('S','U','d')}
+INCE=1.12   # kas sınırlarının düzgün çıkması için gövdede kenar boyu (cm); el, ayak ve baş zaten sık
+def ince(P,ek,a,b):
+    w=ek[0][:,[KI[k] for k in('kaf','elL','elR','ftL','ftR','tpL','tpR')]].sum(1);L=INCE+(1.9-INCE)*np.clip(w[a]+w[b],0,1);k=ek[0][:,KI['kaf']];y=ek[-1];on=lambda i:(k[i]>.9)&(P[i,2]>6.5)&(P[i,1]<163.5)&(P[i,1]>146);L=np.where(on(a)&on(b),.5,L);return np.where((y[a,0]>.5)&(P[a,2]>10.9),.24,np.where(y[a,1]>.5,1.,L))
+def pisir(anatomi=True):
     """-> P, N, T, W, S, eller, dinlenme eklemleri. Hepsi iskelet ölçüsünde, kollar hafif açık."""
     g=hazirla();P,W,jb=g['P'],g['W'],g['jb'];S=kaslar(P,W,jb);H,EK=eller(P,g);T=np.array([t for q in g['F'] for t in((q[0],q[1],q[2]),(q[0],q[2],q[3])) if len(set(t))==3] )
     def govde(p):
@@ -217,15 +235,20 @@ def pisir():
     ix=np.where(S[:,di]>.3)[0];Q=P.copy()
     for _ in range(10):Y=Q.copy();Y[ix]=[Q[list(kom[i])].mean(0)*.6+Q[i]*.4 for i in ix];Q=Y
     N=normal(P,T);dis=((Q-P)*N).sum(1);k=np.clip((S[:,di]-.2)/1.2,0,1);kay=N*(np.clip(dis,0,3)*k+.4*k)[:,None];P=P+kay;H={a:b+kay for a,b in H.items()}
-    ad=list(H);n0=len(P);P,T,E=sikla(P,T,[W,S]+[H[a]-P for a in ad]);W,S=E[:2];H={a:P+e for a,e in zip(ad,E[2:])}
+    ad=list(H);P,T,E=sikla(P,T,[W,S]+[H[a]-P for a in ad]+[g['yuz']],ince,5);W,S=E[:2];H={a:P+e for a,e in zip(ad,E[2:])};yuz=E[-1];n0_=len(P);renk=np.zeros((n0_,4),'u1')
+    if anatomi and os.path.exists(KY+'anatomi.npz'):
+        k=np.arange(len(KASLAR))!=di;S=S.copy();S[:,k]=harita(P,W)['S'][:,k]/20.
+        # Blender'daki model (blender/karakter.blend): kas kabartısı, yüz, renkler ve saç
+        A=np.load(KY+'model.npz');d=A['P']-P;h=len(A['HP']);P=np.concatenate([A['P'],A['HP']]);T=np.concatenate([T,A['HT']+n0_]);H={a:np.concatenate([b+d,A['HP']]) for a,b in H.items()};kaf=np.zeros((h,len(KEM)));kaf[:,KI['kaf']]=1;W=np.concatenate([W,kaf]);S=np.concatenate([S,np.full((h,S.shape[1]),-6.)]);renk=np.concatenate([A['R'],A['HR']])
     # çukurluk: kas aralarını koyultmak için, komşuluk ortalamasının içeride mi dışarıda mı kaldığı
     from scipy.sparse import coo_matrix
     a=np.concatenate([T[:,0],T[:,1],T[:,2]]);b=np.concatenate([T[:,1],T[:,2],T[:,0]]);M=coo_matrix((np.ones(len(a)*2),(np.r_[a,b],np.r_[b,a])),shape=(len(P),)*2).tocsr();M.data[:]=1;M=M.multiply(1/np.asarray(M.sum(1))).tocsr();N=normal(P,T);C=np.zeros(len(P));Q=P
-    for i in range(1,11):
+    for i in range(1,29):
         Q=M@Q
-        if i in(3,10):C-=((Q-P)*N).sum(1)*(2.2 if i==3 else 1.1)
+        if i in(6,28):C-=((Q-P)*N).sum(1)*(1.7 if i==6 else .5)
+    C[n0_:]=0;C=np.where(C<0,-.62*np.tanh(-C/.62),C)
     for _ in range(2):C=M@C*.5+C*.5
     S=np.concatenate([S,np.clip(C,-1,1)[:,None]*6],1)
-    return dict(P=P,N=normal(P,T),T=T,W=W/W.sum(1,keepdims=True),S=S,H=H,J=J,EK=EK)
+    return dict(P=P,N=normal(P,T),T=T,yuz=yuz,R=renk,W=W/W.sum(1,keepdims=True),S=S,H=H,J=J,EK=EK)
 if __name__=='__main__':
     m=pisir();print(len(m['P']),len(m['T']),{k:v.round(1).tolist() for k,v in m['J'].items()});w=np.sort(m['W'],1)[:,::-1];print('dördüncüden sonrası',w[:,4:].sum(1).max(),(w[:,4:].sum(1)>.05).sum())

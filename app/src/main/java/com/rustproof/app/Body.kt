@@ -21,6 +21,8 @@ import android.opengl.GLES30 as G
  */
 object Body {
     const val BONES = 27
+    /** Parça türünün kanal sayısı: 0 çubuk, 1 hazır şekil, 2 ölçüsü kanalda gelen yuvarlak köşeli kutu. */
+    val WIDTH = intArrayOf(6, 7, 10)
     private fun read(name: String): ByteBuffer = ByteBuffer.wrap(App.ctx.assets.open(name).use { it.readBytes() }).order(ByteOrder.LITTLE_ENDIAN)
     private fun ByteBuffer.shorts(n: Int) = ShortArray(n).also { asShortBuffer().get(it); position(position() + n * 2) }
     private fun ByteBuffer.bytes(n: Int) = ByteArray(n).also { get(it) }
@@ -29,7 +31,7 @@ object Body {
     class Skin(b: ByteBuffer) {
         val n = b.int; val t = b.int; val k = b.int; val e = b.int; private val bones = b.int
         val pos = b.shorts(n * 3); val loose = b.shorts(e * 3); val flat = b.shorts(e * 3); val hand = b.shorts(e); val tri = b.shorts(t * 3)
-        val bone = b.bytes(n * 4); val weight = b.bytes(n * 4); val muscle = b.bytes(n * k); val nor = b.bytes(n * 3); val looseN = b.bytes(e * 3); val flatN = b.bytes(e * 3)
+        val bone = b.bytes(n * 4); val weight = b.bytes(n * 4); val muscle = b.bytes(n * k); val nor = b.bytes(n * 3); val looseN = b.bytes(e * 3); val flatN = b.bytes(e * 3); val color = b.bytes(n * 4)
     }
     class Shape(val pos: ShortArray, val tri: ShortArray, val nor: ByteArray)
     class Part(val type: Int, val stuff: Int, val n: Int, val a: Int, val b: Int, val ch: ShortArray)
@@ -51,7 +53,7 @@ object Body {
         val ends = List(h[10]) { FloatArray(3) { at(p++) / 50f } }
         fun channels(k: Int, n: Int) = ShortArray(k * n).also { o -> for (c in 0 until k) { var v = 0; for (f in 0 until n) { v = (v + at(p++)).toShort().toInt(); o[f * k + c] = v.toShort() } } }
         val bones = List(BONES) { channels(7, n) }
-        val parts = List(h[11]) { val t = at(p); val s = at(p + 1); val m = at(p + 2); val a = at(p + 3); val b = at(p + 4); p += 5; Part(t, s, m, a, b, channels(if (t != 0) 7 else 6, m)) }
+        val parts = List(h[11]) { val t = at(p); val s = at(p + 1); val m = at(p + 2); val a = at(p + 3); val b = at(p + 4); p += 5; Part(t, s, m, a, b, channels(WIDTH[t], m)) }
         check(p == start(i + 1)) { "hareket $i bozuk" }
         return Motion(n, h[1], h[2], intArrayOf(h[3], h[4]), h[5] / 10f, h[6] / 10f, (h[7] and 0xffff) or (h[12] shl 16), (h[8] and 0xffff) or (h[13] shl 16), h[9] != 0, ends, bones, parts)
     }
@@ -62,20 +64,23 @@ object Shaders {
     const val COMMON = """#version 300 es
 precision highp float;
 uniform mat4 uVP,uGolge;uniform vec3 uGoz;uniform float uKalin;
-out vec3 vP,vN;out vec4 vG;out vec4 vK;
+out vec3 vP,vN;out vec4 vG;out vec4 vK,vC;
 """
     const val BODY_VS = COMMON + """
-layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aB;layout(location=3) in vec4 aW;layout(location=4) in vec4 aK;
+layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aB;layout(location=3) in vec4 aW;layout(location=4) in vec4 aK;layout(location=5) in vec4 aC;
 uniform vec4 uQ[27];uniform vec4 uD[27];
 vec3 don(vec4 q,vec3 v){return v+2.*cross(q.yzw,cross(q.yzw,v)+q.x*v);}
+vec3 kay(vec4 q,vec4 d){return 2.*(q.x*d.yzw-d.x*q.yzw+cross(q.yzw,d.yzw));}
 void main(){
  ivec4 b=ivec4(aB);vec4 q0=uQ[b.x],q=q0*aW.x,d=uD[b.x]*aW.x;
  float s=dot(q0,uQ[b.y])<0.?-aW.y:aW.y;q+=uQ[b.y]*s;d+=uD[b.y]*s;
  s=dot(q0,uQ[b.z])<0.?-aW.z:aW.z;q+=uQ[b.z]*s;d+=uD[b.z]*s;
  s=dot(q0,uQ[b.w])<0.?-aW.w:aW.w;q+=uQ[b.w]*s;d+=uD[b.w]*s;
  float l=length(q);q/=l;d/=l;
- vec3 t=2.*(q.x*d.yzw-d.x*q.yzw+cross(q.yzw,d.yzw));
- vP=don(q,aP*.01)+t;vN=don(q,aN);if(uKalin>0.)vP+=normalize(vN)*uKalin*distance(uGoz,vP);vK=aK;vG=uGolge*vec4(vP,1.);gl_Position=uVP*vec4(vP,1.);
+ vP=don(q,aP*.01)+kay(q,d);
+ float g=0.,k=0.;vec3 y=vec3(0.);
+ for(int i=0;i<4;i++){int j=b[i];if(j==2||j==5||j==16)g+=aW[i];else if(j==6||j==7||j==17||j==18)k+=aW[i];y+=aW[i]*(don(uQ[j],aP*.01)+kay(uQ[j],uD[j]));}
+ vP=mix(vP,y,.9*smoothstep(0.,.14,g*k));vN=don(q,aN);if(uKalin>0.)vP+=normalize(vN)*uKalin*distance(uGoz,vP);vK=aK;vC=aC;vG=uGolge*vec4(vP,1.);gl_Position=uVP*vec4(vP,1.);
 }"""
     const val PART_VS = COMMON + """
 layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;
@@ -84,12 +89,13 @@ vec3 don(vec4 q,vec3 v){return v+2.*cross(q.yzw,cross(q.yzw,v)+q.x*v);}
 void main(){
  if(uTur==0){vec3 y=uB.xyz-uA.xyz;float L=length(y);y=L>1e-3?y/L:vec3(0,1,0);vec3 x=normalize(cross(abs(y.y)<.9?vec3(0,1,0):vec3(1,0,0),y)),z=cross(x,y);
   vec3 n=x*aN.x+y*aN.y+z*aN.z;vP=mix(uA.xyz,uB.xyz,aP.y)+n*mix(uA.w,uB.w,aP.y);vN=n;}
+ else if(uTur==2){vP=don(uR,aP*(uA.xyz-uA.w)+aN*uA.w)+uT;vN=don(uR,aN);}
  else{vP=don(uR,aP*.02)+uT;vN=don(uR,aN);}
- if(uKalin>0.)vP+=normalize(vN)*uKalin*distance(uGoz,vP);vK=vec4(-1,-1,-1,0);vG=uGolge*vec4(vP,1.);gl_Position=uVP*vec4(vP,1.);
+ if(uKalin>0.)vP+=normalize(vN)*uKalin*distance(uGoz,vP);vK=vec4(-1,-1,-1,0);vC=vec4(0);vG=uGolge*vec4(vP,1.);gl_Position=uVP*vec4(vP,1.);
 }"""
     const val LIT_FS = """#version 300 es
 precision highp float;precision highp sampler2DShadow;
-in vec3 vP,vN;in vec4 vG;in vec4 vK;
+in vec3 vP,vN;in vec4 vG;in vec4 vK,vC;
 uniform vec3 uGoz,uIsik,uRenk,uRenkDon,uSol;uniform float uParlak,uKenar,uSaydam,uKoyu;uniform int uGovde,uCizim;uniform vec3 uAna,uCizgi;uniform sampler2DShadow uDerin;
 out vec4 c;
 float golge(vec3 n){vec3 p=vG.xyz/vG.w*.5+.5;if(any(greaterThan(abs(p-.5),vec3(.5))))return 1.;p.z-=.0016+.0035*(1.-max(dot(n,uIsik),0.));float s=0.;vec2 t=1.6/vec2(textureSize(uDerin,0));
@@ -98,10 +104,10 @@ float cizgi(float x){float w=max(fwidth(x),.012);return smoothstep(-w,w,x);}
 float iz(float x,float k){return 1.-smoothstep(k-.6,k+.6,abs(x)/max(fwidth(x),1e-4));}
 /* 2B görünüm. uCizim 2: şişirilmiş gövdenin arka yüzü, dış çizgi olur. 1: düz boya, kas ve şort sınırına ince çizgi, ışığın gelmediği yüze tek ton. */
 vec3 duz(vec3 n,vec3 v){
- if(uCizim==2)return uCizgi;
+ if(uCizim==2)return uGovde==1?uCizgi*(1.-.7*smoothstep(.5,.9,vC.a)):uCizgi;   // bukleler tek tek çevrelenmesin
  vec3 r=uRenk;float l=0.;
  if(uGovde==1){
-  float a=cizgi(vK.x),y=cizgi(vK.y);r=mix(mix(mix(r,uRenkDon,cizgi(vK.z)),uSol,y),uAna,a);
+  float a=cizgi(vK.x),y=cizgi(vK.y);r=mix(mix(mix(mix(r,vC.rgb,smoothstep(.5,.9,vC.a)),uRenkDon,cizgi(vK.z)),uSol,y),uAna,a);
   l=max(iz(vK.z,1.)*(1.-max(a,y)*.6),max(iz(vK.x,.7),iz(vK.y,.7)*(1.-a))*.8);
   r*=1.-uKoyu*.8*smoothstep(.36,.5,-vK.w);
  }
@@ -112,7 +118,7 @@ void main(){
  if(uCizim>0){if(uCizim==2&&gl_FrontFacing)discard;c=vec4(duz(n,v)*uSaydam,uSaydam);return;}
  vec3 r=uRenk;float p=uParlak,kas=0.;
  if(uGovde==1){
-  float don=cizgi(vK.z);r=mix(r,uRenkDon,don);p=mix(p,.06,don);
+  r=mix(r,vC.rgb*vC.rgb,vC.a);float don=cizgi(vK.z);r=mix(r,uRenkDon,don);p=mix(p,.06,don);
   float bel=cizgi(vK.z)*(1.-cizgi(vK.z-.055));r=mix(r,uRenkDon*2.4+.012,bel*.55);
   float y=cizgi(vK.y);r=mix(r,mix(r,uSol,.62),y);
   float a=cizgi(vK.x);kas=a;r=mix(r,uRenkDon*0.+vec3(.62,.020,.018),a);
@@ -164,19 +170,19 @@ class BodyRenderer {
     private class Mesh(val vao: Int, val count: Int)
     private class Look(val skin: FloatArray, val short: FloatArray, val side: FloatArray, val stuff: List<Pair<FloatArray, Float>>, val rim: Float, val shade: Float, val ground: FloatArray, val groundA: Float)
 
-    private val light = Look(rgb(.55f, .445f, .375f), rgb(.012f, .012f, .014f), rgb(.70f, .20f, .16f), listOf(rgb(.16f, .165f, .175f) to .55f, rgb(.028f, .029f, .032f) to .10f, rgb(.075f, .077f, .083f) to .07f, rgb(.05f, .05f, .055f) to .1f, rgb(.55f, .55f, .55f) to 0f), .05f, .34f, rgb(0f, 0f, 0f), 0f)
-    private val night = Look(rgb(.55f, .445f, .375f), rgb(.018f, .018f, .021f), rgb(.70f, .20f, .16f), listOf(rgb(.50f, .51f, .53f) to .55f, rgb(.10f, .103f, .11f) to .10f, rgb(.17f, .175f, .185f) to .07f, rgb(.42f, .42f, .44f) to .1f, rgb(.25f, .25f, .26f) to 0f), .16f, .8f, rgb(.105f, .105f, .112f), 1f)
+    private val light = Look(rgb(.60f, .415f, .31f), rgb(.012f, .012f, .014f), rgb(.70f, .20f, .16f), listOf(rgb(.16f, .165f, .175f) to .55f, rgb(.028f, .029f, .032f) to .10f, rgb(.075f, .077f, .083f) to .07f, rgb(.05f, .05f, .055f) to .1f, rgb(.55f, .55f, .55f) to 0f, rgb(.42f, .43f, .45f) to .22f, rgb(.055f, .057f, .063f) to .3f), .05f, .34f, rgb(0f, 0f, 0f), 0f)
+    private val night = Look(rgb(.60f, .415f, .31f), rgb(.018f, .018f, .021f), rgb(.70f, .20f, .16f), listOf(rgb(.50f, .51f, .53f) to .55f, rgb(.10f, .103f, .11f) to .10f, rgb(.17f, .175f, .185f) to .07f, rgb(.42f, .42f, .44f) to .1f, rgb(.25f, .25f, .26f) to 0f, rgb(.33f, .34f, .36f) to .22f, rgb(.13f, .133f, .14f) to .3f), .16f, .8f, rgb(.105f, .105f, .112f), 1f)
     /** 2B çizimin renkleri, sRGB. */
     private class Ink(val skin: FloatArray, val short: FloatArray, val main: FloatArray, val side: FloatArray, val line: FloatArray, val tone: Float, val stuff: List<FloatArray>, val shade: Float)
-    private val paper = Ink(rgb(1f, 1f, 1f), rgb(.80f, .80f, .785f), rgb(.878f, .251f, .227f), rgb(.965f, .725f, .70f), rgb(.07f, .07f, .07f), .12f, listOf(rgb(.16f, .16f, .16f), rgb(.90f, .90f, .885f), rgb(.90f, .90f, .885f), rgb(.16f, .16f, .16f), rgb(.75f, .75f, .74f)), .13f)
-    private val chalk = Ink(rgb(.17f, .17f, .175f), rgb(.31f, .31f, .32f), rgb(.878f, .251f, .227f), rgb(.47f, .18f, .165f), rgb(.93f, .93f, .92f), .36f, listOf(rgb(.86f, .86f, .85f), rgb(.21f, .21f, .22f), rgb(.21f, .21f, .22f), rgb(.86f, .86f, .85f), rgb(.40f, .40f, .40f)), .55f)
+    private val paper = Ink(rgb(1f, 1f, 1f), rgb(.80f, .80f, .785f), rgb(.878f, .251f, .227f), rgb(.965f, .725f, .70f), rgb(.07f, .07f, .07f), .12f, listOf(rgb(.16f, .16f, .16f), rgb(.90f, .90f, .885f), rgb(.90f, .90f, .885f), rgb(.16f, .16f, .16f), rgb(.75f, .75f, .74f), rgb(.96f, .96f, .95f), rgb(.80f, .80f, .785f)), .13f)
+    private val chalk = Ink(rgb(.17f, .17f, .175f), rgb(.31f, .31f, .32f), rgb(.878f, .251f, .227f), rgb(.47f, .18f, .165f), rgb(.93f, .93f, .92f), .36f, listOf(rgb(.86f, .86f, .85f), rgb(.21f, .21f, .22f), rgb(.21f, .21f, .22f), rgb(.86f, .86f, .85f), rgb(.40f, .40f, .40f), rgb(.13f, .13f, .135f), rgb(.31f, .31f, .32f)), .55f)
     private fun rgb(r: Float, g: Float, b: Float) = floatArrayOf(r, g, b)
 
     private val body = Program(Shaders.BODY_VS, Shaders.LIT_FS); private val part = Program(Shaders.PART_VS, Shaders.LIT_FS)
     private val bodyD = Program(Shaders.BODY_VS, Shaders.DEPTH_FS); private val partD = Program(Shaders.PART_VS, Shaders.DEPTH_FS); private val ground = Program(Shaders.FLOOR_VS, Shaders.FLOOR_FS)
     private val skin = Body.skin
     private val posB: Int; private val norB: Int; private val musB: Int
-    private val skinVao: Int; private val shapes: List<Mesh>; private val rod: Mesh; private val quad: Int
+    private val skinVao: Int; private val shapes: List<Mesh>; private val rod: Mesh; private val block: Mesh; private val quad: Int
     private val depthTex: Int; private val depthFbo: Int
     private var now = -1; private lateinit var m: Body.Motion
     private val rot = FloatArray(Body.BONES * 4); private val dual = FloatArray(Body.BONES * 4)
@@ -198,13 +204,19 @@ class BodyRenderer {
         skinVao = vao()
         posB = vbo(A, skin.n * 8, null); attr(0, 3, G.GL_SHORT, false, 8); norB = vbo(A, skin.n * 4, null); attr(1, 3, G.GL_BYTE, true, 4)
         vbo(A, skin.bone.size, buf(skin.bone)); attr(2, 4, G.GL_UNSIGNED_BYTE, false, 4); vbo(A, skin.weight.size, buf(skin.weight)); attr(3, 4, G.GL_UNSIGNED_BYTE, true, 4)
-        musB = vbo(A, skin.n * 4, null); attr(4, 4, G.GL_BYTE, true, 4); vbo(E, skin.tri.size * 2, buf(skin.tri))
+        musB = vbo(A, skin.n * 4, null); attr(4, 4, G.GL_BYTE, true, 4); vbo(A, skin.color.size, buf(skin.color)); attr(5, 4, G.GL_UNSIGNED_BYTE, true, 4); vbo(E, skin.tri.size * 2, buf(skin.tri))
         shapes = Body.shapes.map { s -> val v = vao(); val p = pad(s.pos); vbo(A, p.size * 2, buf(p)); attr(0, 3, G.GL_SHORT, false, 8); val n = pad(s.nor); vbo(A, n.size, buf(n)); attr(1, 3, G.GL_BYTE, true, 4); vbo(E, s.tri.size * 2, buf(s.tri)); Mesh(v, s.tri.size) }
         // Uçları yuvarlak çubuk: bar, kablo, lastik ve demirler.
         val k = 20; val h = 6; val p = ArrayList<Float>(); val t = ArrayList<Short>()
         for (y in 0..1) for (i in 0..h) for (j in 0 until k) { val a = (if (y == 1) i / h.toFloat() else i / h.toFloat() - 1) * PI.toFloat() / 2; val b = j / k.toFloat() * 2 * PI.toFloat(); p += listOf(0f, y.toFloat(), 0f, cos(a) * cos(b), sin(a), cos(a) * sin(b)) }
         for (i in 0 until 2 * h + 1) for (j in 0 until k) { val a = i * k + j; val b = i * k + (j + 1) % k; for (q in intArrayOf(a, a + k, b, b, a + k, b + k)) t += q.toShort() }
         val rv = vao(); vbo(A, p.size * 4, buf(p.toFloatArray())); attr(0, 3, G.GL_FLOAT, false, 24); attr(1, 3, G.GL_FLOAT, false, 24, 12); vbo(E, t.size * 2, buf(t.toShortArray())); rod = Mesh(rv, t.size)
+        // Köşeleri yuvarlak kutu: köşe işareti ve normal; ölçüsü çizilirken verilir.
+        val kk = 3; val cols = 4 * (kk + 1); val bp = ArrayList<Float>(); val bt = ArrayList<Short>()
+        for (i in 0 until 2 * (kk + 1)) for (j in 0 until cols) { val q = j / (kk + 1); val a = (if (i > kk) i - kk - 1 else i - kk) / kk.toFloat() * PI.toFloat() / 2; val b = (q + j % (kk + 1) / kk.toFloat()) * PI.toFloat() / 2; bp += listOf(if (q == 0 || q == 3) 1f else -1f, if (i > kk) 1f else -1f, if (q < 2) 1f else -1f, cos(a) * cos(b), sin(a), cos(a) * sin(b)) }
+        for (i in 0 until 2 * kk + 1) for (j in 0 until cols) { val a = i * cols + j; val b = i * cols + (j + 1) % cols; for (q in intArrayOf(a, a + cols, b, b, a + cols, b + cols)) bt += q.toShort() }
+        for (o in intArrayOf(0, (2 * kk + 1) * cols)) for (q in if (o > 0) intArrayOf(0, 2, 1, 0, 3, 2) else intArrayOf(0, 1, 2, 0, 2, 3)) bt += (o + q * (kk + 1)).toShort()
+        val bv = vao(); vbo(A, bp.size * 4, buf(bp.toFloatArray())); attr(0, 3, G.GL_FLOAT, false, 24); attr(1, 3, G.GL_FLOAT, false, 24, 12); vbo(E, bt.size * 2, buf(bt.toShortArray())); block = Mesh(bv, bt.size)
         quad = vao(); vbo(A, 32, buf(floatArrayOf(-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f))); attr(0, 2, G.GL_FLOAT, false, 0); G.glBindVertexArray(0)
         depthTex = one(G::glGenTextures); G.glBindTexture(G.GL_TEXTURE_2D, depthTex); G.glTexStorage2D(G.GL_TEXTURE_2D, 1, G.GL_DEPTH_COMPONENT24, MAP, MAP)
         for ((a, v) in listOf(G.GL_TEXTURE_MIN_FILTER to G.GL_LINEAR, G.GL_TEXTURE_MAG_FILTER to G.GL_LINEAR, G.GL_TEXTURE_WRAP_S to G.GL_CLAMP_TO_EDGE, G.GL_TEXTURE_WRAP_T to G.GL_CLAMP_TO_EDGE, G.GL_TEXTURE_COMPARE_MODE to G.GL_COMPARE_REF_TO_TEXTURE, G.GL_TEXTURE_COMPARE_FUNC to G.GL_LEQUAL)) G.glTexParameteri(G.GL_TEXTURE_2D, a, v)
@@ -273,11 +285,11 @@ class BodyRenderer {
             for (c in 0..3) rot[o + c] = a[c]
             dual[o] = -.5f * (tx * x + ty * y + tz * z); dual[o + 1] = .5f * (tx * v + ty * z - tz * y); dual[o + 2] = .5f * (ty * v + tz * x - tx * z); dual[o + 3] = .5f * (tz * v + tx * y - ty * x)
         }
-        val parts = m.parts.map { p -> p to sample(p.ch, if (p.type != 0) 7 else 6, p.n, s.t).also { if (p.type != 0) unit(it) } }
+        val parts = m.parts.map { p -> p to sample(p.ch, Body.WIDTH[p.type], p.n, s.t).also { if (p.type != 0) unit(it) } }
 
         G.glEnable(G.GL_DEPTH_TEST); G.glDisable(G.GL_BLEND); G.glDisable(G.GL_CULL_FACE)
         G.glBindFramebuffer(G.GL_FRAMEBUFFER, depthFbo); G.glViewport(0, 0, MAP, MAP); G.glClear(G.GL_DEPTH_BUFFER_BIT); G.glEnable(G.GL_POLYGON_OFFSET_FILL); G.glPolygonOffset(1.5f, 2f)
-        G.glUseProgram(bodyD.id); bodyD.m("uVP", sunVp); drawSkin(bodyD); G.glUseProgram(partD.id); partD.m("uVP", sunVp); for ((p, a) in parts) if (p.stuff < 4) drawPart(partD, p, a); G.glDisable(G.GL_POLYGON_OFFSET_FILL)
+        G.glUseProgram(bodyD.id); bodyD.m("uVP", sunVp); drawSkin(bodyD); G.glUseProgram(partD.id); partD.m("uVP", sunVp); for ((p, a) in parts) if (p.stuff != 4) drawPart(partD, p, a); G.glDisable(G.GL_POLYGON_OFFSET_FILL)
         G.glBindFramebuffer(G.GL_FRAMEBUFFER, 0); G.glViewport(0, 0, w, h); G.glClearColor(0f, 0f, 0f, 0f); G.glClear(G.GL_COLOR_BUFFER_BIT or G.GL_DEPTH_BUFFER_BIT); G.glActiveTexture(G.GL_TEXTURE0); G.glBindTexture(G.GL_TEXTURE_2D, depthTex)
         if (m.floor) {
             G.glEnable(G.GL_BLEND); G.glBlendFunc(G.GL_ONE, G.GL_ONE_MINUS_SRC_ALPHA); G.glDepthMask(false); G.glUseProgram(ground.id); ground.m("uVP", vp); ground.m("uGolge", sunVp)
@@ -291,8 +303,8 @@ class BodyRenderer {
         common(body); body.v3("uRenk", ink?.skin ?: r.skin); body.v3("uRenkDon", ink?.short ?: r.short); body.v3("uSol", ink?.side ?: r.side); body.f("uParlak", .13f); body.i("uGovde", 1); if (ink != null) body.v3("uAna", ink.main); drawSkin(body)
         if (ink != null) outline(body) { drawSkin(body) }
         common(part); part.i("uGovde", 0)
-        for ((p, a) in parts) if (p.stuff < 4) { val (c, shine) = r.stuff[p.stuff]; part.v3("uRenk", ink?.stuff?.get(p.stuff) ?: c); part.f("uParlak", shine); drawPart(part, p, a) }
-        if (ink != null) outline(part) { for ((p, a) in parts) if (p.stuff == 1 || p.stuff == 2) drawPart(part, p, a) }
+        for ((p, a) in parts) if (p.stuff != 4) { val (c, shine) = r.stuff[p.stuff]; part.v3("uRenk", ink?.stuff?.get(p.stuff) ?: c); part.f("uParlak", shine); drawPart(part, p, a) }
+        if (ink != null) outline(part) { for ((p, a) in parts) if (p.stuff in 1..2 || p.stuff > 4) drawPart(part, p, a) }
         if (parts.any { it.first.stuff == 4 }) { // duvar: arkası görünsün
             G.glEnable(G.GL_BLEND); G.glBlendFunc(G.GL_ONE, G.GL_ONE_MINUS_SRC_ALPHA); G.glEnable(G.GL_CULL_FACE); part.v3("uRenk", ink?.stuff?.get(4) ?: r.stuff[4].first); part.f("uParlak", 0f); part.f("uSaydam", .22f)
             for ((p, a) in parts) if (p.stuff == 4) drawPart(part, p, a); G.glDisable(G.GL_CULL_FACE); G.glDisable(G.GL_BLEND)
@@ -302,7 +314,7 @@ class BodyRenderer {
     private fun drawSkin(p: Program) { G.glUniform4fv(p["uQ"], Body.BONES, rot, 0); G.glUniform4fv(p["uD"], Body.BONES, dual, 0); G.glBindVertexArray(skinVao); G.glDrawElements(G.GL_TRIANGLES, skin.t * 3, G.GL_UNSIGNED_SHORT, 0) }
     private fun drawPart(p: Program, q: Body.Part, a: FloatArray) {
         p.i("uTur", q.type)
-        val mesh = if (q.type != 0) { G.glUniform4f(p["uR"], a[0], a[1], a[2], a[3]); G.glUniform3f(p["uT"], a[4] / 50, a[5] / 50, a[6] / 50); shapes[q.a] }
+        val mesh = if (q.type != 0) { G.glUniform4f(p["uR"], a[0], a[1], a[2], a[3]); G.glUniform3f(p["uT"], a[4] / 50, a[5] / 50, a[6] / 50); if (q.type > 1) block.also { G.glUniform4f(p["uA"], a[7] / 50, a[8] / 50, a[9] / 50, q.a / 50f) } else shapes[q.a] }
         else { G.glUniform4f(p["uA"], a[0] / 50, a[1] / 50, a[2] / 50, q.a / 50f); G.glUniform4f(p["uB"], a[3] / 50, a[4] / 50, a[5] / 50, q.b / 50f); rod }
         G.glBindVertexArray(mesh.vao); G.glDrawElements(G.GL_TRIANGLES, mesh.count, G.GL_UNSIGNED_SHORT, 0)
     }

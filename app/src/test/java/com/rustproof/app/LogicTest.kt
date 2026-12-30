@@ -9,7 +9,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [36], qualifiers = "tr-rTR")
 class LogicTest {
     private val mon = "2026-12-21"
     private val w = Workout("A", PlateColor.RED, listOf(Exercise("Bench press", 3, 8, 60.0), Exercise("Dips", 2, 10, 0.0)))

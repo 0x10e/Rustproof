@@ -12,9 +12,9 @@ def bir(x):
     global I
     I=I or poz.Iskelet(yaz.onbellek());a,(Q,*_r),_k=onb.cozum(I,x);mx=(0,'',0);n=len(Q)
     if n<2:return mx,x['ad']
-    K={k:(yaz.ayni(np.array([poz.quat(Q[i][c][0]) for i in range(n)])),np.array([Q[i][c][1] for i in range(n)])) for c,k in enumerate(G.KEM)}
+    DN=G.donek(I.J);K={k:(yaz.ayni(np.array([poz.quat(Q[i][c][0]) for i in range(n)])),np.array([Q[i][c][0]@DN[c]+Q[i][c][1] for i in range(n)]),DN[c]) for c,k in enumerate(G.KEM)}
     for a_,b,j in CIFT:
-        p=I.J[j];f=lambda k,i,u:(lambda q,t:don(q/np.linalg.norm(q))@p+t)(K[k][0][i]*(1-u)+K[k][0][i+1]*u,K[k][1][i]*(1-u)+K[k][1][i+1]*u)
+        p=I.J[j];f=lambda k,i,u:(lambda q,t:don(q/np.linalg.norm(q))@(p-K[k][2])+t)(K[k][0][i]*(1-u)+K[k][0][i+1]*u,K[k][1][i]*(1-u)+K[k][1][i+1]*u)
         for i in range(n-1):
             d=np.linalg.norm(f(a_,i,.5)-f(b,i,.5))-max(np.linalg.norm(f(a_,i,u)-f(b,i,u)) for u in(0,1))
             if d>mx[0]:mx=(round(float(d),1),a_+'-'+b,round((i+.5)/(n-1),2))

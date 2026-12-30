@@ -85,13 +85,13 @@ fun Header(title: String, sub: String? = null, onSettings: (() -> Unit)? = null)
         if (sub != null) Text(sub, style = Type.meta, color = pal.muted)
         Text(title, style = Type.title)
     }
-    if (onSettings != null) IconBtn(Icons.settings, "Ayarlar", Modifier.offset(x = 12.dp), onClick = onSettings)
+    if (onSettings != null) IconBtn(Icons.settings, tx("Ayarlar"), Modifier.offset(x = 12.dp), onClick = onSettings)
 }
 
 /** Üstüne açılan sayfaların çubuğu. */
 @Composable
 fun PageBar(title: String, onBack: () -> Unit, action: @Composable () -> Unit = {}) = Row(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-    IconBtn(Icons.back, "Geri", onClick = onBack)
+    IconBtn(Icons.back, tx("Geri"), onClick = onBack)
     Text(title, Modifier.weight(1f).padding(horizontal = 4.dp), style = Type.head, maxLines = 1, overflow = TextOverflow.Ellipsis)
     action()
 }
@@ -173,7 +173,7 @@ fun Sheet(onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) = Mo
 /** Sayı girişi: kilo, tekrar, set, süre. Hepsi aynı ekran. */
 @Composable
 fun NumberSheet(title: String, value: Double?, unit: String, decimals: Boolean, max: Double = 999.0, min: Double = 0.0, bar: Boolean = false, onClose: () -> Unit, onDone: (Double) -> Unit) {
-    var t by remember { val s = value?.let { num(it).replace(".", "") } ?: ""; mutableStateOf(TextFieldValue(s, TextRange(0, s.length))) }
+    var t by remember { val s = value?.let { num(it).replace(if (Lang.en) "," else ".", "") } ?: ""; mutableStateOf(TextFieldValue(s, TextRange(0, s.length))) }
     val v = t.text.replace(',', '.').toDoubleOrNull()?.takeIf { it in min..max }
     val focus = remember { FocusRequester() }
     fun save() { if (v != null) { onDone(v); onClose() } }
@@ -189,10 +189,10 @@ fun NumberSheet(title: String, value: Double?, unit: String, decimals: Boolean, 
             val side = platesPerSide(v)
             if (side != null) {
                 if (side.isNotEmpty()) BarSide(side)
-                Text(if (side.isEmpty()) "Boş bar, 20 kg." else "Her yana ${side.joinToString(" + ") { num(it) }} kg tak.", Modifier.padding(top = 8.dp, bottom = 16.dp), style = Type.meta, color = pal.muted)
+                Text(if (side.isEmpty()) tx("Boş bar, 20 kg.") else tx("Her yana {0} kg tak.", side.joinToString(" + ") { num(it) }), Modifier.padding(top = 8.dp, bottom = 16.dp), style = Type.meta, color = pal.muted)
             }
         }
-        Btn("Tamam", ::save, Modifier.fillMaxWidth(), enabled = v != null)
+        Btn(tx("Tamam"), ::save, Modifier.fillMaxWidth(), enabled = v != null)
     }
     LaunchedEffect(Unit) { delay(120); runCatching { focus.requestFocus() } }
 }
@@ -218,6 +218,6 @@ fun TimeSheet(title: String, value: String, onClose: () -> Unit, onDone: (String
         Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), Alignment.Center) {
             TimePicker(st)
         }
-        Btn("Kaydet", { onDone("%02d:%02d".format(java.util.Locale.ROOT, st.hour, st.minute)); onClose() }, Modifier.fillMaxWidth())
+        Btn(tx("Kaydet"), { onDone("%02d:%02d".format(java.util.Locale.ROOT, st.hour, st.minute)); onClose() }, Modifier.fillMaxWidth())
     }
 }

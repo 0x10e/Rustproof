@@ -21,12 +21,11 @@ def govde_yaz(m):
     el=np.where(np.maximum(np.abs(m['H']['gevsek']-P).max(1),np.abs(m['H']['duz']-P).max(1))>.004)[0]
     # normali değişen komşular da ele dahil
     y=np.zeros(n,bool);y[el]=1;t=y[T].any(1);y[T[t].ravel()]=1;el=np.where(y)[0]
-    n8=lambda a:np.round(a*127).astype('i1').tobytes();b=np.array([n,len(T),len(G.KASLAR)+1,len(el),len(G.KEM)],'<i4').tobytes()
+    n8=lambda a:np.round(a*127).astype('i1').tobytes();b=np.array([n,len(T),len(G.KASLAR)+1,len(el),len(G.KEM)],'<i4').tobytes()+i16(G.donek(m['J'])*100).tobytes()
     b+=i16(P*100).tobytes()
     for a in('gevsek','duz'):b+=i16(m['H'][a][el]*100).tobytes()
     b+=el.astype('<u2').tobytes()+T.astype('<u2').tobytes()+ix.astype('u1').tobytes()+w8.astype('u1').tobytes()+np.clip(np.round(m['S']*20),-127,127).astype('i1').tobytes()+n8(N)
     for a in('gevsek','duz'):b+=n8(G.normal(m['H'][a],T)[el])
-    b+=m['R'].tobytes()
     return b
 def sekil_yaz(S):
     b=np.array([len(S)],'<i4').tobytes()
@@ -68,8 +67,9 @@ def bir(x):
     pts=np.array(pts);d=poz.YON;uc=pts[np.unique([np.argmax(pts@v) for v in d])]
     H=[n,tip,a.sure or 0,el['L'],el['R'],a.yaw*10,a.pitch*10,alt(boya[0]),alt(boya[2]),int(zem),len(uc),len(E),boya[0]>>16,boya[2]>>16,alt(boya[1]),alt(boya[3]),boya[1]>>16,boya[3]>>16]
     o=[i16(H),i16(uc*50).ravel()]
+    DN=G.donek(ISK.J)
     for k in range(len(G.KEM)):
-        q=ayni(np.array([poz.quat(Q[i][k][0]) for i in range(n)]));t=np.array([Q[i][k][1] for i in range(n)]);o.append(fark(np.concatenate([q*32767,t*50],1).T))
+        q=ayni(np.array([poz.quat(Q[i][k][0]) for i in range(n)]));t=np.array([Q[i][k][0]@DN[k]+Q[i][k][1] for i in range(n)]);o.append(fark(np.concatenate([q*32767,t*50],1).T))
     pr=[]
     for t in E:
         if t[0]==0:

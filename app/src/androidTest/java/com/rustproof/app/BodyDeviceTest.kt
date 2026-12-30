@@ -40,8 +40,6 @@ class BodyDeviceTest {
         drag(0f, -v.height * .3f); assertEquals("dikey kaydırma döndürmez", s2.yaw to s2.pitch, v.shot!!.let { it.yaw to it.pitch })
         for ((m, n) in listOf("Tek kol dambıl row" to "tek-yan-sol", "Midye" to "tek-yan-sag")) { ui { Nav.back() }; SystemClock.sleep(700); ui { Nav.open(Page.Info(Library.indexOf(m))) }; view(); shoot(n) }
         ui { Store.update { it.copy(settings = it.settings.copy(theme = ThemeMode.DARK)) } }; ui { Nav.back() }; SystemClock.sleep(700); ui { Nav.open(Page.Info(Library.indexOf("Barfiks"))) }; view(); shoot("barfiks")
-        ui { Store.update { it.copy(settings = it.settings.copy(figure = FigureMode.DRAWING)) } }; SystemClock.sleep(1500); shoot("barfiks-2b"); run { val c = view(); assertTrue(c.shot!!.line); val y = c.shot!!.yaw; drag(c.width * .4f, 0f); assertTrue("2B de döner", c.shot!!.yaw < y - 30); shoot("barfiks-2b-donuk") }
-        ui { Store.update { it.copy(settings = it.settings.copy(figure = FigureMode.BODY)) } }
         // Bütün hareketler tek tek çizilir; hiçbiri boş kalmaz, GL hatası vermez.
         val w = view(); val rule = SystemClock.uptimeMillis(); val empty = ArrayList<String>()
         for (i in Library.all.indices step 7) { val h = Body.head(i); ui { Nav.stack[Nav.stack.lastIndex] = Page.Info(i) }; var ok = false

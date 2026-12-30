@@ -17,10 +17,14 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
 import java.util.concurrent.TimeUnit
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], qualifiers = "xhdpi")
+@Config(sdk = [36], qualifiers = "tr-rTR-xhdpi")
 class OpeningTest {
     private val ctx: Application get() = RuntimeEnvironment.getApplication()
 
@@ -64,5 +68,25 @@ class OpeningTest {
             val whole = Regex("AnimationDuration\">(\\d+)<").find(File("src/main/res/$f/styles.xml").readText())!!.groupValues[1].toInt()
             assertTrue("$f: $end / $whole", end in 600..whole && whole <= 1000)
         }
+    }
+}
+
+/** Açılışın sonu: logo Bugün'deki plakaya iner ve onun yerini alarak kaybolur. */
+class OpeningPlateTest : UiBase() {
+    private var kalkti = false
+    /** Sistemin 288 dp'lik logosu ekranın ortasındayken başlatır. */
+    private fun baslat() { rule.mainClock.autoAdvance = false; rule.runOnUiThread { Opening.start(Rect(Offset(123f, 603f), Size(576f, 576f)), { kalkti = true }) }; rule.waitForIdle() }
+    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+    private fun kareler(ad: String) = repeat(8) { captureScreenRoboImage("../.shots/$ad-$it.png"); rule.mainClock.advanceTimeBy(128) }
+
+    @Test fun plakayaIner() {
+        for (tema in listOf(ThemeMode.LIGHT, ThemeMode.DARK)) {
+            sample(tema); val s = Opening.spot!!; assertTrue("plaka ekranda: ${s.at}", s.at.x in 380f..442f && s.at.y in 300f..1500f && s.r in 180f..220f)
+            assertEquals(1f, Opening.plate); kalkti = false; baslat(); rule.mainClock.advanceTimeByFrame(); assertEquals("logo gelene kadar plaka yok", 0f, Opening.plate)
+            kareler("acilis-$tema"); assertTrue("sistemin perdesi kalkar", kalkti); assertNull("iz kalmaz", Opening.icon); assertEquals(1f, Opening.plate); rule.mainClock.autoAdvance = true
+        }
+    }
+    @Test fun plakaYoksaYerindeSilinir() {
+        sample(ThemeMode.LIGHT); tap("Program"); assertNull(Opening.spot); baslat(); rule.mainClock.advanceTimeBy(500); assertTrue(kalkti); assertNull(Opening.icon)
     }
 }

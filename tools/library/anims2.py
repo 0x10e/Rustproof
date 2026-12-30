@@ -160,7 +160,7 @@ def tekcalf():
     def K(t):f,q=topuk(t,13.5);return dict(hip=(0,f[1]+82,4),foot=[(*f,6),(f[0]-22,f[1]+20,-7)],toe=[q,70])
     H=solve(M(K(.5),arm=[(30,10,70,10),(4,10,8,6)]))['haL']
     def G(_,t):k=K(t);return M(k,hand=[H,solve(M(k,arm=(4,10,8,6)))['haR']],elbow=[(0,-1,.4),(-1,0,.2)])
-    o=Anim([G(0,0),G(0,1)],[box([(6+i,j,s*18) for i in(0,20) for j in(1,5) for s in(1,-1)],r=1.5,z=-1200),floor(),direk(H[0],H[2])],yaw=42);o.bag=G;return o
+    o=Anim([G(0,0),G(0,1)],[box([(6+i,j,s*18) for i in(4.4,20) for j in(1,5) for s in(1,-1)],r=1.5,z=-1200),floor(),direk(H[0],H[2])],yaw=42);o.bag=G;return o
 def smiththrust():
     a=thrust('bar');X=3;a.keys[0]['hip']=(5,20);a.keys[1]['hip']=(2,47)
     for k in a.keys:k['hand']=(X,k['hand'][1]+2.5*(47-k['hip'][1])/27,k['hand'][2])
@@ -301,7 +301,7 @@ def rulo_(ad):
         return Anim([K(-7),K(13)],[ru(lambda t:-22+10*t),floor(-85,65)],yaw=34)
     if ad=='onbacak':
         def K(u):   # ön kollar yerde sabit, omuz dirseğin çevresinde ileri geri gider
-            g=dict(hip=(u-4,29),head=-14,foot=(u-87,19,8),toe=80,knee=(0,-1,0))
+            g=dict(hip=(u-4,31.4),head=-14,foot=(u-87,20.5,8),toe=80,knee=(0,-1,0))
             g=omuzy(g,30.6,50,110)
             return M(g,hand=(74,5,15),duz=1,elbow=(-1,-1,.1))
         return Anim([K(0),K(14)],[ru(lambda t:-28+7*t),floor(-110,75)],yaw=30)

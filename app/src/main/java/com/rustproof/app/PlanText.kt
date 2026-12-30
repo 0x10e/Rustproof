@@ -13,7 +13,7 @@ object PlanText {
         .map { (p, d) -> Regex("^(?:$p)(?![a-z0-9])(?:\\s+gunu\\b)?") to d }
     private val SHORT = mapOf("sal" to 2, "car" to 3, "cars" to 3, "per" to 4, "pers" to 4, "cum" to 5, "paz" to 7)
     private val COUNT = Regex("^(?:(\\d{1,2})\\s*[.)]?\\s*(?:gun|day|antrenman)(?![a-z])|(?:gun|day|antrenman|workout)\\s*(?:\\d{1,2}|[a-f])(?![a-z0-9]))")
-    private val GROUPS = ("gogus sirt bacak omuz kol ust alt vucut itis cekis push pull leg legs upper lower full body tum chest back shoulder shoulders arm arms biceps bicep triceps tricep karin abs core kalca kanat trapez on baldir " +
+    private val GROUPS = ("gogus sirt bacak omuz kol ust alt vucut itis cekis push pull leg legs upper lower full body tum chest back shoulder shoulders arm arms biceps bicep triceps tricep karin abs core glutes quads hamstrings calves kalca kanat trapez on baldir " +
         "ve and gun gunu day antrenmani antrenman workout a b c d guc hipertrofi hacim").split(' ').toSet()
     private val REST = Regex("^(?:dinlen\\w*|off|rest|tatil|bos|mola)(?![a-z]).*")
 
@@ -168,13 +168,13 @@ object PlanText {
             if (REST.matches(Library.fold(l))) continue
             piecesOf(l).forEach { if (!add(it)) skipped += it }
         }
-        val some = days.filter { it.ex.isNotEmpty() }; val full = some.take(7); if (some.size > 7) skipped += "${some.size - 7} gün (haftada en çok 7)"
+        val some = days.filter { it.ex.isNotEmpty() }; val full = some.take(7); if (some.size > 7) skipped += tx("{0} gün (haftada en çok 7)", some.size - 7)
         return Result(full.mapIndexed { i, d -> if (d.name.isEmpty()) Day(name(d.ex) ?: "Antrenman ${'A' + i}", d.weekday, d.ex) else d }, notes, skipped)
     }
 
     /** Başlığı olmayan güne, en çok çalışan iki kasın adını verir. */
     fun name(ex: List<Exercise>): String? {
-        val c = LinkedHashMap<String, Int>(); for (e in ex) Library.find(e.name)?.let { c.merge(Library.muscles[it.k] ?: it.k, e.sets, Int::plus) }
+        val c = LinkedHashMap<String, Int>(); for (e in ex) Library.find(e.name)?.let { c.merge(Library.names[it.k] ?: it.k, e.sets, Int::plus) }
         val top = c.entries.sortedByDescending { it.value }.take(2)
         return when { top.isEmpty() -> null; c.size >= 5 -> "Tüm vücut"; else -> top.joinToString(" + ") { it.key } }
     }
@@ -185,17 +185,17 @@ object PlanText {
         val taken = HashSet<Int>(); val moved = ArrayList<String>(); val program = LinkedHashMap<Int, Workout>()
         r.days.forEachIndexed { i, d ->
             val w = d.weekday?.takeIf { taken.add(it) } ?: free.firstOrNull { taken.add(it) } ?: return@forEachIndexed
-            if (d.weekday != null && w != d.weekday) moved += "${dayName(d.weekday)} iki kez yazılmış, ikincisi ${dayName(w)} gününe kondu."
+            if (d.weekday != null && w != d.weekday) moved += tx("{0} iki kez yazılmış, ikincisi {1} gününe kondu.", dayName(d.weekday), dayName(w))
             program[w] = Workout(d.name, PlateColor.entries[i % PlateColor.entries.size], d.ex)
         }
         val n = r.days.sumOf { it.ex.size }
         val why = buildList {
-            add("${program.size} gün, $n hareket okundu.")
-            val odd = r.notes.values.count { it.isEmpty() }; if (odd > 0) add("$odd hareket kütüphanede yok, yazdığın adla eklendi.")
+            add(tx("{0} gün, {1} hareket okundu.", program.size, n))
+            missing(r.notes)?.let { add(it) }
             addAll(moved)
-            if (r.skipped.isNotEmpty()) add("Okunamayan: " + r.skipped.take(4).joinToString(", ") { it.take(30) } + if (r.skipped.size > 4) " ve ${r.skipped.size - 4} satır daha." else ".")
+            if (r.skipped.isNotEmpty()) add(tx("Okunamayan: ") + r.skipped.take(4).joinToString(", ") { it.take(30) } + if (r.skipped.size > 4) tx(" ve {0} satır daha.", r.skipped.size - 4) else ".")
         }
-        return Draft("Senin programın", why, program.toSortedMap(), r.notes, written = true)
+        return Draft(tx("Senin programın"), why, program.toSortedMap(), r.notes, written = true)
     }
 
     // ---- "4 gün üst alt, evde dambılım var" ----
@@ -205,19 +205,19 @@ object PlanText {
         var hit = false; fun <T> on(v: T): T { hit = true; return v }
         val split = when {
             has("arnold") -> on("arnold"); has("\\bust\\b.{0,20}\\balt\\b|upper.{0,12}lower") -> on("ustalt")
-            has("itis|cekis|\\bppl\\b|push.{0,8}pull") -> on("icb"); has("tum vucut|full ?body|butun vucut") -> on("tum"); has("bolgesel|bro ?split|her gun (?:bir|tek|ayri) kas") -> on("bolge"); else -> null
+            has("itis|cekis|\\bppl\\b|push.{0,8}pull") -> on("icb"); has("tum vucut|full[ -]?body|butun vucut") -> on("tum"); has("bolgesel|bro ?split|body ?part|her gun (?:bir|tek|ayri) kas") -> on("bolge"); else -> null
         }
         var p = base
         val named = WEEK.filter { it.second in 1..7 }.filter { (r, _) -> Regex("(?<![a-z])" + r.pattern.drop(1)).containsMatchIn(f) }.map { it.second }.toSet()
-        val count = Regex("([1-7]|bir|iki|uc|dort|bes|alti)\\s*(?:gun|day)").find(f)?.groupValues?.get(1)?.let { it.toIntOrNull() ?: (listOf("bir", "iki", "uc", "dort", "bes", "alti").indexOf(it) + 1) }
+        val count = Regex("([1-7]|bir|iki|uc|dort|bes|alti|one|two|three|four|five|six)[\\s-]*(?:gun|day)").find(f)?.groupValues?.get(1)?.let { it.toIntOrNull() ?: (listOf("bir", "iki", "uc", "dort", "bes", "alti", "one", "two", "three", "four", "five", "six").indexOf(it) % 6 + 1) }
         if (named.isNotEmpty()) p = on(p.copy(days = named.take(6).toSet())) else if (count != null) p = on(p.copy(days = Builder.spread(count.coerceAtMost(6)).toSet()))
         else if (split != null) Builder.split(split).counts.let { c -> if (p.days.size !in c) p = p.copy(days = Builder.spread(c.last { it <= 5 }).toSet()) }
-        when { has("yag yak|zayifla|kilo ver|\\bform|definasyon|yag oran") -> p = on(p.copy(goal = Goal.FIT)); has("\\bguc|kuvvet|strength|powerlift") -> p = on(p.copy(goal = Goal.STRENGTH)); has("\\bkas\\b|\\bkasl|hacim|buyu|kilo al|hipertrofi") -> p = on(p.copy(goal = Goal.MUSCLE)) }
-        when { has("aletsiz|ekipmansiz|vucut agirligi|alet yok|kalistenik|calisthenics") -> p = on(p.copy(gear = Gear.BODY)); has("dambil|dumbbell|dumbell") -> p = on(p.copy(gear = Gear.DUMBBELL)); has("salon|gym") -> p = on(p.copy(gear = Gear.GYM)); has("\\bevde\\b") -> p = on(p.copy(gear = Gear.BODY)) }
-        when { has("yeni basl|baslangic|ilk kez|hic yapmad|beginner|acemi") -> p = on(p.copy(level = Level.NEW)); has("ileri seviye|ileri duzey|advanced|yillardir") -> p = on(p.copy(level = Level.PRO)); has("orta seviye|orta duzey|intermediate|1 yil|bir yil") -> p = on(p.copy(level = Level.MID)) }
+        when { has("yag yak|zayifla|kilo ver|\\bform|definasyon|yag oran|fat loss|(?:lose|burn).{0,8}(?:fat|weight)|\\blean|cutting") -> p = on(p.copy(goal = Goal.FIT)); has("\\bguc|kuvvet|strength|powerlift") -> p = on(p.copy(goal = Goal.STRENGTH)); has("\\bkas\\b|\\bkasl|hacim|buyu|kilo al|hipertrofi|muscle|hypertrophy|bulk") -> p = on(p.copy(goal = Goal.MUSCLE)) }
+        when { has("aletsiz|ekipmansiz|vucut agirligi|alet yok|kalistenik|calisthenics|body ?weight|no equipment|without equipment|no gym") -> p = on(p.copy(gear = Gear.BODY)); has("dambil|dumbbell|dumbell") -> p = on(p.copy(gear = Gear.DUMBBELL)); has("salon|gym") -> p = on(p.copy(gear = Gear.GYM)); has("\\bevde\\b|at home") -> p = on(p.copy(gear = Gear.BODY)) }
+        when { has("yeni basl|baslangic|ilk kez|hic yapmad|beginner|acemi|new to|just start") -> p = on(p.copy(level = Level.NEW)); has("ileri seviye|ileri duzey|advanced|yillardir") -> p = on(p.copy(level = Level.PRO)); has("orta seviye|orta duzey|intermediate|1 yil|bir yil") -> p = on(p.copy(level = Level.MID)) }
         val cm = (Regex("(?<!\\d)(1[4-9]\\d|2[01]\\d)\\s*(?:cm|boy|santim)").find(f) ?: Regex("(?<!\\d)([12])[.,](\\d\\d)(?!\\d)").find(f))?.let { on(if (it.groupValues.size > 2) it.groupValues[1].toInt() * 100 + it.groupValues[2].toInt() else it.groupValues[1].toInt()) }
         // Kilo ancak kişinin kendisini anlatıyorsa alınır: "2x10 kg dambıl" ya da "60 kg bench" vücut ağırlığı değildir.
-        val kg = Regex("(?<![\\d.,x])(?<!x )(\\d{2,3})\\s*(?:kg|kilo(?!metre))([a-z']*)(?!\\s*(?:dambil|dumb|plaka|halter|bar|kettle))").find(f)?.takeIf { it.groupValues[2].contains('y') || cm != null || has("kilom |agirligim|\\bboy") || hit && !has("press|bench|squat|deadlift|curl|\\brow\\b|\\bset|tekrar|kaldir|\\d\\s*x\\s*\\d") }?.groupValues?.get(1)?.toDouble()?.takeIf { it in 35.0..250.0 }?.let { on(it) }
+        val kg = Regex("(?<![\\d.,x])(?<!x )(\\d{2,3})\\s*(?:kg|kilo(?!metre))([a-z']*)(?!\\s*(?:dambil|dumb|plaka|halter|bar|kettle))").find(f)?.takeIf { it.groupValues[2].contains('y') || cm != null || has("kilom |agirligim|\\bboy|i weigh|my weight") || hit && !has("press|bench|squat|deadlift|curl|\\brow\\b|\\bset|tekrar|kaldir|\\d\\s*x\\s*\\d") }?.groupValues?.get(1)?.toDouble()?.takeIf { it in 35.0..250.0 }?.let { on(it) }
         return if (hit) Wish(split, p, cm, kg) else null
     }
 }

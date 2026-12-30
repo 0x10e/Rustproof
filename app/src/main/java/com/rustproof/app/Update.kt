@@ -71,6 +71,13 @@ object Update {
         !r.draft && !r.prerelease && newer(r.version, now) && a != null && a.digest?.startsWith("sha256:") == true && a.url.startsWith("https://github.com/$REPO/releases/download/")
     }
 
+    /** Sürüm notunun ilk üç maddesi. Notta önce Türkçe, sonra "English" başlığı altında İngilizcesi durur. */
+    fun news(body: String): List<String> {
+        val all = body.lines().map { it.trim() }; val at = all.indexOfFirst { it.trimStart('#', ' ').trim('*', ':') == "English" }
+        val part = if (at < 0) all else if (Lang.en) all.drop(at) else all.take(at)
+        return part.filter { it.startsWith("- ") }.take(3)
+    }
+
     /** Ekran her açıldığında çağrılır. Geliştirme sürümü kendiliğinden denetlemez. */
     fun auto() {
         if (!Store.state.settings.updates || App.ctx.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) return
@@ -85,11 +92,11 @@ object Update {
         asking = loud
         scope.launch {
             val text = withContext(Dispatchers.IO) { runCatching { latest() } }; asking = false
-            text.onFailure { Log.i("Rustproof", "Sürüm denetlenemedi: ${it.message}"); if (loud) Nav.say("Denetlenemedi. İnternet bağlantını kontrol et.") }
+            text.onFailure { Log.i("Rustproof", "Sürüm denetlenemedi: ${it.message}"); if (loud) Nav.say(tx("Denetlenemedi. İnternet bağlantını kontrol et.")) }
             text.onSuccess { t ->
                 prefs.edit { putLong("bakildi", System.currentTimeMillis()); putString("son", t) }
                 val r = parse(t, version)
-                if (r != null) { if (loud || System.currentTimeMillis() > prefs.getLong("sus", 0)) state = State.Found(r) } else { state = State.None; if (loud) Nav.say("En yeni sürümü kullanıyorsun.") }
+                if (r != null) { if (loud || System.currentTimeMillis() > prefs.getLong("sus", 0)) state = State.Found(r) } else { state = State.None; if (loud) Nav.say(tx("En yeni sürümü kullanıyorsun.")) }
             }
         }
     }
@@ -106,11 +113,11 @@ object Update {
         state = State.Loading(r, 0f)
         scope.launch {
             val f = withContext(Dispatchers.IO) { runCatching { fetch(r) } }
-            f.onFailure { Log.w("Rustproof", "Güncelleme inmedi", it); state = State.Failed(r, (it as? Refused)?.message ?: "İndirilemedi. Bağlantını kontrol edip yeniden dene.") }
+            f.onFailure { Log.w("Rustproof", "Güncelleme inmedi", it); state = State.Failed(r, (it as? Refused)?.message ?: tx("İndirilemedi. Bağlantını kontrol edip yeniden dene.")) }
             f.onSuccess {
                 state = State.Found(r)
                 runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(FileProvider.getUriForFile(ctx, "com.rustproof.app.files", it), "application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                    .onFailure { state = State.Failed(r, "Kurucu açılamadı.") }
+                    .onFailure { state = State.Failed(r, tx("Kurucu açılamadı.")) }
             }
         }
     }
@@ -125,7 +132,7 @@ object Update {
                 check(con.responseCode == 200) { "yanıt ${con.responseCode}" }; val all = con.contentLengthLong.takeIf { it > 0 } ?: a.size; var got = 0L; var shown = 0f
                 con.inputStream.use { i -> part.outputStream().use { o -> val b = ByteArray(64 * 1024); while (true) { val n = i.read(b); if (n < 0) break; o.write(b, 0, n); got += n; val q = got / all.coerceAtLeast(1).toFloat(); if (q - shown > .01f) { shown = q; scope.launch { if (state is State.Loading) state = State.Loading(r, q.coerceAtMost(1f)) } } } } }
             } finally { con.disconnect() }
-            if (sha(part) != want) { part.delete(); throw Refused("İnen dosya bozuk çıktı. Yeniden dene.") }
+            if (sha(part) != want) { part.delete(); throw Refused(tx("İnen dosya bozuk çıktı. Yeniden dene.")) }
             check(part.renameTo(f))
         }
         verify(f); return f
@@ -137,8 +144,8 @@ object Update {
         val flag = PackageManager.GET_SIGNING_CERTIFICATES; val me = mine(flag)
         val it = App.ctx.packageManager.getPackageArchiveInfo(f.path, flag)
         fun keys(p: PackageInfo?) = p?.signingInfo?.apkContentsSigners?.map { s -> s.toCharsString() }?.toSet().orEmpty()
-        if (it == null || it.packageName != me.packageName || keys(it).isEmpty() || keys(it) != keys(me)) { f.delete(); throw Refused("Dosyanın imzası tutmuyor, kurulmadı.") }
-        if (it.longVersionCode <= me.longVersionCode) { f.delete(); throw Refused("Bu sürüm zaten kurulu.") }
+        if (it == null || it.packageName != me.packageName || keys(it).isEmpty() || keys(it) != keys(me)) { f.delete(); throw Refused(tx("Dosyanın imzası tutmuyor, kurulmadı.")) }
+        if (it.longVersionCode <= me.longVersionCode) { f.delete(); throw Refused(tx("Bu sürüm zaten kurulu.")) }
     }
 }
 
@@ -148,15 +155,15 @@ fun UpdateCard() {
     val s = Update.state; if (s is Update.State.None) return
     val ctx = androidx.compose.ui.platform.LocalContext.current; val r = when (s) { is Update.State.Found -> s.r; is Update.State.Loading -> s.r; is Update.State.Failed -> s.r; else -> return }
     Column(Modifier.fillMaxWidth().padding(bottom = 24.dp).clip(RoundedCornerShape(12.dp)).background(pal.surface).padding(16.dp)) {
-        Text("Rustproof ${r.version} hazır", style = Type.item)
-        val news = r.body.orEmpty().lines().map { it.trim() }.filter { it.startsWith("- ") }.take(3).joinToString("\n") { it.removePrefix("- ").replace("**", "").replace("`", "") }
-        Text(if (s is Update.State.Failed) s.why else news.ifEmpty { "Kayıtların ve ayarların yerinde kalır." }, Modifier.padding(top = 4.dp), style = Type.meta, color = if (s is Update.State.Failed) pal.rust else pal.muted)
+        Text(tx("Rustproof {0} hazır", r.version), style = Type.item)
+        val news = Update.news(r.body.orEmpty()).joinToString("\n") { it.removePrefix("- ").replace("**", "").replace("`", "") }
+        Text(if (s is Update.State.Failed) s.why else news.ifEmpty { tx("Kayıtların ve ayarların yerinde kalır.") }, Modifier.padding(top = 4.dp), style = Type.meta, color = if (s is Update.State.Failed) pal.rust else pal.muted)
         if (s is Update.State.Loading) {
             Box(Modifier.padding(top = 16.dp).fillMaxWidth().height(4.dp).clip(CircleShape).background(pal.raised)) { Box(Modifier.fillMaxWidth(s.done).fillMaxHeight().background(pal.ink)) }
-            Text("İndiriliyor, yüzde ${(s.done * 100).toInt()}", Modifier.padding(top = 8.dp), style = Type.meta, color = pal.muted)
+            Text(tx("İndiriliyor, yüzde {0}", (s.done * 100).toInt()), Modifier.padding(top = 8.dp), style = Type.meta, color = pal.muted)
         } else Row(Modifier.padding(top = 16.dp), Arrangement.spacedBy(8.dp)) {
-            Btn(if (s is Update.State.Failed) "Yeniden dene" else "İndir ve kur", { Update.install(ctx, r) }, Modifier.weight(1f), height = 48.dp)
-            TextBtn("Sonra", color = pal.muted) { Update.later() }
+            Btn(if (s is Update.State.Failed) tx("Yeniden dene") else tx("İndir ve kur"), { Update.install(ctx, r) }, Modifier.weight(1f), height = 48.dp)
+            TextBtn(tx("Sonra"), color = pal.muted) { Update.later() }
         }
     }
 }

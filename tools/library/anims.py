@@ -193,7 +193,7 @@ def upright(p='bar',yaw=55):
     q=[cable((64,4,0))] if p=='cable' else [cable([(0,2,8),(0,2,-8)],to='LR')] if p=='band' else grip(p) if p!='smith' else [bar(L=60),rail(14)]
     return Anim([dict(hip=(0,89),hand=(13,78,15),elbow=(-.2,0,1)),dict(hip=(0,89),hand=(15,122,14),elbow=(0,.5,1))],q+[floor()],yaw=yaw)
 def shrug(p='bar',yaw=50):
-    q=[cable((64,4,0))] if p=='cable' else grip(p) if p!='smith' else [bar(L=60),rail(12)]
+    q=[cable((64,4,0))] if p=='cable' else [db(neu)] if p=='db' else grip(p) if p!='smith' else [bar(L=60),rail(12)]
     a=(10,5,12,4) if p not in('db','notr') else (2,11,4,8);return Anim([dict(arm=a,shrug=-1),dict(arm=a,shrug=9)],q+[floor()],yaw=yaw)
 def rear(p='db',pos='egil',one=False,yaw=66,bant=False):
     a,b=(2,6,2,3),(2,84,2,76)
@@ -553,7 +553,7 @@ def nordik():
         h=(42*math.sin(rad(t)),8+42*math.cos(rad(t)));return dict(hip=h,torso=t,leg=(t+0-2*t if 0 else -t,4,-90,2,-10),arm=(40+t*.3,10,110,-20))
     S=solve(K(76));return Anim([K(0),K(50),M(K(76),arm=None,duz=1,hand=(S['shL'][0]+4,5,24),elbow=(-.5,.4,1))],[box([(-37,15,17),(-37,15,-17)],r=4.5,z=60),post(-37,14,17),post(-37,14,-17),floor(-60,95)],yaw=32,n=12)
 def calf(p='bar',pos='ayak',yaw=42):
-    x=6 if pos=='ayak' else 44;st=box([(x+i,j,s*18) for i in(0,20) for j in(1,5) for s in(1,-1)],r=1.5,z=-1200)
+    x=6 if pos=='ayak' else 44;st=box([(x+i,j,s*18) for i in(4.4,20) for j in(1,5) for s in(1,-1)],r=1.5,z=-1200)
     if pos=='ayak':
         def G(_,t):
             f,q=topuk(t,13.5);k=dict(hip=(0,f[1]+82),foot=(*f,10),toe=q,tout=4);return sirtel(k) if p in('bar','smith') else M(k,arm=(2,8,2,6)) if p!='none' else M(k,duz=1,avuc=(0,0,0),hand=(38,128,17),parmak=(0,1,.1),elyon=(1,0,0),elbow=(-.3,-1,.4))
@@ -568,7 +568,7 @@ def bardolgu(J,t):
     c=mid(J['haL'],J['haR']);return [(1,[silindir(add(c,EN,-20),add(c,EN,20),3.8)])]
 def esekcalf():
     """eller sehpada, gövde yere paralel; kalça yalnız topuklarla yükselir"""
-    st=box([(6+i,j,s*18) for i in(0,20) for j in(1,5) for s in(1,-1)],r=1.5,z=-1200)
+    st=box([(6+i,j,s*18) for i in(4.4,20) for j in(1,5) for s in(1,-1)],r=1.5,z=-1200)
     def G(_,t):f,q=topuk(t,13.5);k=omuzy(dict(hip=(-6,f[1]+81.8),foot=(*f,10),toe=q,tout=4,head=-12),97,60,120);return M(k,duz=1,hand=(42,51.6,18),elbow=(-1,0,.2))
     o=Anim([G(0,0),G(0,1)],[bench(30,90,43.8),st,floor(-40,100)],yaw=35);o.bag=G;return o
 def yanyuz(J,q,s):

@@ -26,8 +26,11 @@ def hazir():
         ad=np.array(['govde' if k in('pel','bel','gov') else 'bas' if k in('boy','kaf') else {'kl':'govde','ua':'ust','fa':'on','el':'el','th':'uyluk','sh':'kaval','ft':'ayak','tp':'ayak'}[k[:2]]+('' if k[:2]=='kl' else k[-1]) for k in K])[en]
         E=np.unique(np.sort(np.concatenate([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]),1),axis=0);I=dict(isk=poz.Iskelet(m),H=m['H'],ix=ix,w=w,T=T,bol=ad,E=E,seyrek=np.arange(0,len(W),4))
     return I
+def yer(q,p):
+    """eklemin yerinden kemiğin kayması"""
+    q=q/np.linalg.norm(q,axis=1,keepdims=True);d=G.donek(I['isk'].J);return q,p-(d+2*np.cross(q[:,1:],np.cross(q[:,1:],d)+q[:,:1]*d))
 def kemikler(Q):
-    n=len(Q);q=np.stack([yaz.ayni(np.array([poz.quat(Q[i][k][0]) for i in range(n)])) for k in range(len(G.KEM))],1);return q,np.array([[t for _,t in f] for f in Q])
+    n=len(Q);q=np.stack([yaz.ayni(np.array([poz.quat(Q[i][k][0]) for i in range(n)])) for k in range(len(G.KEM))],1);return q,np.array([[r@d+t for (r,t),d in zip(f,G.donek(I['isk'].J))] for f in Q])   # çizicideki gibi eklemin yeri
 # birbirine komşu olmayan bölge çiftleri: (giren, içine girilen). Uyluk-baldır ve uyluk-karın teması ette doğaldır, yumuşak sınırla ölçülür.
 def ciftler():
     o=[]
@@ -46,7 +49,7 @@ def olc(I,a,Q,el,zem):
     L0=np.linalg.norm(P0[I['E'][:,0]]-P0[I['E'][:,1]],axis=1);say=I['E'][L0>.7];L0=L0[L0>.7];o={};enk=lambda k,v,*e:o.__setitem__(k,(round(float(v),1),*e)) if v>o.get(k,(0,))[0] else None
     tek=len(a.keys)==1 and not a.bag;U=[0.] if tek else np.unique(np.r_[np.linspace(0,1,2*min(n,25)-1)]);onc=None;ilk=None
     for no,u in enumerate(U):
-        f=u*(n-1);i=min(int(f),n-2);v=f-i;P=deri(P0,I['ix'],I['w'],q[i]*(1-v)+q[i+1]*v,t[i]*(1-v)+t[i+1]*v);z=round(float(u),2)
+        f=u*(n-1);i=min(int(f),n-2);v=f-i;P=deri(P0,I['ix'],I['w'],*yer(q[i]*(1-v)+q[i+1]*v,t[i]*(1-v)+t[i+1]*v));z=round(float(u),2)
         r=np.linalg.norm(P[say[:,0]]-P[say[:,1]],axis=1)/L0;j=np.argpartition(r,-12)[-12];enk('esneme',r[j],I['bol'][say[j,0]],z);zem and enk('zemin',-np.partition(P[:,1],20)[20],I['bol'][P[:,1].argmin()],z)
         if onc is not None and n>2:
             d=np.linalg.norm(P-onc,axis=1);enk('sicrama',d.max(),I['bol'][d.argmax()],z)

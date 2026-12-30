@@ -12,7 +12,7 @@ g=oku('govde');n,nt,nk,ne,nb=np.frombuffer(g,'<i4',5);p=20
 def al(t,k):
     global p
     v=np.frombuffer(g,t,k,p);p+=v.nbytes;return v
-KON=[al('<i2',n*3).reshape(-1,3)/100.];ek=[al('<i2',ne*3).reshape(-1,3)/100. for _ in range(2)];el=al('<u2',ne);al('<u2',nt*3);KB=al('u1',n*4).reshape(-1,4);KW=al('u1',n*4).reshape(-1,4)/255.;KU=al('i1',n*nk).reshape(-1,nk)/20.
+DON=al('<i2',nb*3).reshape(-1,3)/100.;KON=[al('<i2',n*3).reshape(-1,3)/100.];ek=[al('<i2',ne*3).reshape(-1,3)/100. for _ in range(2)];el=al('<u2',ne);al('<u2',nt*3);KB=al('u1',n*4).reshape(-1,4);KW=al('u1',n*4).reshape(-1,4)/255.;KU=al('i1',n*nk).reshape(-1,nk)/20.
 for e in ek:q=KON[0].copy();q[el]=e;KON.append(q)
 # ---------- hareketler ----------
 h=oku('hareket');sayi=np.frombuffer(h,'<i4',1)[0];BAS=np.frombuffer(h,'<i4',sayi+1,4);H=np.frombuffer(h,'<i2',-1,4+(sayi+1)*4)
@@ -38,6 +38,7 @@ def ornek(c,t):
 def donus(v):
     q=Quaternion(v[:4]).normalized().to_matrix();return (C@q@C.transposed()).to_4x4()
 def matris(v):m=donus(v);m.translation=C@Vector(v[4:7]/5000.);return m
+def kemik(k,t,K):m=matris(ornek(K[k],t));m.translation-=m.to_3x3()@(C@Vector(DON[k]/100.));return m
 RENK=[(.16,.165,.175),(.028,.029,.032),(.075,.077,.083),(.05,.05,.055),(.55,.55,.55),(.42,.43,.45),(.055,.057,.063)]   # uygulamanın açık teması
 def malzeme(m):
     ad=f'Ekipman {m}'
@@ -55,7 +56,7 @@ def anahtarla(o,ad,yol,kare,D):
         f=kan.fcurves.new(yol,index=j,group_name=ad);f.keyframe_points.add(len(kare));f.keyframe_points.foreach_set('co',np.stack([kare,D[:,j]],1).ravel());f.keyframe_points.foreach_set('interpolation',[1]*len(kare));f.update()
 def eylem(o,ad):
     e=bpy.data.actions.new(ad);e.use_fake_user=True;e.layers.new('Katman').strips.new(type='KEYFRAME');yv=e.slots.new('OBJECT',o.name);d=o.animation_data_create();d.action=e;d.action_slot=yv;return e
-G0,S0,I0=(bpy.data.objects[k] for k in('Govde','Sac','Iskelet'));KEM=[b.name for b in I0.data.bones];SIRA=[k.strip() for k in a[3].split(',')];AGLAR={};L={b.name:b.matrix_local.copy() for b in I0.data.bones};UST={b.name:b.parent.name if b.parent else None for b in I0.data.bones}
+G0,I0=(bpy.data.objects[k] for k in('Govde','Iskelet'));KEM=[b.name for b in I0.data.bones];SIRA=[k.strip() for k in a[3].split(',')];AGLAR={};L={b.name:b.matrix_local.copy() for b in I0.data.bones};UST={b.name:b.parent.name if b.parent else None for b in I0.data.bones}
 def deri(sol,sag,ad,bit):
     """ellerin biçimine göre gövde ağı ve çalışan kas malzemesi"""
     if (sol,sag) not in AGLAR:
@@ -66,11 +67,10 @@ def kur(ad):
     i=AD.index(ad);b,K,P=hareket(i);tur,sure=b[1],b[2];sc=bpy.data.scenes.new(ad);sc.render.fps=FPS;dev=sure if tur==1 else 6100 if tur==3 else 3150;son=1 if tur==2 else round(dev*FPS/1000);sc.frame_start,sc.frame_end=1,max(son,1)
     kare=np.arange(1,son+2 if son>1 else 2,dtype=float);T=[evre(tur,sure,min((f-1)/son,1)*dev-(1e-6 if tur==1 and f>son else 0)) for f in kare]
     isk=I0.copy();isk.name='Iskelet '+ad;isk.animation_data_clear();sc.collection.objects.link(isk);me,ten=deri(b[3],b[4],ad,(b[7]&65535|b[12]<<16,b[14]&65535|b[16]<<16))
-    for o,m in((G0,me),(S0,S0.data)):
-        y=o.copy();y.data=m;y.name=o.name+' '+ad;y.parent=isk;sc.collection.objects.link(y)
-        for q in y.modifiers:q.object=isk
-        if o is G0:y.material_slots[0].link='OBJECT';y.material_slots[0].material=ten
-    eylem(isk,ad);M=[{k:matris(ornek(K[SIRA.index(k)],t)) for k in KEM} for t in T]
+    y=G0.copy();y.data=me;y.name=G0.name+' '+ad;y.parent=isk;sc.collection.objects.link(y)
+    for q in y.modifiers:q.object=isk
+    y.material_slots[0].link='OBJECT';y.material_slots[0].material=ten
+    eylem(isk,ad);M=[{k:kemik(SIRA.index(k),t,K) for k in KEM} for t in T]
     for k in KEM:
         pb=isk.pose.bones[k];pb.rotation_mode='QUATERNION';D=[];on=None
         for m in M:

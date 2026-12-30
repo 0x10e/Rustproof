@@ -28,7 +28,7 @@ val LocalPalette = staticCompositionLocalOf { Light }
 val pal: Palette @Composable @ReadOnlyComposable get() = LocalPalette.current
 
 /** Halterdeki yarışma plakalarının renkleri: 25, 20, 15 ve 10 kilo. */
-class PlateInk(val main: Color, val deep: Color, val text: Color, val label: String)
+class PlateInk(val main: Color, val deep: Color, val text: Color, private val tr: String) { val label get() = tx(tr) }
 val PlateColor.ink get() = when (this) {
     PlateColor.RED -> PlateInk(Color(0xFFD3231C), Color(0xFF9C1510), Color.White, "Kırmızı")
     PlateColor.BLUE -> PlateInk(Color(0xFF1660C4), Color(0xFF0D428B), Color.White, "Mavi")
@@ -98,17 +98,20 @@ object Icons {
     val bell = icon("M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15ZM10 21h4")
 }
 
-private val TR = Locale.forLanguageTag("tr-TR")
-private val numbers = NumberFormat.getNumberInstance(TR).apply { maximumFractionDigits = 2 }
-fun num(v: Number): String = numbers.format(v)
+private val numbers = listOf(Lang.TURKISH, Locale.US).map { l -> NumberFormat.getNumberInstance(l).apply { maximumFractionDigits = 2 } }
+fun num(v: Number): String = numbers[if (Lang.en) 1 else 0].format(v)
 fun signed(v: Double): String = (if (v > 0.04) "+" else if (v < -0.04) "−" else "") + num(kotlin.math.abs(Math.round(v * 10) / 10.0))
 /** "60 kg × 8", "12 tekrar" ya da "40 sn". Birim hareketin kendisinden gelir. */
-fun load(kg: Double, reps: Int, name: String): String { val u = Library.unit(name); return if (kg > 0) "${num(kg)} kg × $reps" + (if (u == "tekrar") "" else " $u") else "$reps $u" }
+fun load(kg: Double, reps: Int, name: String): String { val u = Library.unit(name); return if (kg > 0) "${num(kg)} kg × $reps" + (if (u == "tekrar") "" else " ${tx(u)}") else "$reps ${tx(u)}" }
 private val DAYS = listOf("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
-val DAYS_SHORT = listOf("Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz")
+val DAYS_SHORT get() = listOf(tx("Pzt"), tx("Sal"), tx("Çar"), tx("Per"), tx("Cum"), tx("Cmt"), tx("Paz"))
 private val MONTHS = listOf("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
-fun dayName(w: Int) = DAYS[w - 1]
-fun shortDate(d: String) = date(d).let { "${it.dayOfMonth} ${MONTHS[it.monthValue - 1].take(3)}" }
-fun longDate(d: String) = date(d).let { "${it.dayOfMonth} ${MONTHS[it.monthValue - 1]} ${dayName(it.dayOfWeek.value)}" }
-fun monthYear(d: String) = date(d).let { "${MONTHS[it.monthValue - 1]} ${it.year}" }
-fun upper(s: String) = s.uppercase(TR)
+fun dayName(w: Int) = tx(DAYS[w - 1])
+private fun month(m: Int) = tx(MONTHS[m - 1])
+/** "30 Ara" ya da "Dec 30" */
+fun shortDate(d: String) = date(d).let { val m = month(it.monthValue).take(3); if (Lang.en) "$m ${it.dayOfMonth}" else "${it.dayOfMonth} $m" }
+/** "30 Aralık Çarşamba" ya da "Wednesday, December 30" */
+fun longDate(d: String) = date(d).let { val m = month(it.monthValue); val w = dayName(it.dayOfWeek.value); if (Lang.en) "$w, $m ${it.dayOfMonth}" else "${it.dayOfMonth} $m $w" }
+fun monthYear(d: String) = date(d).let { "${month(it.monthValue)} ${it.year}" }
+fun upper(s: String) = s.uppercase(Lang.locale)
+fun lower(s: String) = s.lowercase(Lang.locale)

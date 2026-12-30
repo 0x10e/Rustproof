@@ -38,6 +38,13 @@ object Store {
     var today by mutableStateOf(LocalDate.now().toString())
         private set
 
+    /** Dil seçeneği gelmeden önceki kayıtlar Türkçe kullanılıyordu, telefon başka dilde olsa da öyle kalır. */
+    private fun read(text: String): AppState {
+        val old = json.parseToJsonElement(text).jsonObject
+        val s = json.decodeFromJsonElement<AppState>(old)
+        return if (old["settings"]?.jsonObject?.containsKey("lang") == false) s.copy(settings = s.settings.copy(lang = Language.TR)) else s
+    }
+
     fun init(ctx: Context) {
         app = ctx.applicationContext
         file = AtomicFile(File(app.filesDir, "state.json"))
@@ -45,7 +52,7 @@ object Store {
         state = AppState()
         if (file.baseFile.exists()) {
             try {
-                state = json.decodeFromString<AppState>(file.readFully().decodeToString()).upgrade()
+                state = read(file.readFully().decodeToString()).upgrade()
             } catch (e: Exception) {
                 // Bozuk dosyanın üstüne yazma, kenara al.
                 Log.e("Rustproof", "Kayıt okunamadı", e)
@@ -87,14 +94,14 @@ object Store {
     }
 
     fun leaveSample() = update {
-        val old = if (backup.exists()) runCatching { json.decodeFromString<AppState>(backup.readText()) }.getOrNull() else null
+        val old = if (backup.exists()) runCatching { read(backup.readText()) }.getOrNull() else null
         (old ?: AppState()).copy(settings = it.settings.copy(goalKg = old?.settings?.goalKg), rest = null).roll(today)
     }
 
     fun export(): String = json.encodeToString(AppState.serializer(), state)
     fun import(text: String): Boolean {
         // Bütün alanların varsayılanı var; imzası olmayan bir dosya boş kayıt gibi açılıp her şeyi silerdi.
-        val s = runCatching { json.parseToJsonElement(text).jsonObject.takeIf { "last" in it && "program" in it && "history" in it }?.let { json.decodeFromJsonElement<AppState>(it) } }.getOrNull() ?: return false
+        val s = runCatching { json.parseToJsonElement(text).jsonObject.takeIf { "last" in it && "program" in it && "history" in it }?.let { read(text) } }.getOrNull() ?: return false
         update { s.upgrade().copy(rest = null).roll(today) }
         return true
     }

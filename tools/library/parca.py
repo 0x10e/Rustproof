@@ -2,7 +2,7 @@
 from body import *
 EN=(0,0,1);ILERI=(1,0,0);YUKARI=(0,1,0)
 def ring(c,r,axis=(0,0,1),n=40):
-    a=nrm(axis);u=nrm(cross(a,(0,1,0))) if abs(a[1])<.9 else (1,0,0);v=cross(a,u)
+    a=nrm(axis);u=nrm(cross(a,(0,1,0))) if abs(a[1])<.9 else nrm(add((1,0,0),a,-a[0]));v=cross(a,u)
     return [(add(add(c,u,r*math.cos(2*math.pi*i/n)),v,r*math.sin(2*math.pi*i/n)),1.2) for i in range(n)]
 # ---- parçalar ----
 def tup(a,b,w=2.4,f=7):
@@ -102,7 +102,7 @@ def rail(x=0,z=52,y=205):
     o=[]
     for s in(1,-1):o+=[cubuk((x,5,s*z),(x,y-3,s*z),1.5,7),tup((x-13,3,s*z),(x-13,y,s*z),2.6),tup((x-13,y-3,s*z),(x+2,y-3,s*z),1.8),tup((x-46,2.6,s*z),(x+42,2.6,s*z),2.4)]
     o+=[tup((x-13,y-2,-z),(x-13,y-2,z),2.2),tup((x-46,2.6,-z),(x-46,2.6,z),2.2)]
-    return lambda J,t:[('arka',o+[blok((x,(J['haL'][1]+J['haR'][1])/2,s*z),(2.7,5.5,2.7),3) for s in(1,-1)])]
+    f=lambda J,t:[('arka',o+[blok((x,(J['haL'][1]+J['haR'][1])/2,s*z),(2.7,5.5,2.7),3) for s in(1,-1)])];f.ray=True;return f
 def kule(F,e,uz,H=None):
     """ayarlı kablo kulesi: F makaranın yeri, e kulenin durduğu yön, uz(J,t) kablonun dışarı çekilen boyu (cm)"""
     P=lambda a,y,s=0:(F[0]+e[0]*a+e[2]*s,y,F[2]+e[2]*a+e[0]*s);H=H or max(206,F[1]+9);k=(e[2],0,e[0]);y=max(5,F[1])

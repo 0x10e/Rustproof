@@ -4,6 +4,32 @@ Newest first, grouped by date.
 
 ## 2026-12-30
 
+### 1.4
+
+**Added**
+
+- English. Screens, notifications, exercise names, steps and warnings for all 679 exercises are in Turkish and English. The app follows the phone's language and can be switched in the settings. Saved data does not change, and phones that already use the app stay in Turkish.
+- The opening animation now ends on the Today screen: the logo glides onto the "0 / 18 sets" plate, opens into its ring and disappears there.
+
+**Changed**
+
+- The character is plain white and bald.
+- The exercise viewer keeps the character the same size while it turns, and no longer tilts below the floor.
+- Shadows on equipment are softer.
+
+**Removed**
+
+- The 2D drawing mode and its images.
+
+**Fixed**
+
+- Shoulders, hips and arms no longer bend out of shape between poses. Joints now turn around their own centre instead of being blended in a straight line.
+- Movements no longer overshoot their start and end positions.
+- Weights and handles stay out of the body, and symmetric exercises stay symmetric.
+- Dumbbell heads and plates were drawn crooked when held almost upright. This affected 16 exercises, including every hammer curl, dumbbell skull crushers and the weighted push-up.
+- Pads, calf steps, foam rollers and thigh rollers sit against the body instead of inside it.
+- Red streaks around the working muscles are gone.
+
 ### 1.3.2
 
 **Changed**

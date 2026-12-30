@@ -52,7 +52,7 @@ def olc(a,c):
     H=hazir();Q,el,JJ,PP,ku=c;sk={};E=poz.ekipman(PP,sk)+ku;SK={v[0]:v for v in sk.values()};q,t=S.kemikler(Q);n=len(Q);h=H['H'];P0=h['kavra'].copy()
     for s,g in(('L',P0[:,0]>0),('R',P0[:,0]<0)):
         if el[s]:P0[g]=h['gevsek' if el[s]==1 else 'duz'][g]
-    zem=any(f==5 for pc in PP[0] for f,_ in pc);F=sorted(set(np.linspace(0,n-1,min(n,13)).astype(int)));X=[S.deri(P0,H['ix'],H['w'],q[i],t[i]) for i in F];o=[]
+    zem=any(f==5 for pc in PP[0] for f,_ in pc);F=sorted(set(np.linspace(0,n-1,min(n,13)).astype(int)));X=[S.deri(P0,H['ix'],H['w'],*S.yer(q[i],t[i])) for i in F];o=[]
     tut={s:[uzak(E,SK,i,poz.V(JJ[i]['ha'+s])[None])[0] if E else 99 for i in F] for s in 'LR'}
     B={}
     for k,ix in H['parca'].items():

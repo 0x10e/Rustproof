@@ -1,11 +1,11 @@
 """Hareketlere göz atmak için kontrol yaprağı: python tools/karakter/bak.py cikti.jpg "ad;ad" [kareler] [sütun] [koyu]
-kareler: zaman[:açı farkı[:eğim[:2]]] virgülle; sondaki 2 çizimi 2B yapar. Örnek: "0,.5,1,1:90,1::60,.5:::2". Boş ad listesi veriyi baştan üretmeden bütün hareketleri gösterir."""
+kareler: zaman[:açı farkı[:eğim]] virgülle. Örnek: "0,.5,1,1:90,1::60". Boş ad listesi veriyi baştan üretmeden bütün hareketleri gösterir."""
 import os,sys,json,re,base64,subprocess,tempfile,shutil,urllib.parse
 sys.stdout.reconfigure(encoding='utf8');YER=os.path.dirname(os.path.abspath(__file__)).replace('\\','/');sys.path.insert(0,YER);KOK=os.path.abspath(YER+'/../..')
 CH=os.environ.get('CHROME','C:/Program Files/Google/Chrome/Application/chrome.exe')
 def ciz(cikti,adlar,kare='0,.5,1,1:90',cols=8,koyu=False,w=190,h=190,js=None):
     import yaz;K=[]
-    for f in kare.split(','):p=(f.split(':')+['']*3)[:4];K.append([float(p[0]),float(p[1]) if p[1] else None,float(p[2]) if p[2] else None,p[3]=='2'])
+    for f in kare.split(','):p=(f.split(':')+['']*2)[:3];K.append([float(p[0]),float(p[1]) if p[1] else None,float(p[2]) if p[2] else None])
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         if js is None:D,d=yaz.main(adlar);js=yaz.js(d)+'window.ADLAR='+json.dumps([x['ad'] for x in D])+';'
         open(t+'/uc-veri.js','w',encoding='utf8').write(js);shutil.copy(KOK+'/web/uc.js',t);shutil.copy(YER+'/bak.html',t)

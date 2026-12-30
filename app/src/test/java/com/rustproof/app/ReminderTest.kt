@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 
 /** Alarm çalınca doğru bildirim gelir, düğmeleri veriyi değiştirir. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [36], qualifiers = "tr-rTR")
 class ReminderTest {
     private val app = RuntimeEnvironment.getApplication()
     private val nm = app.getSystemService(NotificationManager::class.java)

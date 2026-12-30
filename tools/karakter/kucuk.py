@@ -1,5 +1,5 @@
 """Liste için küçük resimler: python tools/karakter/kucuk.py (önce build.py). Chrome gerekir.
-Çıktı: web/kucuk/<tür><yaprak>.webp (8x8 yaprak) ve app/src/main/assets/kucuk/<tür><hareket>.webp. Tür: a açık, k koyu tema; ca, ck aynıları 2B çizim."""
+Çıktı: web/kucuk/<tür><yaprak>.webp (8x8 yaprak) ve app/src/main/assets/kucuk/<tür><hareket>.webp. Tür: a açık, k koyu tema."""
 import os,re,io,sys,json,base64,subprocess,tempfile,shutil
 sys.stdout.reconfigure(encoding="utf8")
 from concurrent.futures import ThreadPoolExecutor
@@ -16,9 +16,9 @@ def al(x):
 if __name__=='__main__':
     W,A=KOK+'/web/kucuk',KOK+'/app/src/main/assets/kucuk'
     for p in(W,A):shutil.rmtree(p,ignore_errors=True);os.makedirs(p)
-    with ThreadPoolExecutor(5) as ex:R=[y for r in ex.map(al,[(k,b,min(Y,b+2)) for k in range(4) for b in range(0,Y,2)]) for y in r]
+    with ThreadPoolExecutor(5) as ex:R=[y for r in ex.map(al,[(k,b,min(Y,b+2)) for k in range(2) for b in range(0,Y,2)]) for y in r]
     def yaz(r):
-        k,y,im=r;ad=('a','k','ca','ck')[k];im.save(f'{W}/{ad}{y}.webp',quality=82,method=4)
+        k,y,im=r;ad='ak'[k];im.save(f'{W}/{ad}{y}.webp',quality=82,method=4)
         for j in range(64):
             i=y*64+j
             if i<N:

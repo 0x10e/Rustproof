@@ -247,20 +247,32 @@ def pisir(anatomi=True):
     ix=np.where(S[:,di]>.3)[0];Q=P.copy()
     for _ in range(10):Y=Q.copy();Y[ix]=[Q[list(kom[i])].mean(0)*.6+Q[i]*.4 for i in ix];Q=Y
     N=normal(P,T);dis=((Q-P)*N).sum(1);k=np.clip((S[:,di]-.2)/1.2,0,1);kay=N*(np.clip(dis,0,3)*k+.4*k)[:,None];P=P+kay;H={a:b+kay for a,b in H.items()}
-    ad=list(H);P,T,E=sikla(P,T,[W,S]+[H[a]-P for a in ad]+[g['yuz']],ince,5);W,S=E[:2];H={a:P+e for a,e in zip(ad,E[2:])};yuz=E[-1];n0_=len(P);renk=np.zeros((n0_,4),'u1')
+    ad=list(H);P,T,E=sikla(P,T,[W,S]+[H[a]-P for a in ad]+[g['yuz']],ince,5);W,S=E[:2];H={a:P+e for a,e in zip(ad,E[2:])};yuz=E[-1]
     if anatomi and os.path.exists(KY+'anatomi.npz'):
         k=np.arange(len(KASLAR))!=di;S=S.copy();S[:,k]=harita(P,W)['S'][:,k]/20.
-        # Blender'daki model (blender/karakter.blend): kas kabartısı, yüz, renkler ve saç
-        A=np.load(KY+'model.npz');d=A['P']-P;h=len(A['HP']);P=np.concatenate([A['P'],A['HP']]);T=np.concatenate([T,A['HT']+n0_]);H={a:np.concatenate([b+d,A['HP']]) for a,b in H.items()};kaf=np.zeros((h,len(KEM)));kaf[:,KI['kaf']]=1;W=np.concatenate([W,kaf]);S=np.concatenate([S,np.full((h,S.shape[1]),-6.)]);renk=np.concatenate([A['R'],A['HR']])
+        # Blender'daki model (blender/karakter.blend): kas kabartısı ve yüz
+        d=np.load(KY+'model.npz')['P']-P;P=P+d;H={a:b+d for a,b in H.items()}
     # çukurluk: kas aralarını koyultmak için, komşuluk ortalamasının içeride mi dışarıda mı kaldığı
     from scipy.sparse import coo_matrix
     a=np.concatenate([T[:,0],T[:,1],T[:,2]]);b=np.concatenate([T[:,1],T[:,2],T[:,0]]);M=coo_matrix((np.ones(len(a)*2),(np.r_[a,b],np.r_[b,a])),shape=(len(P),)*2).tocsr();M.data[:]=1;M=M.multiply(1/np.asarray(M.sum(1))).tocsr();N=normal(P,T);C=np.zeros(len(P));Q=P
     for i in range(1,29):
         Q=M@Q
         if i in(6,28):C-=((Q-P)*N).sum(1)*(1.7 if i==6 else .5)
-    C[n0_:]=0;C=np.where(C<0,-.62*np.tanh(-C/.62),C)
+    C=np.where(C<0,-.62*np.tanh(-C/.62),C)
     for _ in range(2):C=M@C*.5+C*.5
+    # kas boyası: kol kasları gövdeye taşmaz, sınırlar yumuşar, küçük lekeler gider
+    kol=W[:,[KI[a+q] for q in 'LR' for a in('ua1','ua2','fa1','fa2','el')]].sum(1)/W.sum(1);k=np.arange(len(KASLAR))!=di;S=S.copy()
+    for a in('biceps','triceps','onkol','ustkol'):i=KASLAR.index(a);S[:,i]=np.minimum(S[:,i],(kol-.35)*14)
+    Y=S[:,k]
+    for _ in range(6):Y=(Y+M@Y)/2
+    S[:,k]=Y
     S=np.concatenate([S,np.clip(C,-1,1)[:,None]*6],1)
-    return dict(P=P,N=normal(P,T),T=T,yuz=yuz,R=renk,W=W/W.sum(1,keepdims=True),S=S,H=H,J=J,EK=EK)
+    return dict(P=P,N=normal(P,T),T=T,yuz=yuz,W=W/W.sum(1,keepdims=True),S=S,H=H,J=J,EK=EK)
+def donek(J):
+    """kemiklerin döndüğü eklemler, dinlenmede (27,3). Hareket dosyasında kemiğin yeri bu noktayla yazılır: iki kare arası düz geçilirken eklemler birbirinden kopmaz"""
+    bel=np.array([0,109.16,0]);D={'pel':np.array([0,89,0.]),'bel':bel,'gov':bel,'boy':J['boy'],'kaf':J['kaf']}
+    for q in 'LR':
+        for k,j in(('kla','sh'),('ua1','sh'),('ua2','sh'),('fa1','el'),('fa2','el'),('el','wr'),('th1','hi'),('th2','hi'),('sh','kn'),('ft','an'),('tp','tp')):D[k+q]=J[j+q]
+    return np.array([D[k] for k in KEM],float)
 if __name__=='__main__':
     m=pisir();print(len(m['P']),len(m['T']),{k:v.round(1).tolist() for k,v in m['J'].items()});w=np.sort(m['W'],1)[:,::-1];print('dördüncüden sonrası',w[:,4:].sum(1).max(),(w[:,4:].sum(1)>.05).sum())

@@ -12,8 +12,7 @@ enum class PlateColor { RED, BLUE, YELLOW, GREEN, BLACK }
 enum class Status { DONE, SHORT, MISSED, PAUSED }
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
 /** Hareketlerin nasıl gösterildiği. */
-enum class FigureMode(val label: String) { BODY("3B karakter"), DRAWING("2B çizim") }
-enum class SoundPack(val label: String) { GYM("Salon"), SOFT("Yumuşak"), CLICK("Sade") }
+enum class SoundPack(private val tr: String) { GYM("Salon"), SOFT("Yumuşak"), CLICK("Sade"); val label get() = tx(tr) }
 
 fun newId(): String = UUID.randomUUID().toString().take(8)
 
@@ -34,6 +33,7 @@ fun newId(): String = UUID.randomUUID().toString().take(8)
 @Serializable data class Reminder(val title: String, val time: String, val days: Set<Int>, val on: Boolean = true, val sent: String = "", val id: String = newId())
 
 @Serializable data class Settings(
+    val lang: Language = Language.SYSTEM,
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val sound: Boolean = true,
     val soundPack: SoundPack = SoundPack.GYM,
@@ -46,7 +46,6 @@ fun newId(): String = UUID.randomUUID().toString().take(8)
     val goalKg: Double? = null,
     val heightCm: Int? = null,
     val profile: Profile = Profile(),
-    val figure: FigureMode = FigureMode.BODY,
     /** Günde bir kez yeni sürüm var mı diye GitHub'a bakılsın mı. */
     val updates: Boolean = true,
     /** Elle eşlenen hareket adları: Names.key(yazılan) -> kütüphanedeki ad. */
@@ -61,7 +60,7 @@ data class SetItem(val ex: Exercise, val index: Int, val kg: Double, val reps: I
 class Bmi(kg: Double, val cm: Int) {
     private val m2 = cm / 100.0 * cm / 100.0
     val value = Math.round(kg / m2 * 10) / 10.0
-    val label = when { value < 18.5 -> "Zayıf"; value < 25 -> "Normal"; value < 30 -> "Fazla kilolu"; else -> "Obez" }
+    val label = when { value < 18.5 -> tx("Zayıf"); value < 25 -> tx("Normal"); value < 30 -> tx("Fazla kilolu"); else -> tx("Obez") }
     val low = kotlin.math.ceil(18.5 * m2 * 10) / 10; val high = floor(24.9 * m2 * 10) / 10
 }
 data class Stats(val done: Int, val planned: Int, val perfectWeeks: Int) {

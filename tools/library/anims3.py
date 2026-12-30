@@ -41,7 +41,7 @@ def derinsinav():
     a.props=[lambda J,t:[(4,[(3,[((h[0]-9,18.5,s*h[2]),1.6),((h[0]+9,18.5,s*h[2]),1.6)])]+[(3,[((h[0]+x,1.5,s*h[2]),1.4),((h[0]+x,18.5,s*h[2]),1.4)]) for x in(-9,9)]+[(3,[((h[0]+x,1.4,s*h[2]-6),1.4),((h[0]+x,1.4,s*h[2]+6),1.4)]) for x in(-9,9)]) for s in(1,-1)],floor(-95,75)];return a
 def sirtplaka(r=14):
     def f(J,t):
-        u=nrm(sub(J['nek'],J['wai']));n=cross(u,(0,0,1));c=add(lerp(J['wai'],J['nek'],.55),n,-13.4);return [(9,[silindir(add(c,n,-1.6),add(c,n,1.6),r)])]
+        u=nrm(sub(J['nek'],J['wai']));n=cross(u,(0,0,1));c=add(add(J['wai'],u,12),n,-11.6);m=nrm(add(n,u,.135));return [(9,[silindir(add(c,m,-1.6),add(c,m,1.6),r)])]  # sırt belden omuza doğru 8 derece yükselir
     return f
 def agirsinav():return ekle(pushup(),sirtplaka())
 def bantsinav():
@@ -192,10 +192,10 @@ def kbustext():
 def halatustext():
     a=ustext('cable');k=[M(q,arm=(q['arm'][0],8,q['arm'][2],-6 if i==0 else 2)) for i,q in enumerate(a.keys)];a.keys=k;return degis(a,halatuc((-46,5,0),22))
 def agirliksizext():
-    """bara yaslanıp dirsekten bükülerek başı barın altına indirme"""
+    """bara yaslanıp dirsekten bükülerek alnı bara yaklaştırma"""
     y=92;K=[]
     def G(t):q=rad(t);return dict(hip=(-62+83*math.cos(q),14+83*math.sin(q)),torso=90-t,foot=(-62,14.5,8),toe=66,knee=(0,-1,0))
-    A=G(52);S=ordan(A);x=S[0]+math.sqrt(KOL**2-(S[1]-y)**2-25);B=G(26.5);return Anim([M(A,hand=(x,y,16),elbow=(.4,-1,.2)),M(B,head=14,hand=(x,y,16),elbow=(.8,-.6,.2))],[lambda J,t:[('arka',[(3,[((x,y,-60),1.7),((x,y,60),1.7)])])],rail(x,58,y+18),floor(-85,75)],yaw=34)
+    A=G(52);S=ordan(A);x=S[0]+math.sqrt(KOL**2-(S[1]-y)**2-25);B=G(40.5);return Anim([M(A,hand=(x,y,16),elbow=(.4,-1,.2)),M(B,hand=(x,y,16),elbow=(.8,-.6,.2))],[lambda J,t:[('arka',[(3,[((x,y,-60),1.7),((x,y,60),1.7)])])],rail(x,58,y+18),floor(-85,75)],yaw=34)
 def kablobilek():return degis(bilek(),cable((80,6,0)))
 # ---- bacak ----
 def smithon():

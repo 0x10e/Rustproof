@@ -2,6 +2,6 @@
 /* bak.py açar: her hareket bir satır parçası; kareler ya zaman (t) ya açı */
 (async()=>{const q=new URLSearchParams(location.search),K=JSON.parse(q.get('k')),W=+q.get('w'),H=+q.get('h'),cols=+q.get('c'),S=2,c=document.createElement('canvas');c.width=W*S;c.height=H*S;
  try{await UC.hazir();const s=new UC.Sahne(c,{sakla:true}),t=document.createElement('canvas'),n=K.length*ADLAR.length;t.width=W*cols;t.height=H*Math.ceil(n/cols);const x=t.getContext('2d');x.fillStyle=q.get('koyu')==='1'?'#101011':'#fff';x.fillRect(0,0,t.width,t.height);x.imageSmoothingQuality='high';let k=0;
-  ADLAR.forEach((ad,i)=>{const m=UC.bilgi(i);K.forEach((f,j)=>{s.ciz(i,f[0],{yon:f[1]==null?m.yon:m.yon+f[1],egim:f[2]==null?m.egim:f[2],cizim:!!f[3],koyu:q.get('koyu')==='1'});const X=k%cols*W,Y=(k/cols|0)*H;x.drawImage(c,X,Y,W,H);if(!j){x.fillStyle='#07c';x.font='13px Arial';x.fillText(ad,X+4,Y+14);x.fillRect(X,Y,1,H)}k++})});
+  ADLAR.forEach((ad,i)=>{const m=UC.bilgi(i);K.forEach((f,j)=>{s.ciz(i,f[0],{yon:f[1]==null?m.yon:m.yon+f[1],egim:f[2]==null?m.egim:f[2],koyu:q.get('koyu')==='1'});const X=k%cols*W,Y=(k/cols|0)*H;x.drawImage(c,X,Y,W,H);if(!j){x.fillStyle='#07c';x.font='13px Arial';x.fillText(ad,X+4,Y+14);x.fillRect(X,Y,1,H)}k++})});
   o.textContent='TAMAM\n'+t.toDataURL('image/jpeg',.9).slice(23)+'\nSON'}catch(e){o.textContent='HATA '+e+e.stack}})()
 </script>

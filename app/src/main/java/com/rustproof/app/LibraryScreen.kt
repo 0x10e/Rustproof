@@ -25,13 +25,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -69,7 +70,7 @@ fun phase(kind: Int, loop: Int, ms: Long): Float {
 /** Bir turun süresi: kaydırma çubuğu bu kadarını gösterir. */
 fun cycle(kind: Int, loop: Int): Long = when (kind) { 1 -> loop.toLong(); 3 -> 6100L; else -> 3150L }
 
-/** Küçük resimler, tools/karakter/kucuk.py üretir: a açık, k koyu tema; başında c olan 2B çizim. */
+/** Küçük resimler, tools/karakter/kucuk.py üretir: a açık, k koyu tema. */
 private object Thumbs {
     private val kept = LruCache<String, ImageBitmap>(120)
     fun peek(key: String): ImageBitmap? = kept[key]
@@ -77,22 +78,19 @@ private object Thumbs {
 }
 
 @Composable
-fun FigureSwitch(modifier: Modifier = Modifier) = Segments(FigureMode.entries.map { it to it.label }, Store.state.settings.figure, modifier) { v -> Store.update { it.copy(settings = it.settings.copy(figure = v)) } }
-
-@Composable
 internal fun Thumb(i: Int, modifier: Modifier = Modifier.size(56.dp)) {
-    val name = (if (Store.state.settings.figure == FigureMode.DRAWING) "c" else "") + (if (pal.dark) "k" else "a") + i
+    val name = (if (pal.dark) "k" else "a") + i
     val img by key(name) { produceState(Thumbs.peek(name) ?: if (Figure.frozen != null) Thumbs.load(name) else null) { if (value == null) value = withContext(Dispatchers.IO) { Thumbs.load(name) } } }
     Box(modifier) { img?.let { Image(it, null, Modifier.fillMaxSize()) } }
 }
 
 /** Hazır bakış açıları. Yön, çizicinin yaw açısı: -90 yüzüne, 0 yanına, 90 sırtına bakar. null: hareketin kendi açısı. */
-private enum class View(val label: String, val yaw: Float?) { START("İlk açı", null), FRONT("Önden", -90f), SIDE("Yandan", 0f), BACK("Arkadan", 90f) }
+private enum class View(private val tr: String, val yaw: Float?) { START("İlk açı", null), FRONT("Önden", -90f), SIDE("Yandan", 0f), BACK("Arkadan", 90f); val label get() = tx(tr) }
 
-/** Hareketi oynatır: dokununca durur, sürükleyince döner. Altında ilerletme çubuğu, bakış açıları ve görünüm seçimi durur. */
+/** Hareketi oynatır: dokununca durur, sürükleyince döner. Altında ilerletme çubuğu ve bakış açıları durur. */
 @Composable
 private fun Player(i: Int, name: String) {
-    val p = pal; val ctx = LocalContext.current; val line = Store.state.settings.figure == FigureMode.DRAWING; val base = remember(i) { Body.head(i) }
+    val p = pal; val ctx = LocalContext.current; val base = remember(i) { Body.head(i) }
     val still = Stage.broken || Figure.frozen != null; val scope = rememberCoroutineScope(); val span = cycle(base.kind, base.ms)
     // Telefonda animasyonlar kapalıysa duruk başlar, dokununca oynar.
     var on by rememberSaveable { mutableStateOf(Global.getFloat(ctx.contentResolver, Global.ANIMATOR_DURATION_SCALE, 1f) != 0f) }
@@ -107,23 +105,28 @@ private fun Player(i: Int, name: String) {
         val d = (((v.yaw ?: base.yaw) - base.yaw - a) % 360 + 540) % 360 - 180; val e = if (v.yaw == null) 0f else 8f - base.pitch
         swing = scope.launch { animate(0f, 1f, animationSpec = tween(420)) { k, _ -> turn = a + d * k; tilt = b + (e - b) * k } }
     }
-    Box(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(12.dp)).clickable(enabled = base.kind != 2, role = Role.Button, onClickLabel = if (on) "Durdur" else "Oynat") { on = !on }
-        .then(if (still) Modifier else Modifier.spin { d -> swing?.cancel(); view = null; turn -= d.x * .6f; tilt = (base.pitch + tilt + d.y * .4f).coerceIn(-6f, 82f) - base.pitch })
-        .semantics { contentDescription = "$name hareketinin canlandırması" }) {
+    Box(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(12.dp)).clickable(enabled = base.kind != 2, role = Role.Button, onClickLabel = if (on) tx("Durdur") else tx("Oynat")) { on = !on }
+        .then(if (still) Modifier else Modifier.spin { d -> swing?.cancel(); view = null; turn -= d.x * .6f; tilt = (base.pitch + tilt + d.y * .4f).coerceIn(0f, 82f) - base.pitch })
+        .semantics { contentDescription = tx("{0} hareketinin canlandırması", name) }) {
         val size = Modifier.fillMaxWidth().height(336.dp)
         if (still) Box(size, Alignment.Center) { Thumb(i, Modifier.size(288.dp)) }
-        else AndroidView(::BodyView, size) { it.shot = Shot(i, phase(base.kind, base.ms, ms.toLong()), p.dark, base.yaw + turn, base.pitch + tilt, line) }
+        else AndroidView(::BodyView, size.fade(p.bg)) { it.shot = Shot(i, phase(base.kind, base.ms, ms.toLong()), p.dark, base.yaw + turn, base.pitch + tilt) }
     }
     if (base.kind != 2 && !Stage.broken) Row(Modifier.fillMaxWidth().offset(x = (-12).dp).padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconBtn(if (on) Icons.pause else Icons.play, if (on) "Durdur" else "Oynat") { on = !on }
+        IconBtn(if (on) Icons.pause else Icons.play, if (on) tx("Durdur") else tx("Oynat")) { on = !on }
         Scrub({ ms / span }, Modifier.weight(1f)) { on = false; ms = it * (span - 1) }
         Box(Modifier.padding(start = 8.dp).offset(x = 12.dp).heightIn(min = 44.dp).clip(RoundedCornerShape(12.dp)).background(if (slow) p.ink else p.surface).toggleable(slow, role = Role.Switch) { slow = it; on = true }.padding(horizontal = 16.dp), Alignment.Center) {
-            Text("Yavaş", style = Type.item.copy(fontSize = Type.meta.fontSize), color = if (slow) p.bg else p.ink)
+            Text(tx("Yavaş"), style = Type.item.copy(fontSize = Type.meta.fontSize), color = if (slow) p.bg else p.ink)
         }
     }
     if (!Stage.broken) Segments(View.entries.map { it to it.label }, view, Modifier.padding(top = 8.dp)) { face(it) }
-    Text(if (Stage.broken) "Bu telefon canlandırmayı çizemiyor, hazır resmi görüyorsun." else "Parmağını üstünde kaydırarak da çevirebilirsin.", Modifier.fillMaxWidth().padding(vertical = 16.dp), style = Type.meta, color = p.muted, textAlign = TextAlign.Center)
-    FigureSwitch(Modifier.padding(bottom = 24.dp))
+    Text(if (Stage.broken) tx("Bu telefon canlandırmayı çizemiyor, hazır resmi görüyorsun.") else tx("Parmağını üstünde kaydırarak da çevirebilirsin."), Modifier.fillMaxWidth().padding(vertical = 16.dp), style = Type.meta, color = p.muted, textAlign = TextAlign.Center)
+}
+
+/** Kareye sığmayan yüksek makine kenarda kesilmiş durmasın, zemine karışsın. */
+private fun Modifier.fade(c: Color) = drawWithContent {
+    drawContent(); val z = c.copy(alpha = 0f)
+    drawRect(Brush.horizontalGradient(0f to c, .03f to z, .97f to z, 1f to c)); drawRect(Brush.verticalGradient(0f to c, .04f to z))
 }
 
 /** Hareketi elle ileri geri sardıran çubuk. */
@@ -131,7 +134,7 @@ private fun Player(i: Int, name: String) {
 @Composable
 private fun Scrub(at: () -> Float, modifier: Modifier, onMove: (Float) -> Unit) {
     val p = pal
-    Slider(at(), onMove, modifier.semantics { contentDescription = "Hareketin neresinde" },
+    Slider(at(), onMove, modifier.semantics { contentDescription = tx("Hareketin neresinde") },
         thumb = { Box(Modifier.size(20.dp).clip(CircleShape).background(p.ink)) },
         track = { s -> Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(p.raised)) { Box(Modifier.fillMaxWidth(s.value).fillMaxHeight().background(p.ink)) } })
 }
@@ -163,7 +166,7 @@ private fun Modifier.spin(onTurn: (Offset) -> Unit) = pointerInput(Unit) {
 
 @Composable
 fun MovesScreen() = Column(Modifier.fillMaxSize()) {
-    Box(Modifier.padding(horizontal = 24.dp)) { Header("Hareketler") { Nav.open(Page.Settings) } }
+    Box(Modifier.padding(horizontal = 24.dp)) { Header(tx("Hareketler")) { Nav.open(Page.Settings) } }
     MoveList(Modifier.weight(1f))
 }
 
@@ -173,10 +176,10 @@ fun PickScreen(w: Int, own: Boolean = false) = Column(Modifier.fillMaxSize().sys
     val day = Store.state.plan(own)[w]; val start = rememberSaveable { day?.exercises.orEmpty().map { it.id } }
     // Yanlışlıkla çıkarılıp geri seçilen hareket, ayarlanmış set ve kilosuyla döner.
     val before = remember { day?.exercises.orEmpty() }
-    PageBar("Hareket seç", { Nav.back() })
+    PageBar(tx("Hareket seç"), { Nav.back() })
     MoveList(Modifier.weight(1f), w, own) { toggleMove(w, it, own, before) }
     val n = day?.exercises?.size ?: 0
-    Btn(if (n == 0) "Tamam" else "Tamam, $n hareket", { Nav.fresh = day!!.exercises.map { it.id }.filter { it !in start }.singleOrNull(); Nav.back() }, Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp, bottom = 16.dp), enabled = n > 0)
+    Btn(if (n == 0) tx("Tamam") else tx("Tamam, {0} hareket", n), { Nav.fresh = day!!.exercises.map { it.id }.filter { it !in start }.singleOrNull(); Nav.back() }, Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp, bottom = 16.dp), enabled = n > 0)
 }
 
 private fun AppState.has(w: Int, name: String, own: Boolean) = plan(own)[w]?.exercises.orEmpty().any { it.name == name }
@@ -189,7 +192,7 @@ private fun AppState.toggled(w: Int, name: String, own: Boolean, before: List<Ex
 }
 private fun toggleMove(w: Int, name: String, own: Boolean, before: List<Exercise>) { Fx.step(); Store.update { it.toggled(w, name, own, before) } }
 /** Kütüphaneden bir güne ekler. Gün dinlenme günüyse yeni bir antrenman açar. */
-private fun addMove(w: Int, name: String) = if (Store.state.has(w, name, false)) Nav.say("${dayName(w)} gününde zaten var.") else Nav.change("${dayName(w)} gününe eklendi.") { it.toggled(w, name, false) }
+private fun addMove(w: Int, name: String) = if (Store.state.has(w, name, false)) Nav.say(tx("{0} gününde zaten var.", dayName(w))) else Nav.change(tx("{0} gününe eklendi.", dayName(w))) { it.toggled(w, name, false) }
 
 @Composable
 private fun MoveList(modifier: Modifier = Modifier, w: Int? = null, draft: Boolean = false, onPick: (String) -> Unit = {}) = Column(modifier) {
@@ -203,10 +206,10 @@ private fun MoveList(modifier: Modifier = Modifier, w: Int? = null, draft: Boole
     val filter = "$q|$muscle|$gear"; var shown by rememberSaveable { mutableStateOf(filter) }
     LaunchedEffect(filter) { if (shown != filter) { shown = filter; list.scrollToItem(0) } }
     Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 8.dp), Arrangement.spacedBy(8.dp)) {
-        Field(q, "${Library.all.size} hareket içinde ara") { q = it }
+        Field(q, tx("{0} hareket içinde ara", Library.all.size)) { q = it }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Filter(muscle?.let { Library.muscles[it] } ?: "Bütün kaslar", Modifier.weight(1f)) { sheet = "kas" }
-            Filter(gear ?: "Bütün ekipman", Modifier.weight(1f)) { sheet = "ekipman" }
+            Filter(muscle?.let { Library.muscles[it] } ?: tx("Bütün kaslar"), Modifier.weight(1f)) { sheet = "kas" }
+            Filter(gear?.let { tx(it) } ?: tx("Bütün ekipman"), Modifier.weight(1f)) { sheet = "ekipman" }
         }
     }
     val flat = q.isNotBlank() || muscle != null
@@ -216,11 +219,11 @@ private fun MoveList(modifier: Modifier = Modifier, w: Int? = null, draft: Boole
     val rows = remember(hits, flat) { if (flat) hits else Library.muscles.keys.withIndex().flatMap { (n, k) -> val g = hits.filter { Library.all[it].k == k }; if (g.isEmpty()) g else listOf(-1 - n) + g } }
     LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 24.dp, end = 24.dp, bottom = 24.dp)) {
         if (w != null) {
-            itemsIndexed(own) { _, n -> ListRow(n, "Kendi hareketin", trail = { Icon(if (n in chosen) Icons.check else Icons.plus, if (n in chosen) "Seçili" else null, Modifier.size(20.dp), tint = if (n in chosen) pal.ink else pal.muted) }) { onPick(n) }; Line() }
+            itemsIndexed(own) { _, n -> ListRow(n, tx("Kendi hareketin"), trail = { Icon(if (n in chosen) Icons.check else Icons.plus, if (n in chosen) tx("Seçili") else null, Modifier.size(20.dp), tint = if (n in chosen) pal.ink else pal.muted) }) { onPick(n) }; Line() }
             val t = q.trim()
-            if (t.isNotEmpty() && Library.indexOf(t) < 0 && own.none { it.equals(t, true) }) item { ListRow("\"$t\" ekle", "Kendi hareketin olarak", trail = { Icon(Icons.plus, null, Modifier.size(20.dp), tint = pal.muted) }) { onPick(t) }; Line() }
+            if (t.isNotEmpty() && Library.indexOf(t) < 0 && !(Lang.en && Library.all.any { it.e.equals(t, true) }) && own.none { it.equals(t, true) }) item { ListRow(tx("\"{0}\" ekle", t), tx("Kendi hareketin olarak"), trail = { Icon(Icons.plus, null, Modifier.size(20.dp), tint = pal.muted) }) { onPick(t) }; Line() }
         }
-        if (hits.isEmpty()) item { Text("Eşleşen hareket yok. Başka bir kelime dene ya da filtreyi kaldır.", Modifier.padding(vertical = 24.dp), style = Type.meta, color = pal.muted) }
+        if (hits.isEmpty()) item { Text(tx("Eşleşen hareket yok. Başka bir kelime dene ya da filtreyi kaldır."), Modifier.padding(vertical = 24.dp), style = Type.meta, color = pal.muted) }
         itemsIndexed(rows, key = { _, r -> r }, contentType = { _, r -> r < 0 }) { n, r ->
             if (r < 0) Text(Library.muscles.values.elementAt(-1 - r), Modifier.padding(top = if (n == 0) 24.dp else 32.dp, bottom = 8.dp).semantics { heading() }, style = Type.head)
             else {
@@ -228,30 +231,30 @@ private fun MoveList(modifier: Modifier = Modifier, w: Int? = null, draft: Boole
                 Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { Nav.open(Page.Info(r, w ?: 0, draft)) }.heightIn(min = 72.dp).padding(vertical = 8.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
                     Thumb(r)
                     Column(Modifier.weight(1f)) {
-                        Text(m.a, style = Type.item)
-                        Text(if (muscle != null || (q.isBlank() && gear == null)) m.q else "${Library.muscles[m.k]}, ${m.q.lowercase(java.util.Locale.forLanguageTag("tr-TR"))}", style = Type.meta, color = pal.muted)
+                        Text(m.title, style = Type.item)
+                        Text(if (muscle != null || (q.isBlank() && gear == null)) tx(m.q) else "${Library.muscles[m.k]}, ${lower(tx(m.q))}", style = Type.meta, color = pal.muted)
                     }
                     if (w == null) Icon(Icons.chevron, null, Modifier.size(20.dp), tint = pal.muted)
-                    else Tick(m.a in chosen, m.a) { onPick(m.a) }
+                    else Tick(m.a in chosen, m.title) { onPick(m.a) }
                 }
                 if (n < rows.lastIndex && rows[n + 1] >= 0) Line()
             }
         }
     }
     when (sheet) {
-        "kas" -> Choice("Kas grubu", Library.muscles.map { (k, l) -> Triple(k, l, Library.all.count { it.k == k }) }, muscle, { sheet = null }) { muscle = it }
-        "ekipman" -> Choice("Ekipman", Library.gear.map { g -> Triple(g, g, Library.all.count { it.q == g }) }, gear, { sheet = null }) { gear = it }
+        "kas" -> Choice(tx("Kas grubu"), Library.muscles.map { (k, l) -> Triple(k, l, Library.all.count { it.k == k }) }, muscle, { sheet = null }) { muscle = it }
+        "ekipman" -> Choice(tx("Ekipman"), Library.gear.map { g -> Triple(g, tx(g), Library.all.count { it.q == g }) }, gear, { sheet = null }) { gear = it }
     }
 }
 
 /** 48 dp dokunma alanı içinde yuvarlak seçim kutusu. */
 @Composable
-private fun Tick(on: Boolean, name: String, onClick: () -> Unit) = Box(Modifier.offset(x = 8.dp).size(48.dp).clip(CircleShape).toggleable(on, role = Role.Checkbox) { onClick() }.semantics { contentDescription = name + if (on) " çıkar" else " ekle" }, Alignment.Center) {
+private fun Tick(on: Boolean, name: String, onClick: () -> Unit) = Box(Modifier.offset(x = 8.dp).size(48.dp).clip(CircleShape).toggleable(on, role = Role.Checkbox) { onClick() }.semantics { contentDescription = if (on) tx("{0} çıkar", name) else tx("{0} ekle", name) }, Alignment.Center) {
     Box(Modifier.size(32.dp).clip(CircleShape).background(if (on) pal.ink else pal.surface), Alignment.Center) { Icon(if (on) Icons.check else Icons.plus, null, Modifier.size(20.dp), tint = if (on) pal.bg else pal.ink) }
 }
 
 @Composable
-private fun Filter(text: String, modifier: Modifier, onClick: () -> Unit) = Row(modifier.clip(RoundedCornerShape(12.dp)).background(pal.surface).clickable(role = Role.Button, onClickLabel = "Seç", onClick = onClick).heightIn(min = 48.dp).padding(start = 16.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun Filter(text: String, modifier: Modifier, onClick: () -> Unit) = Row(modifier.clip(RoundedCornerShape(12.dp)).background(pal.surface).clickable(role = Role.Button, onClickLabel = tx("Seç"), onClick = onClick).heightIn(min = 48.dp).padding(start = 16.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
     Text(text, Modifier.weight(1f), style = Type.item.copy(fontSize = Type.meta.fontSize), maxLines = 1, overflow = TextOverflow.Ellipsis)
     Icon(Icons.down, null, Modifier.size(20.dp), tint = pal.muted)
 }
@@ -260,9 +263,9 @@ private fun Filter(text: String, modifier: Modifier, onClick: () -> Unit) = Row(
 private fun Choice(title: String, options: List<Triple<String, String, Int>>, selected: String?, onClose: () -> Unit, onPick: (String?) -> Unit) = Sheet(onClose) {
     Text(title, Modifier.padding(bottom = 8.dp), style = Type.head)
     LazyColumn(Modifier.weight(1f, false)) {
-        itemsIndexed(listOf<Triple<String?, String, Int>>(Triple(null, "Hepsi", Library.all.size)) + options) { i, (k, l, n) ->
+        itemsIndexed(listOf<Triple<String?, String, Int>>(Triple(null, tx("Hepsi"), Library.all.size)) + options) { i, (k, l, n) ->
             if (i > 0) Line()
-            ListRow(l, "$n hareket", trail = { if (k == selected) Icon(Icons.check, "Seçili", Modifier.size(20.dp)) }) { onPick(k); onClose() }
+            ListRow(l, tx("{0} hareket", n), trail = { if (k == selected) Icon(Icons.check, tx("Seçili"), Modifier.size(20.dp)) }) { onPick(k); onClose() }
         }
     }
 }
@@ -271,45 +274,35 @@ private fun Choice(title: String, options: List<Triple<String, String, Int>>, se
 fun InfoScreen(i: Int, w: Int, own: Boolean = false) {
     val m = Library.all.getOrNull(i) ?: run { LaunchedEffect(Unit) { Nav.back() }; return }
     var days by remember { mutableStateOf(false) }
-    val tr = java.util.Locale.forLanguageTag("tr-TR")
     Column(Modifier.fillMaxSize().systemBarsPadding()) {
-        PageBar(m.a, { Nav.back() })
+        PageBar(m.title, { Nav.back() })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
-            Player(i, m.a)
+            Player(i, m.title)
             Text(Library.muscles[m.k].orEmpty(), style = Type.item)
-            val help = m.y.joinToString(", ") { Library.muscles[it].orEmpty().lowercase(tr) }
-            Text((if (help.isEmpty()) "" else (if (m.k in setOf("tum", "kardiyo", "esneme")) "" else "Yardımcı: ") + help + ". ").replaceFirstChar { it.titlecase(tr) } + m.q, style = Type.meta, color = pal.muted)
-            Text(m.e, style = Type.meta, color = pal.muted)
-            Section("Nasıl yapılır")
-            m.s.forEachIndexed { n, t ->
+            val help = m.y.joinToString(", ") { lower(Library.muscles[it].orEmpty()) }
+            Text((if (help.isEmpty()) "" else (if (m.k in setOf("tum", "kardiyo", "esneme")) "" else tx("Yardımcı: ")) + help + ". ").replaceFirstChar { it.titlecase(Lang.locale) } + tx(m.q), style = Type.meta, color = pal.muted)
+            if (!Lang.en) Text(m.e, style = Type.meta, color = pal.muted)
+            Section(tx("Nasıl yapılır"))
+            m.steps.forEachIndexed { n, t ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.spacedBy(16.dp)) {
                     Text("${n + 1}", Modifier.width(16.dp), style = Type.item, color = pal.muted)
                     Text(t, Modifier.weight(1f), style = Type.body)
                 }
             }
             Column(Modifier.padding(top = 16.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(pal.surface).padding(16.dp)) {
-                Text("Dikkat", style = Type.item); Text(m.d, Modifier.padding(top = 4.dp), style = Type.body)
+                Text(tx("Dikkat"), style = Type.item); Text(m.care, Modifier.padding(top = 4.dp), style = Type.body)
             }
-            if (m.c != null && Store.state.settings.figure == FigureMode.DRAWING) {
-                val ctx = LocalContext.current
-                val img = remember(m.c) { runCatching { ctx.assets.open("cizim/${m.c}.webp").use { BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull() }
-                if (img != null) {
-                    Section("Çizim")
-                    Image(img, "${m.a} hareketinin iki aşaması", Modifier.fillMaxWidth().aspectRatio(img.width / img.height.toFloat()), contentScale = ContentScale.Fit, colorFilter = ColorFilter.tint(pal.ink))
-                    Text("Everkinetic, CC BY-SA 4.0", Modifier.padding(top = 8.dp), style = Type.label, color = pal.muted)
-                }
-            }
-            Store.state.best[m.a]?.let { b -> Section("Rekorun"); ListRow(load(b.kg, b.reps, m.a), longDate(b.at)) }
+            Store.state.best[m.a]?.let { b -> Section(tx("Rekorun")); ListRow(load(b.kg, b.reps, m.a), longDate(b.at)) }
         }
         val on = w > 0 && Store.state.has(w, m.a, own)
-        Btn(if (on) "Günden çıkar" else if (w > 0) "${dayName(w)} gününe ekle" else "Programa ekle", { if (w > 0) { toggleMove(w, m.a, own, emptyList()); Nav.back() } else days = true }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp))
+        Btn(if (on) tx("Günden çıkar") else if (w > 0) tx("{0} gününe ekle", dayName(w)) else tx("Programa ekle"), { if (w > 0) { toggleMove(w, m.a, own, emptyList()); Nav.back() } else days = true }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp))
     }
     if (days) Sheet({ days = false }) {
-        Text("Hangi güne?", Modifier.padding(bottom = 8.dp), style = Type.head)
+        Text(tx("Hangi güne?"), Modifier.padding(bottom = 8.dp), style = Type.head)
         Column(Modifier.weight(1f, false).verticalScroll(rememberScrollState())) {
             for (d in 1..7) {
                 if (d > 1) Line()
-                ListRow(dayName(d), Store.state.program[d]?.name ?: "Dinlenme günü", trail = { Icon(Icons.plus, null, Modifier.size(20.dp), tint = pal.muted) }) { days = false; addMove(d, m.a) }
+                ListRow(dayName(d), Store.state.program[d]?.title ?: tx("Dinlenme günü"), trail = { Icon(Icons.plus, null, Modifier.size(20.dp), tint = pal.muted) }) { days = false; addMove(d, m.a) }
             }
         }
     }

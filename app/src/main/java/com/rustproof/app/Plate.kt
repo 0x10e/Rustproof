@@ -33,7 +33,7 @@ fun PlateProgress(items: List<SetItem>, color: PlateColor, size: Dp, modifier: M
     val fills = items.map { s ->
         key(s.key) { animateFloatAsState(if (s.done) 1f else 0f, spring(dampingRatio = .62f, stiffness = 520f), label = "dilim") }
     }
-    Box(modifier.size(size).clearAndSetSemantics { contentDescription = "${items.size} setin $done tanesi tamam" }, contentAlignment = Alignment.Center) {
+    Box(modifier.size(size).clearAndSetSemantics { contentDescription = tx("{0} setin {1} tanesi tamam", items.size, done) }, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             if (items.isEmpty()) return@Canvas
             val r = this.size.minDimension / 2 * .97f; val n = items.size; val each = 360f / n
@@ -53,7 +53,7 @@ fun PlateProgress(items: List<SetItem>, color: PlateColor, size: Dp, modifier: M
         }
         if (showCount) Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("$done", style = Type.plate(numberSize), color = p.ink)
-            Text("/ ${items.size} set", style = Type.meta, color = p.muted)
+            Text(tx("/ {0} set", items.size), style = Type.meta, color = p.muted)
         }
     }
 }

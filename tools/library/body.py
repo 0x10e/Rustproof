@@ -14,6 +14,14 @@ def lerp(a,b,t):
     if isinstance(a,(tuple,list)):return tuple(lerp(x,y,t) for x,y in zip(a,b))
     if isinstance(a,(int,float)) and isinstance(b,(int,float)):return a+(b-a)*t
     return a
+def egri(a,b,p,n,u):
+    """a ile b arası, komşu anahtarlar p ve n'ye göre yumuşak geçer: anahtarda hız birden değişmez, değer iki anahtarın dışına taşmaz"""
+    if isinstance(a,(tuple,list)) and isinstance(b,(tuple,list)):
+        g=lambda v,i:v[i] if isinstance(v,(tuple,list)) and len(v)==len(a) else None
+        return tuple(egri(x,y,g(p,i),g(n,i),u) for i,(x,y) in enumerate(zip(a,b)))
+    if not(isinstance(a,(int,float)) and isinstance(b,(int,float))):return lerp(a,b,u)
+    f=b-a;h=lambda e:f if not isinstance(e,(int,float)) else 0 if e*f<=0 else 2*e*f/(e+f)
+    k=h(a-p if isinstance(p,(int,float)) else None);m=h(n-b if isinstance(n,(int,float)) else None);return a+u*k+u*u*(3*f-2*k-m)+u*u*u*(k+m-2*f)
 rad=math.radians
 def D(a,o=0,s=1):
     """a: 0 aşağı, 90 ileri, 180 yukarı, -90 geri. o: dışa açılma."""
@@ -116,14 +124,14 @@ class Anim:
     def pose(s,t):
         K=s.keys
         if len(K)==1:return dict(K[0])
-        x=t*(len(K)-1);i=min(int(x),len(K)-2);a,b=K[i],K[i+1];u=x-i;o={}
+        x=t*(len(K)-1);i=min(int(x),len(K)-2);a,b=K[i],K[i+1];u=x-i;o={};P=K[i-1] if i else K[-2] if s.dongu else {};N=K[i+2] if i+2<len(K) else K[1] if s.dongu else {}
         for k in set(a)|set(b):
             va,vb=a.get(k),b.get(k)
             if isinstance(va,list) or isinstance(vb,list):
                 va,vb=[0 if v is None and k=='duz' else v for v in(va,vb)]
                 es=lambda v:v if isinstance(v,list) else [v,(v[0],v[1],-v[2])] if v and k in('hand','foot') else [v,v]
-                o[k]=[lerp(p,q,u) for p,q in zip(es(va),es(vb))]
+                p_,n_=[es(v) if v is not None else [None]*2 for v in(P.get(k),N.get(k))];o[k]=[egri(x_,y_,p_[j],n_[j],u) for j,(x_,y_) in enumerate(zip(es(va),es(vb)))]
             elif va is None or vb is None:
                 v=va if vb is None else vb;o[k]=v if not isinstance(v,(int,float)) else lerp(va or 0,vb or 0,u)
-            else:o[k]=lerp(va,vb,u)
+            else:o[k]=egri(va,vb,P.get(k),N.get(k),u)
         return o

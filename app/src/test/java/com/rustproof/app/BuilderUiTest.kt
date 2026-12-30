@@ -62,7 +62,7 @@ class BuilderUiTest : UiBase() {
         val a = Store.state.own[1]!!; desc("Geri"); assertEquals(a, Store.state.own[1])
     }
 }
-@org.robolectric.annotation.Config(sdk = [31], qualifiers = "w360dp-h640dp-xhdpi")
+@org.robolectric.annotation.Config(sdk = [31], qualifiers = "tr-rTR-w360dp-h640dp-xhdpi")
 class BuilderSmallTest : UiBase() {
     @Test fun kucukEkran() {
         org.robolectric.RuntimeEnvironment.setFontScale(1.3f)

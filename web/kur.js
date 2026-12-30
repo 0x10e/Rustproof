@@ -2,10 +2,10 @@
 window.KUR=(()=>{
 const D=window.PROGRAMLAR,LIB=window.LIBRARY,RENK={RED:'kirmizi',BLUE:'mavi',YELLOW:'sari',GREEN:'yesil',BLACK:'siyah'},RL=Object.values(RENK);
 const KAS={gogus:'Göğüs',sirt:'Sırt',omuz:'Omuz',trapez:'Trapez',biceps:'Biceps',triceps:'Triceps',onkol:'Ön kol',karin:'Karın',bel:'Bel',kalca:'Kalça',onbacak:'Ön bacak',arkabacak:'Arka bacak',icbacak:'İç bacak',baldir:'Baldır',boyun:'Boyun',tum:'Tüm vücut',kardiyo:'Kardiyo',esneme:'Esneme'};
-const LV=['Yeni','Orta','İleri'],HEDEF={kas:'Kas',guc:'Güç',form:'Form'},YER={salon:'Salon',dambil:'Dambıl',vucut:'Aletsiz'};
+const LV=[tr('Yeni'),tr('Orta'),tr('İleri')],HEDEF={kas:tr('Kas'),guc:tr('Güç'),form:tr('Form')},YER={salon:tr('Salon'),dambil:tr('Dambıl'),vucut:tr('Aletsiz')};
 const lc=s=>String(s).toLocaleLowerCase('tr'),low=s=>lc(s).replace(/[ıçğöşü]/g,c=>'icgosu'['ıçğöşü'.indexOf(c)]),fold=s=>low(s).trim();
 const IDX=new Map(LIB.map((x,i)=>[lc(x.a).trim(),i])),at=n=>IDX.get(lc(n).trim())??-1,find=n=>LIB[at(n)];
-const nid=()=>'e'+Math.random().toString(36).slice(2,9),nf=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:1}),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const nid=()=>'e'+Math.random().toString(36).slice(2,9),nf=n=>Number(n).toLocaleString(INGILIZCE?'en-US':'tr-TR',{maximumFractionDigits:1}),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const bmi=(kg,cm)=>Math.round(kg/(cm/100)/(cm/100)*10)/10;
 
 /* ---- program kurma ---- */
@@ -15,16 +15,16 @@ function inRow(d){let m=0;for(let s=1;s<8;s++){let i=0;while(i<7&&d.includes((s-
 function traits(cm,kg,p){const t=new Set();if(cm&&p.span){const k=p.span/cm;if(k>=1.04)t.add('uzunkol');if(k<=.97)t.add('kisakol')}if(cm&&p.leg){const k=p.leg/cm;if(k>=.48)t.add('uzunbacak');if(k<=.43)t.add('kisabacak')}if(cm&&kg&&bmi(kg,cm)>=30)t.add('agir');return t}
 const fits=p=>D.tur.filter(t=>t.yer.includes(p.gear)&&(t.gun[p.days.length]||p.days.length===1&&t.id==='tum'));
 /* yazıyla istenen tür, yer ve gün sayısı bir araya gelmiyorsa nedeni */
-function refuse(id,p){const s=id&&split(id),yer={salon:'salonda',dambil:'dambılla',vucut:'aletsiz'}[p.gear];if(s&&!s.yer.includes(p.gear))return`${s.ad} programı ${yer} olmuyor. Başka bir tür dene.`;
- const c=s?counts(s):[...new Set(D.tur.filter(t=>t.yer.includes(p.gear)).flatMap(counts))].sort((a,b)=>a-b),l=c.length>1?c.slice(0,-1).join(', ')+' ya da '+c.at(-1):c.join('');
- return c.includes(p.days.length)||p.days.length===1&&(!s||s.id==='tum')?null:`${s?s.ad+' programı':yer.charAt(0).toUpperCase()+yer.slice(1)+' program'} haftada ${l} gün olur. Gün sayısını değiştir.`}
+function refuse(id,p){const s=id&&split(id),yer={salon:tr('salonda'),dambil:tr('dambılla'),vucut:tr('aletsiz')}[p.gear];if(s&&!s.yer.includes(p.gear))return tr('{0} programı {1} olmuyor. Başka bir tür dene.',tr(s.ad),yer);
+ const c=s?counts(s):[...new Set(D.tur.filter(t=>t.yer.includes(p.gear)).flatMap(counts))].sort((a,b)=>a-b),l=c.length>1?c.slice(0,-1).join(', ')+tr(' ya da ')+c.at(-1):c.join('');
+ return c.includes(p.days.length)||p.days.length===1&&(!s||s.id==='tum')?null:tr('{0} haftada {1} gün olur. Gün sayısını değiştir.',s?tr('{0} programı',tr(s.ad)):(w=>w.charAt(0).toUpperCase()+w.slice(1))(tr('{0} program',yer)),l)}
 function recommend(p){const n=p.days.length,g=p.goal==='guc'&&p.gear==='salon',id=n<=2?'tum':n===3?(inRow(p.days)>=3&&p.gear!=='vucut'?'icb':g?'guc':'tum'):n===4?(g?'guc':'ustalt'):n===5?'karma':'icb',f=fits(p);return f.some(t=>t.id===id)?id:f[0]?.id||'tum'}
 function why(id,p,cm,kg){const o=[],n=p.days.length,t=traits(cm,kg,p),ad=q=>JSON.stringify(picks(id,p,q).map(x=>[...x[1]])),degisti=k=>t.has(k)&&ad(t)!==ad(new Set([...t].filter(q=>q!==k)));
- o.push(id===recommend(p)?{tum:`Haftada ${n} günde her kası sık çalıştırmanın en iyi yolu tüm vücut.`,ustalt:'4 günde her kas haftada iki kez çalışır, arada dinlenir.',icb:n===3?'Günlerin art arda. Kaslar ayrıldığı için dinlenmeye zaman kalır.':'6 günde her kas haftada iki kez çalışır.',karma:'5 günde her kas haftada iki kez çalışır, tek bir güne yığılmaz.'}[id]||'Hedefin güç olduğu için squat, bench, deadlift ve press üzerine kurulu.':split(id).n);
- if(p.gear==='salon'){if(degisti('uzunbacak'))o.push('Bacakların uzun: squat yerine gövden dik kalan hareketler öne alındı.');if(t.has('kisabacak'))o.push('Bacakların kısa: squat sana rahat gelir.');if(id==='guc'&&t.has('uzunkol'))o.push('Kolların uzun: deadlift sana rahat gelir.');else if(degisti('uzunkol'))o.push('Kolların uzun: itişte dambıl öne alındı.');if(degisti('kisakol'))o.push('Kolların kısa: yerden deadlift yerine Romanian deadlift seçildi.')}
- if(degisti('agir'))o.push('Barfiks ve şınavın kolay halleri seçildi.');
- if(!p.lv&&n>=5)o.push('Yeni başlıyorsan 3 gün tüm vücut daha iyi toparlatır. Gün azaltmanı öneririm.');
- if(cm&&kg){const b=bmi(kg,cm);if(b>=27&&!p.lv&&p.goal!=='form')o.push(`Vücut kitle indeksin ${nf(b)}. Yağ yakmak istiyorsan hedefi Form yap.`);if(b<18.5&&p.goal==='form')o.push(`Vücut kitle indeksin ${nf(b)}. Hedefi Kas yapmak daha uygun.`)}
+ o.push(id===recommend(p)?{tum:tr('Haftada {0} günde her kası sık çalıştırmanın en iyi yolu tüm vücut.',n),ustalt:tr('4 günde her kas haftada iki kez çalışır, arada dinlenir.'),icb:n===3?tr('Günlerin art arda. Kaslar ayrıldığı için dinlenmeye zaman kalır.'):tr('6 günde her kas haftada iki kez çalışır.'),karma:tr('5 günde her kas haftada iki kez çalışır, tek bir güne yığılmaz.')}[id]||tr('Hedefin güç olduğu için squat, bench, deadlift ve press üzerine kurulu.'):tr(split(id).n));
+ if(p.gear==='salon'){if(degisti('uzunbacak'))o.push(tr('Bacakların uzun: squat yerine gövden dik kalan hareketler öne alındı.'));if(t.has('kisabacak'))o.push(tr('Bacakların kısa: squat sana rahat gelir.'));if(id==='guc'&&t.has('uzunkol'))o.push(tr('Kolların uzun: deadlift sana rahat gelir.'));else if(degisti('uzunkol'))o.push(tr('Kolların uzun: itişte dambıl öne alındı.'));if(degisti('kisakol'))o.push(tr('Kolların kısa: yerden deadlift yerine Romanian deadlift seçildi.'))}
+ if(degisti('agir'))o.push(tr('Barfiks ve şınavın kolay halleri seçildi.'));
+ if(!p.lv&&n>=5)o.push(tr('Yeni başlıyorsan 3 gün tüm vücut daha iyi toparlatır. Gün azaltmanı öneririm.'));
+ if(cm&&kg){const b=bmi(kg,cm);if(b>=27&&!p.lv&&p.goal!=='form')o.push(tr('Vücut kitle indeksin {0}. Yağ yakmak istiyorsan hedefi Form yap.',nf(b)));if(b<18.5&&p.goal==='form')o.push(tr('Vücut kitle indeksin {0}. Hedefi Kas yapmak daha uygun.',nf(b)))}
  return o}
 function options(slot,p,t){for(const k of ['agir','uzunbacak','uzunkol','kisakol'])if(t.has(k)&&!(!p.lv&&slot==='kalca')){const l=D.beden[k]?.[p.gear]?.[slot];if(l)return l}const y=D.yuva[slot];return!p.lv&&y[p.gear+'_yeni']||y[p.gear]||[]}
 function round(kg,q,k){const f=(a,m)=>Math.max(m,Math.floor(kg/a)*a);return q==='Dambıl'?kg<10?f(1,2):f(2,0):q==='Halter'||q==='Smith'?f(2.5,k==='biceps'?10:20):q==='EZ bar'?f(2.5,10):f(2.5,2.5)}
@@ -40,15 +40,15 @@ function picks(id,p,t){const s=split(id),days=[...p.days].sort((a,b)=>a-b),lv=p.
 function build(id,p,cm,kg,best={}){const days=[...p.days].sort((a,b)=>a-b),lv=p.lv,o={},base=Math.min(kg??60,cm?25*cm/100*cm/100:85);
  picks(id,p,traits(cm,kg,p)).forEach(([d,used],i)=>{const al=new Set(used.keys()),ex=[...used].map(([n,rol])=>{const az=!(best[n]?.kg>0)&&D.kat[n]&&D.kat[n][lv]*base<16,ad=az&&D.hafif[n]?.find(q=>!al.has(q))||n;al.add(ad);return exercise(ad,rol,p,id==='guc'||days.length<=D.ek,days.length,base,best[ad])});
   if(p.goal==='form')ex.push({id:nid(),n:p.gear==='salon'?'Tempolu yürüyüş':'Açık hava yürüyüşü',s:1,r:15,kg:0});o[days[i]]={name:d.ad,color:RENK[d.renk],ex}});return o}
-const draft=(id,p,cm,kg,best,extra=[])=>{const k=id||recommend(p);return{title:split(k).ad,why:[...extra,...why(k,p,cm,kg)],prog:build(k,p,cm,kg,best),split:k,notes:{}}};
+const draft=(id,p,cm,kg,best,extra=[])=>{const k=id||recommend(p);return{title:tr(split(k).ad),why:[...extra,...why(k,p,cm,kg)],prog:build(k,p,cm,kg,best),split:k,notes:{}}};
 const BUYUK=['gogus','sirt','omuz','onbacak','arkabacak','kalca','biceps','triceps','karin','baldir'];
-function weekly(ps){const n={};for(const e of ps.flatMap(x=>x.ex)){const m=find(e.n);if(m){n[m.k]=(n[m.k]||0)+e.s;for(const y of m.y)n[y]=(n[y]||0)+e.s/2}}return Object.keys(n).length?BUYUK.map(k=>[KAS[k],n[k]||0]):[]}
+function weekly(ps){const n={};for(const e of ps.flatMap(x=>x.ex)){const m=find(e.n);if(m){n[m.k]=(n[m.k]||0)+e.s;for(const y of m.y)n[y]=(n[y]||0)+e.s/2}}return Object.keys(n).length?BUYUK.map(k=>[tr(KAS[k]),n[k]||0]):[]}
 function starter(name,best){const m=find(name),u=m?.u,kg=m?.k==='kardiyo'?0:!m?20:{Halter:20,Makine:20,Smith:20,'Dambıl':10,Plaka:10,Kablo:15,'EZ bar':15,Kettlebell:12,'Sağlık topu':6}[m.q]??0;return{id:nid(),n:m?.a||name.slice(0,40),s:u==='dk'?1:m?.k==='esneme'?2:3,r:best?.r||(u==='sn'?30:u==='dk'?15:10),kg:best?best.kg:kg}}
 
 /* ---- yazılmış programı okuma ---- */
 const WEEK=[['pazartesi|pzt|pts|monday|mon',1],['sali|tuesday|tue',2],['carsamba|wednesday|wed',3],['persembe|thursday|thu',4],['cumartesi|cmt|cts|saturday|sat',6],['cuma|friday|fri',5],['pazar|sunday|sun',7],['sal|cars?|pers?|cum|paz',0]].map(([p,d])=>[`(?:${p})(?![a-z0-9])(?:\\s+gunu\\b)?`,d]),SHORT={sal:2,car:3,cars:3,per:4,pers:4,cum:5,paz:7};
 const COUNT=/^(?:(\d{1,2})\s*[.)]?\s*(?:gun|day|antrenman)(?![a-z])|(?:gun|day|antrenman|workout)\s*(?:\d{1,2}|[a-f])(?![a-z0-9]))/;
-const GROUPS=new Set('gogus sirt bacak omuz kol ust alt vucut itis cekis push pull leg legs upper lower full body tum chest back shoulder shoulders arm arms biceps bicep triceps tricep karin abs core kalca kanat trapez on baldir ve and gun gunu day antrenmani antrenman workout a b c d guc hipertrofi hacim'.split(' '));
+const GROUPS=new Set('gogus sirt bacak omuz kol ust alt vucut itis cekis push pull leg legs upper lower full body tum chest back shoulder shoulders arm arms biceps bicep triceps tricep karin abs core glutes quads hamstrings calves kalca kanat trapez on baldir ve and gun gunu day antrenmani antrenman workout a b c d guc hipertrofi hacim'.split(' '));
 const REST=/^(?:dinlen\w*|off|rest|tatil|bos|mola)(?![a-z])/,words=s=>fold(s).split(/[^a-z0-9']+/).filter(Boolean),harf=s=>(s.match(/\p{L}/gu)||[]).length,buyut=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
 const son=s=>s.replace(/[:* ]+$/,'');
 function headOf(line){const t=line.trim().replace(/^[*#\-•·>[ ]+/,''),f=fold(t),rest=n=>son(t.slice(n).trim().replace(/^[:\-–—.)=/*\] ]+/,''));
@@ -136,22 +136,24 @@ function parse(text){const days=[],notes={},skipped=[],lines=text.split(/[\n;\r]
    off=false;const ic=h.strong&&h.rest&&!words(h.rest).every(q=>GROUPS.has(q))&&(lineOf(h.rest).counted||(match(h.rest)?.[1]||0)>=.95);
    cur={name:ic?'':buyut(h.rest).slice(0,24),w:h.w,ex:[]};days.push(cur);if(ic)for(const q of boluk(h.rest))if(!ekle(q))skipped.push(q);continue}
   if(off){const x=lineOf(l);if(x.counted&&emin(x.name)>=SURE)skipped.push(l);continue}if(REST.test(fold(l)))continue;for(const q of boluk(l))if(!ekle(q))skipped.push(q)}
- const some=days.filter(d=>d.ex.length),full=some.slice(0,7);if(some.length>7)skipped.push(`${some.length-7} gün (haftada en çok 7)`);full.forEach((d,i)=>{d.name||=gunAdi(d.ex)||'Antrenman '+'ABCDEFG'[i]});return{days:full,notes,skipped}}
+ const some=days.filter(d=>d.ex.length),full=some.slice(0,7);if(some.length>7)skipped.push(tr('{0} gün (haftada en çok 7)',some.length-7));full.forEach((d,i)=>{d.name||=gunAdi(d.ex)||'Antrenman '+'ABCDEFG'[i]});return{days:full,notes,skipped}}
 const GUNLER=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+/* kütüphanede bulunamayan hareketlerin notu, hepsi bulunduysa boş */
+const yokNotu=notes=>{const n=Object.values(notes).filter(q=>!q).length;return n?tr('{0} hareket kütüphanede yok, yazdığın adla eklendi.',n):''};
 function yazidan(text){const r=parse(text);if(!r.days.length)return null;const free=[...new Set([...spread(r.days.length),1,2,3,4,5,6,7])].filter(w=>!r.days.some(d=>d.w===w)),alinan=new Set(),prog={},kayan=[];
- r.days.forEach((d,i)=>{let w=d.w&&!alinan.has(d.w)?d.w:free.find(q=>!alinan.has(q));if(!w)return;alinan.add(w);if(d.w&&d.w!==w)kayan.push(`${GUNLER[d.w-1]} iki kez yazılmış, ikincisi ${GUNLER[w-1]} gününe kondu.`);prog[w]={name:d.name,color:RL[i%5],ex:d.ex}});
- const why=[`${Object.keys(prog).length} gün, ${r.days.reduce((a,d)=>a+d.ex.length,0)} hareket okundu.`],odd=Object.values(r.notes).filter(q=>!q).length;
- if(odd)why.push(`${odd} hareket kütüphanede yok, yazdığın adla eklendi.`);why.push(...kayan);if(r.skipped.length)why.push('Okunamayan: '+r.skipped.slice(0,4).map(q=>q.slice(0,30)).join(', ')+(r.skipped.length>4?` ve ${r.skipped.length-4} satır daha.`:'.'));
- return{title:'Senin programın',why,prog,notes:r.notes,written:true}}
+ r.days.forEach((d,i)=>{let w=d.w&&!alinan.has(d.w)?d.w:free.find(q=>!alinan.has(q));if(!w)return;alinan.add(w);if(d.w&&d.w!==w)kayan.push(tr('{0} iki kez yazılmış, ikincisi {1} gününe kondu.',tr(GUNLER[d.w-1]),tr(GUNLER[w-1])));prog[w]={name:d.name,color:RL[i%5],ex:d.ex}});
+ const why=[tr('{0} gün, {1} hareket okundu.',Object.keys(prog).length,r.days.reduce((a,d)=>a+d.ex.length,0))],odd=yokNotu(r.notes);
+ if(odd)why.push(odd);why.push(...kayan);if(r.skipped.length)why.push(tr('Okunamayan: ')+r.skipped.slice(0,4).map(q=>q.slice(0,30)).join(', ')+(r.skipped.length>4?tr(' ve {0} satır daha.',r.skipped.length-4):'.'));
+ return{title:tr('Senin programın'),why,prog,notes:r.notes,written:true}}
 function wish(text,base){const f=fold(text).replace(/\n/g,' '),has=r=>r.test(f),p={...base};let hit=false,sp=null;const set=(k,v)=>{p[k]=v;hit=true};
- for(const [r,id] of [[/arnold/,'arnold'],[/\bust\b.{0,20}\balt\b|upper.{0,12}lower/,'ustalt'],[/itis|cekis|\bppl\b|push.{0,8}pull/,'icb'],[/tum vucut|full ?body|butun vucut/,'tum'],[/bolgesel|bro ?split|her gun (?:bir|tek|ayri) kas/,'bolge']])if(has(r)){sp=id;hit=true;break}
- const adli=[...new Set(WEEK.filter(q=>q[1]).filter(([r])=>new RegExp('(?<![a-z])'+r).test(f)).map(q=>q[1]))],YZ=['bir','iki','uc','dort','bes','alti'],c=f.match(/([1-7]|bir|iki|uc|dort|bes|alti)\s*(?:gun|day)/)?.[1],n=c&&(+c||YZ.indexOf(c)+1);
+ for(const [r,id] of [[/arnold/,'arnold'],[/\bust\b.{0,20}\balt\b|upper.{0,12}lower/,'ustalt'],[/itis|cekis|\bppl\b|push.{0,8}pull/,'icb'],[/tum vucut|full[ -]?body|butun vucut/,'tum'],[/bolgesel|bro ?split|body ?part|her gun (?:bir|tek|ayri) kas/,'bolge']])if(has(r)){sp=id;hit=true;break}
+ const adli=[...new Set(WEEK.filter(q=>q[1]).filter(([r])=>new RegExp('(?<![a-z])'+r).test(f)).map(q=>q[1]))],YZ=['bir','iki','uc','dort','bes','alti','one','two','three','four','five','six'],c=f.match(/([1-7]|bir|iki|uc|dort|bes|alti|one|two|three|four|five|six)[\s-]*(?:gun|day)/)?.[1],n=c&&(+c||YZ.indexOf(c)%6+1);
  if(adli.length)set('days',adli.slice(0,6));else if(n)set('days',spread(Math.min(n,6)));else if(sp){const k=counts(split(sp));if(!k.includes(p.days.length))p.days=spread(k.filter(q=>q<=5).at(-1))}
- if(has(/yag yak|zayifla|kilo ver|\bform|definasyon|yag oran/))set('goal','form');else if(has(/\bguc|kuvvet|strength|powerlift/))set('goal','guc');else if(has(/\bkas\b|\bkasl|hacim|buyu|kilo al|hipertrofi/))set('goal','kas');
- if(has(/aletsiz|ekipmansiz|vucut agirligi|alet yok|kalistenik|calisthenics/))set('gear','vucut');else if(has(/dambil|dumbbell|dumbell/))set('gear','dambil');else if(has(/salon|gym/))set('gear','salon');else if(has(/\bevde\b/))set('gear','vucut');
- if(has(/yeni basl|baslangic|ilk kez|hic yapmad|beginner|acemi/))set('lv',0);else if(has(/ileri seviye|ileri duzey|advanced|yillardir/))set('lv',2);else if(has(/orta seviye|orta duzey|intermediate|1 yil|bir yil/))set('lv',1);
+ if(has(/yag yak|zayifla|kilo ver|\bform|definasyon|yag oran|fat loss|(?:lose|burn).{0,8}(?:fat|weight)|\blean|cutting/))set('goal','form');else if(has(/\bguc|kuvvet|strength|powerlift/))set('goal','guc');else if(has(/\bkas\b|\bkasl|hacim|buyu|kilo al|hipertrofi|muscle|hypertrophy|bulk/))set('goal','kas');
+ if(has(/aletsiz|ekipmansiz|vucut agirligi|alet yok|kalistenik|calisthenics|body ?weight|no equipment|without equipment|no gym/))set('gear','vucut');else if(has(/dambil|dumbbell|dumbell/))set('gear','dambil');else if(has(/salon|gym/))set('gear','salon');else if(has(/\bevde\b|at home/))set('gear','vucut');
+ if(has(/yeni basl|baslangic|ilk kez|hic yapmad|beginner|acemi|new to|just start/))set('lv',0);else if(has(/ileri seviye|ileri duzey|advanced|yillardir/))set('lv',2);else if(has(/orta seviye|orta duzey|intermediate|1 yil|bir yil/))set('lv',1);
  let cm=null,m=f.match(/(?<!\d)(1[4-9]\d|2[01]\d)\s*(?:cm|boy|santim)/);if(m)cm=+m[1];else if(m=f.match(/(?<!\d)([12])[.,](\d\d)(?!\d)/))cm=m[1]*100+ +m[2];
  let k=f.match(/(?<![\d.,x])(?<!x )(\d{2,3})\s*(?:kg|kilo(?!metre))([a-z']*)(?!\s*(?:dambil|dumb|plaka|halter|bar|kettle))/),kg=null;if(cm)hit=true;
- if(k&&(k[2].includes('y')||cm!==null||has(/kilom |agirligim|\bboy/)||hit&&!has(/press|bench|squat|deadlift|curl|\brow\b|\bset|tekrar|kaldir|\d\s*x\s*\d/))&&+k[1]>=35&&+k[1]<=250){kg=+k[1];hit=true}
+ if(k&&(k[2].includes('y')||cm!==null||has(/kilom |agirligim|\bboy|i weigh|my weight/)||hit&&!has(/press|bench|squat|deadlift|curl|\brow\b|\bset|tekrar|kaldir|\d\s*x\s*\d/))&&+k[1]>=35&&+k[1]<=250){kg=+k[1];hit=true}
  return hit?{split:sp,p,cm,kg}:null}
-return{D,LV,HEDEF,YER,split,counts,refuse,why,spread,fits,recommend,traits,build,draft,weekly,starter,parse,yazidan,wish,gunAdi,at,match,yakin,anahtar,ezber}})();
+return{D,LV,HEDEF,YER,split,counts,refuse,why,spread,fits,recommend,traits,build,draft,weekly,starter,parse,yazidan,wish,gunAdi,yokNotu,at,match,yakin,anahtar,ezber}})();

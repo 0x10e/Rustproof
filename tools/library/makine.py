@@ -85,13 +85,13 @@ def makinerow(genis=False,tek=False):
     a=Anim([A,B],[kollar(P,zd,'dik',(0,-1,0)) if not genis else kollar(P,zd),koltuk(-20,14,on=58),sb(yas((16.5,86,0),YUKARI,EN,15,12,3),tup((20,86,0),(42,86,0),2.2),tup((42,3,0),(42,90,0),2.8),tup((58,20,-zd-2),(58,20,zd+2),2.4),tup((58,3,-18),(58,20,-18),2.4),tup((58,3,18),(58,20,18),2.4),tup((42,60,0),(80,60,0),2.2)),*yigin(82,kalk=22),floor(-40,92)],yaw=36);return yay(a,P)
 def yuksekrow():
     """high row: kollar önde yukarıdan göğsün yanına iner"""
-    k=M(SEAT,hip=(-4,51),torso=6);h0,h1=(46,138),(12,94);P=mil(h0,h1,x=80);a=Anim([M(k,hand=(*h0,22),elbow=(-.2,-1,.5)),M(k,torso=2,hand=(*h1,27),elbow=(-1,-.8,.5))],[kollar(P,36,plaka=(-.36,15)),koltuk(-20,14,on=52),sb(yas((17.5,86,0),YUKARI,EN,15,12,3),tup((21,86,0),(52,86,0),2.2),tup((52,3,0),(52,90,0),2.8),tup((52,P[1],0),(P[0],P[1],0),2.6),tup((P[0],P[1],-38),(P[0],P[1],38),2.6),tup((P[0],3,0),(P[0],P[1],0),2.8),tup((P[0],3,-26),(P[0],3,26),2.6),tup((52,3,0),(P[0],3,0),2.6),merdane((24,62.5),-17,17,4.6),tup((26,62.5,0),(52,62.5,0),2)),floor(-40,115)],yaw=38);return yay(a,P)
+    k=M(SEAT,hip=(-4,51),torso=6);h0,h1=(46,138),(12,94);P=mil(h0,h1,x=80);a=Anim([M(k,hand=(*h0,22),elbow=(-.2,-1,.5)),M(k,torso=2,hand=(*h1,27),elbow=(-1,-.8,.5))],[kollar(P,36,plaka=(-.36,15)),koltuk(-20,14,on=52),sb(yas((17.5,86,0),YUKARI,EN,15,12,3),tup((21,86,0),(52,86,0),2.2),tup((52,3,0),(52,90,0),2.8),tup((52,P[1],0),(P[0],P[1],0),2.6),tup((P[0],P[1],-38),(P[0],P[1],38),2.6),tup((P[0],3,0),(P[0],P[1],0),2.8),tup((P[0],3,-26),(P[0],3,26),2.6),tup((52,3,0),(P[0],3,0),2.6),merdane((24,64.8),-17,17,4.6),tup((26,64.8,0),(52,62.5,0),2)),floor(-40,115)],yaw=38);return yay(a,P)
 def alcakrow():
     """low row: kollar tepedeki milden dik sarkar, kulplar geriye ve yukarı gelir, plakalar yükselir"""
     k=M(SEAT,hip=(-4,51),torso=4);h0,h1=(49,68),(7,82);P=mil(h0,h1,x=53);a=Anim([M(k,hand=(*h0,20),elbow=(-.4,-1,.3)),M(k,torso=0,hand=(*h1,25),elbow=(-1,-.1,.4))],[kollar(P,38,plaka=(.45,15)),koltuk(-20,14,on=62),sb(yas((16.5,88,0),YUKARI,EN,14,12,3),tup((20,88,0),(62,88,0),2.2),tup((62,3,0),(62,P[1],0),2.8),tup((62,P[1],0),(P[0],P[1],0),2.8),tup((P[0],P[1],-40),(P[0],P[1],40),2.6),tup((62,3,-26),(62,3,26),2.6)),floor(-40,80)],yaw=38);return yay(a,P)
 def latkule(F=(14,207),kalk=46,kol=62):
     """lat pulldown çerçevesi: tepe kolu, uyluk ruloları, oturak"""
-    x,y=F;o=[tup((kol,3,0),(kol,y+8,0),2.8),tup((kol+18,y+7,0),(x-4,y+7,0),2.8),disk((x+3,y+1,0),EN,4.8,2.4,3),tup((x+3,y+7,0),(x+3,y+1,0),1.4),merdane((24,62.5),-17,17,4.8),tup((26,62.5,0),(kol,62.5,0),2.2),tup((kol,3,-22),(kol,3,22),2.6)]
+    x,y=F;o=[tup((kol,3,0),(kol,y+8,0),2.8),tup((kol+18,y+7,0),(x-4,y+7,0),2.8),disk((x+3,y+1,0),EN,4.8,2.4,3),tup((x+3,y+7,0),(x+3,y+1,0),1.4),merdane((24,64.8),-17,17,4.8),tup((26,64.8,0),(kol,62.5,0),2.2),tup((kol,3,-22),(kol,3,22),2.6)]
     return [koltuk(-16,18,41,on=kol),sb(*o),*yigin(kol+18,kalk=kalk,tepe=y+4)]
 def pulldown(w=34,p='bar',tek=False,yaw=142,arka=False,notr=False,ters=False):
     k=M(SEAT,hip=(0,50),foot=(36,AN,12));top=(14,152,w);bot=(16,92,w-1) if not arka else (-8,104,w)
@@ -107,7 +107,7 @@ def makpulldown(tek=False):
     """plakalı kollu pulldown: mil arkada yukarıda, kulplar yay çizerek iner"""
     k=M(SEAT,hip=(0,50),foot=(36,AN,12));h0,h1=(16,151),(18,94);P=mil(h0,h1,x=-62);A,B=M(k,torso=-2,hand=(*h0,26),elbow=(-.1,-1,.7)),M(k,torso=-8,hand=(*h1,27),elbow=(-.3,-1,.6))
     if tek:r=(30,62,-14);A,B=M(A,hand=[A['hand'],r],elbow=[A['elbow'],(-.4,-1,.2)]),M(B,torso=-5,hand=[B['hand'],r],elbow=[B['elbow'],(-.4,-1,.2)])
-    a=Anim([A,B],[kollar(P,40,plaka=(-.28,15),bos=(*h0,-26) if tek else None),koltuk(-16,18,41,on=54),sb(merdane((24,62.5),-17,17,4.8),tup((26,62.5,0),(54,62.5,0),2.2),tup((54,3,0),(54,62.5,0),2.6),tup((P[0],3,0),(P[0],P[1],0),2.8),tup((P[0],P[1],-42),(P[0],P[1],42),2.6),tup((P[0],3,0),(-14,3,0),2.6),tup((P[0],3,-26),(P[0],3,26),2.6)),floor(-80,60)],yaw=142 if not tek else 48);return yay(a,P)
+    a=Anim([A,B],[kollar(P,40,plaka=(-.28,15),bos=(*h0,-26) if tek else None),koltuk(-16,18,41,on=54),sb(merdane((24,64.8),-17,17,4.8),tup((26,64.8,0),(54,64.8,0),2.2),tup((54,3,0),(54,64.8,0),2.6),tup((P[0],3,0),(P[0],P[1],0),2.8),tup((P[0],P[1],-42),(P[0],P[1],42),2.6),tup((P[0],3,0),(-14,3,0),2.6),tup((P[0],3,-26),(P[0],3,26),2.6)),floor(-80,60)],yaw=142 if not tek else 48);return yay(a,P)
 def makpullover():
     k=M(SEAT,hip=(0,51),torso=-6);S=ordan(k);K=lambda a:M(k,arm=(a+8,7,a-12,-6))
     def lev(J,t):
@@ -206,7 +206,7 @@ def legext(tek=False,yaw=42):
 def curlkol(yan='LR',zd=24,on=False):
     """ayak bileğinin arkasındaki rulo ve onu diz milinden taşıyan kol"""
     def f(J,t):
-        q=yan[0];r=add(J['an'+q],nrm(sub(J['to'+q],J['hl'+q])),-7.6);r=add(r,nrm(sub(J['kn'+q],J['an'+q])),3);k=J['kn'+q];z0=-15 if len(yan)>1 else r[2]-7
+        q=yan[0];r=add(J['an'+q],nrm(sub(J['to'+q],J['hl'+q])),-9.2);r=add(r,nrm(sub(J['kn'+q],J['an'+q])),3);k=J['kn'+q];z0=-15 if len(yan)>1 else r[2]-7
         return [(5,[merdane((r[0],r[1]),z0,zd-5,4.6),cubuk((r[0],r[1],z0+2),(r[0],r[1],zd),1.5),tup((k[0],k[1],zd),(r[0],r[1],zd),2.1),disk((k[0],k[1],zd),EN,6.5,5,7)])]
     return f
 def legcurl(pos='yat',tek=False,yaw=38):
@@ -225,7 +225,7 @@ def tekcurl(pos='yat'):
 def dizcurl():
     """diz üstü leg curl: bir diz yastıkta, önkollar destekte, öteki topuk kalçaya çekilir"""
     k=dict(hip=(0,92),torso=62,head=-16,arm=(6,6,96,-8));s=(0,3,-90,2,-10);return milli(Anim([M(k,leg=[(0,3,-6,2,78),s]),M(k,leg=[(-2,3,-112,2,-22),s])],[curlkol('L',26),sb(yas((-14,43.5,-10),ILERI,EN,20,8,3.2),tup((-14,3,-10),(-14,40,-10),2.6),yas((50,84,0),ILERI,EN,14,22,3.2),tup((50,3,0),(50,81,0),2.8),yas((25,86,0),(.5,.866,0),EN,10,12,3),tup((29,82,0),(48,74,0),2),tup((-40,2.6,0),(84,2.6,0),2.4),tup((50,2.6,-24),(50,2.6,24),2.4),tup((-30,2.6,-24),(-30,2.6,24),2.4),tup((50,50,0),(50,50,27),2),tup((50,50,27),(0,50,27),2),*[cubuk((62,87,s*12),(62,97,s*12),1.6) for s in(1,-1)]),*yigin(80,kalk=22),floor(-55,95)],yaw=38))
-def basamak(x=16,y=5,w=19,hu=10):
+def basamak(x=18.2,y=5,w=19,hu=7.8):
     """topuğun boşta kaldığı kauçuk basamak"""
     return sb((4,[((x+i*(hu-1.5),v,j*w),1.5) for i in(1,-1) for v in(1.5,y) for j in(1,-1)]))
 def kalk(G,P,yaw):

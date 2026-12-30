@@ -4,24 +4,29 @@ import android.util.Log
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
-import java.util.Locale
 
-/** Bir hareket. Alan adları tools/library/build.py çıktısıyla aynı: ad, İngilizcesi, kas, yardımcı kaslar, ekipman, birim, adımlar, dikkat, çizim. */
+/** Bir hareket. Alan adları tools/library/build.py çıktısıyla aynı: ad, İngilizcesi, kas, yardımcı kaslar, ekipman, birim, adımlar, dikkat; se ve de adımların ve dikkatin İngilizcesi. */
 @Serializable
-class Move(val a: String, val e: String, val k: String, val y: List<String>, val q: String, val u: String, val s: List<String>, val d: String, val c: String? = null)
+class Move(val a: String, val e: String, val k: String, val y: List<String>, val q: String, val u: String, val s: List<String>, val d: String, val se: List<String> = emptyList(), val de: String = "") {
+    val title get() = if (Lang.en) e else a
+    val steps get() = if (Lang.en) se else s
+    val care get() = if (Lang.en) de else d
+}
 
 object Library {
     private val json = Json { ignoreUnknownKeys = true }
-    private val tr = Locale.forLanguageTag("tr-TR")
-    private fun key(s: String) = s.trim().lowercase(tr)
+    private fun key(s: String) = s.trim().lowercase(Lang.TURKISH)
     private fun read(name: String) = App.ctx.assets.open(name).use { it.readBytes().decodeToString() }
 
     val all: List<Move> by lazy { runCatching { json.decodeFromString(ListSerializer(Move.serializer()), read("hareketler.json")) }.onFailure { e -> runCatching { Log.e("Rustproof", "Kütüphane okunamadı", e) } }.getOrDefault(emptyList()) }
     private val index by lazy { all.withIndex().associate { (i, m) -> key(m.a) to i } }
-    private val searchable by lazy { all.map { fold("${it.a} ${it.e} ${muscles[it.k]} ${it.q}") } }
+    private val searchable by lazy { all.map { fold("${it.a} ${it.e} ${names[it.k]} ${it.q}") } }
+    private val searchableEn by lazy { all.map { fold("${it.a} ${it.e} ${tx(names.getValue(it.k))} ${tx(it.q)}") } }
 
-    /** Listelerin sırası da bu. */
-    val muscles = linkedMapOf("gogus" to "Göğüs", "sirt" to "Sırt", "omuz" to "Omuz", "trapez" to "Trapez", "biceps" to "Biceps", "triceps" to "Triceps", "onkol" to "Ön kol", "karin" to "Karın", "bel" to "Bel", "kalca" to "Kalça", "onbacak" to "Ön bacak", "arkabacak" to "Arka bacak", "icbacak" to "İç bacak", "baldir" to "Baldır", "boyun" to "Boyun", "tum" to "Tüm vücut", "kardiyo" to "Kardiyo", "esneme" to "Esneme")
+    /** Listelerin sırası da bu. Türkçe adlar aynı zamanda antrenman adlarında saklanır; gösterilecek ad muscles. */
+    val names = linkedMapOf("gogus" to "Göğüs", "sirt" to "Sırt", "omuz" to "Omuz", "trapez" to "Trapez", "biceps" to "Biceps", "triceps" to "Triceps", "onkol" to "Ön kol", "karin" to "Karın", "bel" to "Bel", "kalca" to "Kalça", "onbacak" to "Ön bacak", "arkabacak" to "Arka bacak", "icbacak" to "İç bacak", "baldir" to "Baldır", "boyun" to "Boyun", "tum" to "Tüm vücut", "kardiyo" to "Kardiyo", "esneme" to "Esneme")
+    private val english by lazy { names.mapValues { tx(it.value) } }
+    val muscles: Map<String, String> get() = if (Lang.en) english else names
     val gear by lazy { all.groupingBy { it.q }.eachCount().entries.sortedByDescending { it.value }.map { it.key } }
 
     fun indexOf(name: String) = index[key(name)] ?: -1
@@ -38,7 +43,8 @@ object Library {
     /** Türkçe harf farkı gözetmeden, her kelimeyi ayrı arar. */
     fun search(q: String, muscle: String?, gear: String?): List<Int> {
         val words = fold(q).split(Regex("\\s+")).filter { it.isNotEmpty() }
-        return all.indices.filter { i -> (muscle == null || all[i].k == muscle) && (gear == null || all[i].q == gear) && words.all { it in searchable[i] } }
+        val text = if (Lang.en) searchableEn else searchable
+        return all.indices.filter { i -> (muscle == null || all[i].k == muscle) && (gear == null || all[i].q == gear) && words.all { it in text[i] } }
     }
 
     /** Programa eklenecek ilk değerler: rekor varsa o, yoksa ekipmana göre hafif bir başlangıç. */

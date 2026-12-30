@@ -8,7 +8,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [36], qualifiers = "tr-rTR")
 class BuilderTest {
     private fun flat(r: PlanText.Result) = r.days.joinToString("\n") { d -> "${d.weekday ?: "-"} ${d.name}: " + d.ex.joinToString(", ") { "${it.name} ${it.sets}x${it.reps} ${num(it.kg)}" } }
 

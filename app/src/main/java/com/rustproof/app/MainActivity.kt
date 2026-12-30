@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -41,7 +42,7 @@ import kotlinx.coroutines.delay
 import java.time.Duration
 import java.time.Instant
 
-enum class Tab(val label: String) { TODAY("Bugün"), PROGRAM("Program"), MOVES("Hareketler"), PROGRESS("Gelişim"), HISTORY("Geçmiş") }
+enum class Tab(private val tr: String) { TODAY("Bugün"), PROGRAM("Program"), MOVES("Hareketler"), PROGRESS("Gelişim"), HISTORY("Geçmiş"); val label get() = tx(tr) }
 sealed interface Page {
     data object Workout : Page
     data class Finish(val day: String, val before: AppState, val cleaned: Boolean) : Page
@@ -117,18 +118,23 @@ class MainActivity : ComponentActivity() {
                     enableEdgeToEdge(style, style)
                 }
                 LaunchedEffect(Unit) { while (true) { delay(20_000); Store.refreshDay() } }
-                Box(Modifier.fillMaxSize().background(pal.bg)) { Shell() }
+                Box(Modifier.fillMaxSize().background(pal.bg)) { Shell(); OpeningLogo() }
             }
         }
     }
 
-    /** Açılış animasyonu bitmeden perde kalkmaz; sonra logo büyüyerek silinir ve ekran altından çıkar. */
-    private fun opening() = splashScreen.setOnExitAnimationListener { v ->
+    /** Açılış animasyonu bitmeden perde kalkmaz; sonra aynı logoyu uygulama çizer ve Bugün'deki plakaya indirir. */
+    private fun opening() { Opening.icon = null; splashScreen.setOnExitAnimationListener { v ->
         val start = v.iconAnimationStart; val whole = v.iconAnimationDuration
         val left = if (start == null || whole == null) 0L else (whole.toMillis() - Duration.between(start, Instant.now()).toMillis()).coerceIn(0, whole.toMillis())
-        v.iconView?.animate()?.setStartDelay(left)?.setDuration(240)?.scaleX(1.12f)?.scaleY(1.12f)
-        v.animate().setStartDelay(left).setDuration(240).alpha(0f).withEndAction { v.remove() }
-    }
+        v.postDelayed({
+            val i = v.iconView
+            if (i == null) { v.animate().setDuration(240).alpha(0f).withEndAction { v.remove() }; return@postDelayed }
+            // Sistem 288 dp'lik çizimi 192 dp'lik bir görünümün ortasına taşırarak koyar. Önce perdenin zemini, sonra logosu kalkar ki arada boş kare görünmesin.
+            val at = IntArray(2).also { i.getLocationInWindow(it) }
+            Opening.start(Rect(Offset(at[0] + i.width / 2f, at[1] + i.height / 2f), i.width * .75f), { v.setBackgroundColor(AColor.TRANSPARENT) }, { v.remove() })
+        }, left)
+    } }
 
     /** Uygulamanın teması telefonunkinden farklıysa bir sonraki açılış da o renkte olur. */
     private fun openingTheme(mode: ThemeMode) = splashScreen.setSplashScreenTheme(when (mode) {
@@ -189,7 +195,7 @@ private fun Shell() {
             last?.let { t ->
                 Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).background(pal.ink).padding(start = 16.dp, end = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
                     Text(t.text, Modifier.weight(1f).padding(vertical = 8.dp), style = Type.meta, color = pal.bg)
-                    if (t.undo != null) TextBtn("Geri al", color = pal.bg) { Store.update { t.undo }; Fx.undo(); Nav.toast = null }
+                    if (t.undo != null) TextBtn(tx("Geri al"), color = pal.bg) { Store.update { t.undo }; Fx.undo(); Nav.toast = null }
                 }
             }
         }

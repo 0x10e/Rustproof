@@ -33,7 +33,7 @@ class ProgramUiTest : UiBase() {
         val a = Store.export(); rule.runOnUiThread { assertFalse(Store.import("bozuk")); assertFalse(Store.import("{}")); assertTrue(Store.import(a)); Store.loadSample(); Store.leaveSample() }; assertEquals(4, Store.state.program.size)
     }
 }
-@org.robolectric.annotation.Config(sdk = [31], qualifiers = "w360dp-h640dp-xhdpi")
+@org.robolectric.annotation.Config(sdk = [31], qualifiers = "tr-rTR-w360dp-h640dp-xhdpi")
 class SmallPhoneTest : UiBase() {
     @Test fun kucukEkranBuyukYazi() {
         org.robolectric.RuntimeEnvironment.setFontScale(1.3f)

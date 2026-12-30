@@ -29,9 +29,9 @@ object Body {
 
     /** Deri: konumlar santimetrenin yüzde biri, kas uzaklıkları işaretli (artı içeride). */
     class Skin(b: ByteBuffer) {
-        val n = b.int; val t = b.int; val k = b.int; val e = b.int; private val bones = b.int
+        val n = b.int; val t = b.int; val k = b.int; val e = b.int; private val bones = b.int; val joint = b.shorts(bones * 3)
         val pos = b.shorts(n * 3); val loose = b.shorts(e * 3); val flat = b.shorts(e * 3); val hand = b.shorts(e); val tri = b.shorts(t * 3)
-        val bone = b.bytes(n * 4); val weight = b.bytes(n * 4); val muscle = b.bytes(n * k); val nor = b.bytes(n * 3); val looseN = b.bytes(e * 3); val flatN = b.bytes(e * 3); val color = b.bytes(n * 4)
+        val bone = b.bytes(n * 4); val weight = b.bytes(n * 4); val muscle = b.bytes(n * k); val nor = b.bytes(n * 3); val looseN = b.bytes(e * 3); val flatN = b.bytes(e * 3)
     }
     class Shape(val pos: ShortArray, val tri: ShortArray, val nor: ByteArray)
     class Part(val type: Int, val stuff: Int, val n: Int, val a: Int, val b: Int, val ch: ShortArray)
@@ -64,11 +64,11 @@ object Body {
 object Shaders {
     const val COMMON = """#version 300 es
 precision highp float;
-uniform mat4 uVP,uGolge;uniform vec3 uGoz;uniform float uKalin;
-out vec3 vP,vN;out vec4 vG;out vec4 vK,vC;
+uniform mat4 uVP,uGolge;
+out vec3 vP,vN;out vec4 vG;out vec4 vK;
 """
     const val BODY_VS = COMMON + """
-layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aB;layout(location=3) in vec4 aW;layout(location=4) in vec4 aK;layout(location=5) in vec4 aC;
+layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aB;layout(location=3) in vec4 aW;layout(location=4) in vec4 aK;
 uniform vec4 uQ[27];uniform vec4 uD[27];
 vec3 don(vec4 q,vec3 v){return v+2.*cross(q.yzw,cross(q.yzw,v)+q.x*v);}
 vec3 kay(vec4 q,vec4 d){return 2.*(q.x*d.yzw-d.x*q.yzw+cross(q.yzw,d.yzw));}
@@ -81,7 +81,7 @@ void main(){
  vP=don(q,aP*.01)+kay(q,d);
  float g=0.,k=0.;vec3 y=vec3(0.);
  for(int i=0;i<4;i++){int j=b[i];if(j==2||j==5||j==16)g+=aW[i];else if(j==6||j==7||j==17||j==18)k+=aW[i];y+=aW[i]*(don(uQ[j],aP*.01)+kay(uQ[j],uD[j]));}
- vP=mix(vP,y,.9*smoothstep(0.,.14,g*k));vN=don(q,aN);if(uKalin>0.)vP+=normalize(vN)*uKalin*distance(uGoz,vP);vK=aK;vC=aC;vG=uGolge*vec4(vP,1.);gl_Position=uVP*vec4(vP,1.);
+ vP=mix(vP,y,.9*smoothstep(0.,.14,g*k));vN=don(q,aN);vK=aK;vG=uGolge*vec4(vP,1.);gl_Position=uVP*vec4(vP,1.);
 }"""
     const val PART_VS = COMMON + """
 layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;
@@ -92,46 +92,32 @@ void main(){
   vec3 n=x*aN.x+y*aN.y+z*aN.z;vP=mix(uA.xyz,uB.xyz,aP.y)+n*mix(uA.w,uB.w,aP.y);vN=n;}
  else if(uTur==2){vP=don(uR,aP*(uA.xyz-uA.w)+aN*uA.w)+uT;vN=don(uR,aN);}
  else{vP=don(uR,aP*.02)+uT;vN=don(uR,aN);}
- if(uKalin>0.)vP+=normalize(vN)*uKalin*distance(uGoz,vP);vK=vec4(-1,-1,-1,0);vC=vec4(0);vG=uGolge*vec4(vP,1.);gl_Position=uVP*vec4(vP,1.);
+ vK=vec4(-1,-1,-1,0);vG=uGolge*vec4(vP,1.);gl_Position=uVP*vec4(vP,1.);
 }"""
     const val LIT_FS = """#version 300 es
 precision highp float;precision highp sampler2DShadow;
-in vec3 vP,vN;in vec4 vG;in vec4 vK,vC;
-uniform vec3 uGoz,uIsik,uRenk,uRenkDon,uSol;uniform float uParlak,uKenar,uSaydam,uKoyu;uniform int uGovde,uCizim;uniform vec3 uAna,uCizgi;uniform sampler2DShadow uDerin;
+in vec3 vP,vN;in vec4 vG;in vec4 vK;
+uniform vec3 uGoz,uIsik,uRenk,uRenkDon,uSol;uniform float uParlak,uKenar,uSaydam;uniform int uGovde;uniform sampler2DShadow uDerin;
 out vec4 c;
 float golge(vec3 n){vec3 p=vG.xyz/vG.w*.5+.5;if(any(greaterThan(abs(p-.5),vec3(.5))))return 1.;p.z-=.0016+.0035*(1.-max(dot(n,uIsik),0.));float s=0.;vec2 t=1.6/vec2(textureSize(uDerin,0));
  for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)s+=texture(uDerin,vec3(p.xy+vec2(i,j)*t,p.z));return s/9.;}
 float cizgi(float x){float w=max(fwidth(x),.012);return smoothstep(-w,w,x);}
-float iz(float x,float k){return 1.-smoothstep(k-.6,k+.6,abs(x)/max(fwidth(x),1e-4));}
-/* 2B görünüm. uCizim 2: şişirilmiş gövdenin arka yüzü, dış çizgi olur. 1: düz boya, kas ve şort sınırına ince çizgi, ışığın gelmediği yüze tek ton. */
-vec3 duz(vec3 n,vec3 v){
- if(uCizim==2)return uGovde==1?uCizgi*(1.-.7*smoothstep(.5,.9,vC.a)):uCizgi;   // saç tutamları tek tek çevrelenmesin
- vec3 r=uRenk;float l=0.;
- if(uGovde==1){
-  float a=cizgi(vK.x),y=cizgi(vK.y);r=mix(mix(mix(mix(r,vC.rgb,smoothstep(.5,.9,vC.a)),uRenkDon,cizgi(vK.z)),uSol,y),uAna,a);
-  l=max(iz(vK.z,1.)*(1.-max(a,y)*.6),max(iz(vK.x,.7),iz(vK.y,.7)*(1.-a))*.8);
-  r*=1.-uKoyu*.8*smoothstep(.36,.5,-vK.w);
- }
- return mix(r*(1.-uKoyu*(1.-smoothstep(-.02,.02,dot(n,uIsik)-.08))),uCizgi,l);
-}
 void main(){
  vec3 n=normalize(vN),v=normalize(uGoz-vP);if(dot(n,v)<0.&&uGovde==0)n=-n;
- if(uCizim>0){if(uCizim==2&&gl_FrontFacing)discard;c=vec4(duz(n,v)*uSaydam,uSaydam);return;}
- vec3 r=uRenk;float p=uParlak,kas=0.;
+ vec3 r=uRenk;float p=uParlak;
  if(uGovde==1){
-  r=mix(r,vC.rgb*vC.rgb,vC.a);float don=cizgi(vK.z);r=mix(r,uRenkDon,don);p=mix(p,.06,don);
+  float don=cizgi(vK.z);r=mix(r,uRenkDon,don);p=mix(p,.06,don);
   float bel=cizgi(vK.z)*(1.-cizgi(vK.z-.055));r=mix(r,uRenkDon*2.4+.012,bel*.55);
   float y=cizgi(vK.y);r=mix(r,mix(r,uSol,.62),y);
-  float a=cizgi(vK.x);kas=a;r=mix(r,uRenkDon*0.+vec3(.62,.020,.018),a);
+  float a=cizgi(vK.x);r=mix(r,vec3(.62,.020,.018),a);
   float kenar=max(a*(1.-smoothstep(0.,.05,vK.x)),y*(1.-a)*(1.-smoothstep(0.,.05,vK.y)));r*=1.-.32*kenar;
  }
- float nl=dot(n,uIsik),g=uSaydam<1.?1.:golge(n),k=max(nl,0.)*g;
+ float nl=dot(n,uIsik),g=uSaydam<1.?1.:mix(uGovde==1?0.:.5,1.,golge(n)),k=max(nl,0.)*g;
  vec3 sag=normalize(cross(uIsik,vec3(0,1,0)));float dolgu=max(dot(n,normalize(-sag+vec3(0,.2,0)+v*.6)),0.);
  float gok=.5+.5*n.y,f=pow(1.-max(dot(n,v),0.),3.);
  vec3 h=normalize(uIsik+v);float par=pow(max(dot(n,h),0.),mix(18.,70.,uParlak))*p*g;
  float cuk=uGovde==1?clamp(1.+vK.w*1.5,.45,1.25):1.;
  vec3 o=r*(k*1.3*mix(1.,cuk,.55)+(dolgu*.2+mix(vec3(.09,.085,.08),vec3(.27,.28,.30),gok))*cuk)+par*vec3(1.)*cuk+f*uKenar*(.35+.65*gok);
- if(uGovde==1)o+=r*vec3(.10,.035,.02)*(1.-abs(nl))*g*.5;
  o=o/(1.+max(max(o.r,o.g),o.b)*.12);
  c=vec4(pow(o,vec3(1./2.2))*uSaydam,uSaydam);
 }"""
@@ -147,8 +133,8 @@ void main(){vec3 p=vG.xyz/vG.w*.5+.5;p.z-=.002;vec2 t=1./vec2(textureSize(uDerin
  float g=1.-s/28.;float k=1.-smoothstep(.35,1.,length(vU));float z=k*uZeminA;float a=g*uGuc*k;float A=a+z*(1.-a);c=vec4(uZemin*z*(1.-a),A);}"""
 }
 
-/** Bir karede çizilecek her şey. yaw ve pitch derece; t 0..1 hareketin yeri; line: aynı beden 2B çizim gibi, düz boya ve dış çizgiyle. */
-data class Shot(val move: Int, val t: Float, val dark: Boolean, val yaw: Float, val pitch: Float, val line: Boolean = false)
+/** Bir karede çizilecek her şey. yaw ve pitch derece; t 0..1 hareketin yeri. */
+data class Shot(val move: Int, val t: Float, val dark: Boolean, val yaw: Float, val pitch: Float)
 
 /** GL çağrıları. Yalnızca bir GL bağlamı açıkken, onun iş parçacığında kullanılır. */
 class BodyRenderer {
@@ -171,12 +157,8 @@ class BodyRenderer {
     private class Mesh(val vao: Int, val count: Int)
     private class Look(val skin: FloatArray, val short: FloatArray, val side: FloatArray, val stuff: List<Pair<FloatArray, Float>>, val rim: Float, val shade: Float, val ground: FloatArray, val groundA: Float)
 
-    private val light = Look(rgb(.60f, .415f, .31f), rgb(.012f, .012f, .014f), rgb(.70f, .20f, .16f), listOf(rgb(.16f, .165f, .175f) to .55f, rgb(.028f, .029f, .032f) to .10f, rgb(.075f, .077f, .083f) to .07f, rgb(.05f, .05f, .055f) to .1f, rgb(.55f, .55f, .55f) to 0f, rgb(.42f, .43f, .45f) to .22f, rgb(.055f, .057f, .063f) to .3f), .05f, .34f, rgb(0f, 0f, 0f), 0f)
-    private val night = Look(rgb(.60f, .415f, .31f), rgb(.018f, .018f, .021f), rgb(.70f, .20f, .16f), listOf(rgb(.50f, .51f, .53f) to .55f, rgb(.10f, .103f, .11f) to .10f, rgb(.17f, .175f, .185f) to .07f, rgb(.42f, .42f, .44f) to .1f, rgb(.25f, .25f, .26f) to 0f, rgb(.33f, .34f, .36f) to .22f, rgb(.13f, .133f, .14f) to .3f), .16f, .8f, rgb(.105f, .105f, .112f), 1f)
-    /** 2B çizimin renkleri, sRGB. */
-    private class Ink(val skin: FloatArray, val short: FloatArray, val main: FloatArray, val side: FloatArray, val line: FloatArray, val tone: Float, val stuff: List<FloatArray>, val shade: Float)
-    private val paper = Ink(rgb(1f, 1f, 1f), rgb(.80f, .80f, .785f), rgb(.878f, .251f, .227f), rgb(.965f, .725f, .70f), rgb(.07f, .07f, .07f), .12f, listOf(rgb(.16f, .16f, .16f), rgb(.90f, .90f, .885f), rgb(.90f, .90f, .885f), rgb(.16f, .16f, .16f), rgb(.75f, .75f, .74f), rgb(.96f, .96f, .95f), rgb(.80f, .80f, .785f)), .13f)
-    private val chalk = Ink(rgb(.17f, .17f, .175f), rgb(.31f, .31f, .32f), rgb(.878f, .251f, .227f), rgb(.47f, .18f, .165f), rgb(.93f, .93f, .92f), .36f, listOf(rgb(.86f, .86f, .85f), rgb(.21f, .21f, .22f), rgb(.21f, .21f, .22f), rgb(.86f, .86f, .85f), rgb(.40f, .40f, .40f), rgb(.13f, .13f, .135f), rgb(.31f, .31f, .32f)), .55f)
+    private val light = Look(rgb(.80f, .80f, .81f), rgb(.012f, .012f, .014f), rgb(.70f, .20f, .16f), listOf(rgb(.16f, .165f, .175f) to .55f, rgb(.028f, .029f, .032f) to .10f, rgb(.075f, .077f, .083f) to .07f, rgb(.05f, .05f, .055f) to .1f, rgb(.55f, .55f, .55f) to 0f, rgb(.42f, .43f, .45f) to .22f, rgb(.055f, .057f, .063f) to .3f), .05f, .34f, rgb(0f, 0f, 0f), 0f)
+    private val night = Look(rgb(.80f, .80f, .81f), rgb(.018f, .018f, .021f), rgb(.70f, .20f, .16f), listOf(rgb(.50f, .51f, .53f) to .55f, rgb(.10f, .103f, .11f) to .10f, rgb(.17f, .175f, .185f) to .07f, rgb(.42f, .42f, .44f) to .1f, rgb(.25f, .25f, .26f) to 0f, rgb(.33f, .34f, .36f) to .22f, rgb(.13f, .133f, .14f) to .3f), .16f, .8f, rgb(.105f, .105f, .112f), 1f)
     private fun rgb(r: Float, g: Float, b: Float) = floatArrayOf(r, g, b)
 
     private val body = Program(Shaders.BODY_VS, Shaders.LIT_FS); private val part = Program(Shaders.PART_VS, Shaders.LIT_FS)
@@ -205,7 +187,7 @@ class BodyRenderer {
         skinVao = vao()
         posB = vbo(A, skin.n * 8, null); attr(0, 3, G.GL_SHORT, false, 8); norB = vbo(A, skin.n * 4, null); attr(1, 3, G.GL_BYTE, true, 4)
         vbo(A, skin.bone.size, buf(skin.bone)); attr(2, 4, G.GL_UNSIGNED_BYTE, false, 4); vbo(A, skin.weight.size, buf(skin.weight)); attr(3, 4, G.GL_UNSIGNED_BYTE, true, 4)
-        musB = vbo(A, skin.n * 4, null); attr(4, 4, G.GL_BYTE, true, 4); vbo(A, skin.color.size, buf(skin.color)); attr(5, 4, G.GL_UNSIGNED_BYTE, true, 4); vbo(E, skin.tri.size * 2, buf(skin.tri))
+        musB = vbo(A, skin.n * 4, null); attr(4, 4, G.GL_BYTE, true, 4); vbo(E, skin.tri.size * 2, buf(skin.tri))
         shapes = Body.shapes.map { s -> val v = vao(); val p = pad(s.pos); vbo(A, p.size * 2, buf(p)); attr(0, 3, G.GL_SHORT, false, 8); val n = pad(s.nor); vbo(A, n.size, buf(n)); attr(1, 3, G.GL_BYTE, true, 4); vbo(E, s.tri.size * 2, buf(s.tri)); Mesh(v, s.tri.size) }
         // Uçları yuvarlak çubuk: bar, kablo, lastik ve demirler.
         val k = 20; val h = 6; val p = ArrayList<Float>(); val t = ArrayList<Short>()
@@ -265,28 +247,38 @@ class BodyRenderer {
         return floatArrayOf(x[0], y[0], z[0], 0f, x[1], y[1], z[1], 0f, x[2], y[2], z[2], 0f, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1f)
     }
 
+    /** Kameranın baktığı, sağ ve yukarı yönleri. */
+    private fun axes(yaw: Float, pit: Float): Triple<FloatArray, FloatArray, FloatArray> { val e = floatArrayOf(cos(yaw) * cos(pit), sin(pit), -sin(yaw) * cos(pit)); val r = floatArrayOf(-sin(yaw), 0f, -cos(yaw)); return Triple(e, r, cross(e, r)) }
+    private var fitted = FloatArray(5); private var fittedFor: Any? = null
+    /** Kamera: hareketin bütün uç noktaları her yönden kareye sığar. Uzaklık ve orta nokta yöne bağlı değildir, çevirirken kişi büyüyüp küçülmez. -> orta nokta, yukarı kayma, uzaklık */
+    private fun fit(move: Int, pit: Float, ratio: Float, tan: Float): FloatArray {
+        val key = Triple(move, pit, ratio); if (key == fittedFor) return fitted
+        val o = FloatArray(3) { k -> (m.ends.minOf { it[k] } + m.ends.maxOf { it[k] }) / 2 }
+        val u = (0 until 24).flatMap { a -> val (e, r, up) = axes(a * PI.toFloat() / 12, pit); m.ends.map { p -> val q = FloatArray(3) { p[it] - o[it] }; floatArrayOf(dot(q, r), dot(q, up), dot(q, e)) } }
+        var cy = 0f; var d = 58f / tan
+        for (k in 0..3) {
+            var y0 = 1e9f; var y1 = -1e9f
+            for (q in u) { val f = if (k > 0) d - q[2] else 1f; y0 = min(y0, (q[1] - cy) / f); y1 = max(y1, (q[1] - cy) / f) }
+            cy += (y0 + y1) / 2 * (if (k > 0) d else 1f); d = 58f / tan
+            for (q in u) d = max(d, q[2] + max(abs(q[0]) / (tan * ratio), abs(q[1] - cy) / tan))
+        }
+        fittedFor = key; fitted = floatArrayOf(o[0], o[1], o[2], cy, d); return fitted
+    }
+
     fun draw(w: Int, h: Int, s: Shot) {
         select(s.move); val r = if (s.dark) night else light; val yaw = Math.toRadians(s.yaw.toDouble()).toFloat(); val pit = Math.toRadians(s.pitch.toDouble()).toFloat()
-        // Kamera: bütün hareketin uç noktaları kareye sığar, kişi hareket ederken yakınlık değişmez.
-        val e = floatArrayOf(cos(yaw) * cos(pit), sin(pit), -sin(yaw) * cos(pit)); val fov = .42f; val right = norm(floatArrayOf(e[2], 0f, -e[0])); val up = cross(e, right)
-        val u = m.ends.map { floatArrayOf(dot(it, right), dot(it, up), dot(it, e)) }; val ratio = w / h.toFloat(); val tan = tan(fov / 2) / 1.06f
-        var cx = 0f; var cy = 0f; var d = 58f / tan; val cz = (u.minOf { it[2] } + u.maxOf { it[2] }) / 2
-        for (k in 0..3) {
-            var x0 = 1e9f; var x1 = -1e9f; var y0 = 1e9f; var y1 = -1e9f
-            for (q in u) { val f = if (k > 0) d + cz - q[2] else 1f; x0 = min(x0, (q[0] - cx) / f); x1 = max(x1, (q[0] - cx) / f); y0 = min(y0, (q[1] - cy) / f); y1 = max(y1, (q[1] - cy) / f) }
-            cx += (x0 + x1) / 2 * (if (k > 0) d else 1f); cy += (y0 + y1) / 2 * (if (k > 0) d else 1f); d = 58f / tan
-            for (q in u) d = max(d, max(q[2] - cz + abs(q[0] - cx) / (tan * ratio), q[2] - cz + abs(q[1] - cy) / tan))
-        }
-        // Çizgi kalınlığı ekrana göre sabit: kabuk, noktanın göze uzaklığı kadar şişer.
-        val ink = if (!s.line) null else if (s.dark) chalk else paper; val thick = max(1.4f, h * .0042f) * 2 * tan(fov / 2) / h
-        val mid = FloatArray(3) { right[it] * cx + up[it] * cy + e[it] * cz }; val eye = FloatArray(3) { mid[it] + e[it] * d }
+        val fov = .42f; val ratio = w / h.toFloat(); val c = fit(s.move, pit, ratio, tan(fov / 2) / 1.06f); val d = c[4]
+        val (e, right, up) = axes(yaw, pit); val mid = FloatArray(3) { c[it] + up[it] * c[3] }; val eye = FloatArray(3) { mid[it] + e[it] * d }
         val near = max(20f, d - 420); val far = d + 420; val f = 1 / tan(fov / 2)
         val vp = times(floatArrayOf(f / ratio, 0f, 0f, 0f, 0f, f, 0f, 0f, 0f, 0f, (far + near) / (near - far), -1f, 0f, 0f, 2 * far * near / (near - far), 0f), look(eye, mid))
         val sun = norm(floatArrayOf(e[0] * .55f - right[0] * .55f, .92f, e[2] * .55f - right[2] * .55f))
         val rr = m.ends.maxOf { q -> sqrt((0..2).sumOf { ((q[it] - mid[it]) * (q[it] - mid[it])).toDouble() }).toFloat() } + 8; val fz = rr * 2 + 300
         val sunVp = times(floatArrayOf(1 / rr, 0f, 0f, 0f, 0f, 1 / rr, 0f, 0f, 0f, 0f, -2 / (fz - 1), 0f, 0f, 0f, -(fz + 1) / (fz - 1), 1f), look(FloatArray(3) { mid[it] + sun[it] * (rr + 20) }, mid))
+        val joint = Body.skin.joint
         for (k in 0 until Body.BONES) {
-            val a = sample(m.bones[k], 7, m.n, s.t); unit(a); val x = a[1]; val y = a[2]; val z = a[3]; val v = a[0]; val tx = a[4] / 50; val ty = a[5] / 50; val tz = a[6] / 50; val o = k * 4
+            val a = sample(m.bones[k], 7, m.n, s.t); unit(a); val x = a[1]; val y = a[2]; val z = a[3]; val v = a[0]; val o = k * 4
+            val jx = joint[k * 3] / 100f; val jy = joint[k * 3 + 1] / 100f; val jz = joint[k * 3 + 2] / 100f; val ux = y * jz - z * jy + v * jx; val uy = z * jx - x * jz + v * jy; val uz = x * jy - y * jx + v * jz
+            val tx = a[4] / 50 - jx - 2 * (y * uz - z * uy); val ty = a[5] / 50 - jy - 2 * (z * ux - x * uz); val tz = a[6] / 50 - jz - 2 * (x * uy - y * ux)
             for (c in 0..3) rot[o + c] = a[c]
             dual[o] = -.5f * (tx * x + ty * y + tz * z); dual[o + 1] = .5f * (tx * v + ty * z - tz * y); dual[o + 2] = .5f * (ty * v + tz * x - tx * z); dual[o + 3] = .5f * (tz * v + tx * y - ty * x)
         }
@@ -299,19 +291,15 @@ class BodyRenderer {
         if (m.floor) {
             G.glEnable(G.GL_BLEND); G.glBlendFunc(G.GL_ONE, G.GL_ONE_MINUS_SRC_ALPHA); G.glDepthMask(false); G.glUseProgram(ground.id); ground.m("uVP", vp); ground.m("uGolge", sunVp)
             val a0 = m.ends.minOf { it[0] }; val a1 = m.ends.maxOf { it[0] }; val b0 = m.ends.minOf { it[2] }; val b1 = m.ends.maxOf { it[2] }
-            G.glUniform4f(ground["uYer"], (a0 + a1) / 2, (b0 + b1) / 2, (a1 - a0) * .72f + 26, (b1 - b0) * .72f + 26); ground.f("uGuc", ink?.shade ?: r.shade); ground.v3("uZemin", r.ground); ground.f("uZeminA", if (ink != null) 0f else r.groundA); ground.i("uDerin", 0)
+            G.glUniform4f(ground["uYer"], (a0 + a1) / 2, (b0 + b1) / 2, (a1 - a0) * .72f + 26, (b1 - b0) * .72f + 26); ground.f("uGuc", r.shade); ground.v3("uZemin", r.ground); ground.f("uZeminA", r.groundA); ground.i("uDerin", 0)
             G.glBindVertexArray(quad); G.glDrawArrays(G.GL_TRIANGLE_STRIP, 0, 4); G.glDepthMask(true); G.glDisable(G.GL_BLEND)
         }
-        fun common(p: Program) { G.glUseProgram(p.id); p.m("uVP", vp); p.m("uGolge", sunVp); p.v3("uGoz", eye); p.v3("uIsik", sun); p.f("uKenar", r.rim); p.f("uSaydam", 1f); p.i("uDerin", 0); p.f("uKalin", 0f); p.i("uCizim", if (ink != null) 1 else 0); if (ink != null) { p.v3("uCizgi", ink.line); p.f("uKoyu", ink.tone) } }
-        /** Dış çizgi: aynı şekil biraz şişirilip yalnız arka yüzüyle çizilir. */
-        fun outline(p: Program, f: () -> Unit) { p.i("uCizim", 2); p.f("uKalin", thick); f(); p.f("uKalin", 0f); p.i("uCizim", 1) }
-        common(body); body.v3("uRenk", ink?.skin ?: r.skin); body.v3("uRenkDon", ink?.short ?: r.short); body.v3("uSol", ink?.side ?: r.side); body.f("uParlak", .13f); body.i("uGovde", 1); if (ink != null) body.v3("uAna", ink.main); drawSkin(body)
-        if (ink != null) outline(body) { drawSkin(body) }
+        fun common(p: Program) { G.glUseProgram(p.id); p.m("uVP", vp); p.m("uGolge", sunVp); p.v3("uGoz", eye); p.v3("uIsik", sun); p.f("uKenar", r.rim); p.f("uSaydam", 1f); p.i("uDerin", 0) }
+        common(body); body.v3("uRenk", r.skin); body.v3("uRenkDon", r.short); body.v3("uSol", r.side); body.f("uParlak", .13f); body.i("uGovde", 1); drawSkin(body)
         common(part); part.i("uGovde", 0)
-        for ((p, a) in parts) if (p.stuff != 4) { val (c, shine) = r.stuff[p.stuff]; part.v3("uRenk", ink?.stuff?.get(p.stuff) ?: c); part.f("uParlak", shine); drawPart(part, p, a) }
-        if (ink != null) outline(part) { for ((p, a) in parts) if (p.stuff in 1..2 || p.stuff > 4) drawPart(part, p, a) }
+        for ((p, a) in parts) if (p.stuff != 4) { val (c, shine) = r.stuff[p.stuff]; part.v3("uRenk", c); part.f("uParlak", shine); drawPart(part, p, a) }
         if (parts.any { it.first.stuff == 4 }) { // duvar: arkası görünsün
-            G.glEnable(G.GL_BLEND); G.glBlendFunc(G.GL_ONE, G.GL_ONE_MINUS_SRC_ALPHA); G.glEnable(G.GL_CULL_FACE); part.v3("uRenk", ink?.stuff?.get(4) ?: r.stuff[4].first); part.f("uParlak", 0f); part.f("uSaydam", .22f)
+            G.glEnable(G.GL_BLEND); G.glBlendFunc(G.GL_ONE, G.GL_ONE_MINUS_SRC_ALPHA); G.glEnable(G.GL_CULL_FACE); part.v3("uRenk", r.stuff[4].first); part.f("uParlak", 0f); part.f("uSaydam", .22f)
             for ((p, a) in parts) if (p.stuff == 4) drawPart(part, p, a); G.glDisable(G.GL_CULL_FACE); G.glDisable(G.GL_BLEND)
         }
         G.glBindVertexArray(0); fail("çizim")
@@ -350,7 +338,7 @@ object Stage {
         paint = BodyRenderer()
     }
     /** Gölgelendiricileri ekran açılmadan derler, ilk hareket beklemeden görünür. Sürücü asıl işi ilk çizime bırakır, onun için görünmeyen bir kare de çizilir. */
-    fun warm() { hand.post { if (!broken) try { open(); paint!!.draw(1, 1, Shot(0, 0f, false, 0f, 0f, false)) } catch (e: Throwable) { fail(e) } } }
+    fun warm() { hand.post { if (!broken) try { open(); paint!!.draw(1, 1, Shot(0, 0f, false, 0f, 0f)) } catch (e: Throwable) { fail(e) } } }
     /** Bağlam kaybolursa (sürücü yeniden başlarsa) her şey baştan kurulur. */
     private fun drop() {
         EGL14.eglMakeCurrent(dpy, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)

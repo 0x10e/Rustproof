@@ -37,13 +37,13 @@ object Reminders {
             if (sound == null) setSound(null, null)
             else setSound(Uri.parse("android.resource://${ctx.packageName}/raw/$sound"), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build())
         })
-        ch("train2", "Antrenman", NotificationManager.IMPORTANCE_HIGH, "gym_rest_done")
-        ch("rust2", "Paslanan plaka", NotificationManager.IMPORTANCE_HIGH, "gym_missed")
-        ch("supplement2", "Kreatin ve protein", NotificationManager.IMPORTANCE_HIGH, "soft_supplement")
-        ch("custom2", "Kendi hatırlatmaların", NotificationManager.IMPORTANCE_HIGH, "soft_supplement")
-        ch("weigh2", "Tartı", NotificationManager.IMPORTANCE_DEFAULT, "soft_weight")
-        ch("rest_done2", "Dinlenme bitti", NotificationManager.IMPORTANCE_HIGH, "gym_rest_done")
-        ch("rest", "Dinlenme sayacı", NotificationManager.IMPORTANCE_LOW, null)
+        ch("train2", tx("Antrenman"), NotificationManager.IMPORTANCE_HIGH, "gym_rest_done")
+        ch("rust2", tx("Paslanan plaka"), NotificationManager.IMPORTANCE_HIGH, "gym_missed")
+        ch("supplement2", tx("Kreatin ve protein"), NotificationManager.IMPORTANCE_HIGH, "soft_supplement")
+        ch("custom2", tx("Kendi hatırlatmaların"), NotificationManager.IMPORTANCE_HIGH, "soft_supplement")
+        ch("weigh2", tx("Tartı"), NotificationManager.IMPORTANCE_DEFAULT, "soft_weight")
+        ch("rest_done2", tx("Dinlenme bitti"), NotificationManager.IMPORTANCE_HIGH, "gym_rest_done")
+        ch("rest", tx("Dinlenme sayacı"), NotificationManager.IMPORTANCE_LOW, null)
     }
 
     private fun millis(day: String, time: String, plusHours: Long = 0) =
@@ -146,7 +146,7 @@ object Reminders {
         if (visible) Fx.rest() else {
             val st = Store.state; val day = st.active ?: Store.today
             val n = st.sets(day).firstOrNull { !it.done }
-            post(ctx, Kind.REST.ordinal + 1, base(ctx, "rest_done2", "Dinlenme bitti", n?.let { "${it.ex.name}, ${it.index + 1}. set. ${load(it.kg, it.reps, it.ex.name)}" } ?: "Sıradaki sete geç.", "workout").setTimeoutAfter(120_000))
+            post(ctx, Kind.REST.ordinal + 1, base(ctx, "rest_done2", tx("Dinlenme bitti"), n?.let { tx("{0}, {1}. set. {2}", it.ex.title, it.index + 1, load(it.kg, it.reps, it.ex.name)) } ?: tx("Sıradaki sete geç."), "workout").setTimeoutAfter(120_000))
         }
     }
 
@@ -168,12 +168,12 @@ object Reminders {
     private fun showRest(ctx: Context, r: Rest) {
         val st = Store.state
         val n = st.sets(st.active ?: Store.today).firstOrNull { !it.done } ?: return
-        val b = base(ctx, "rest", "Dinlenme", "Sıradaki: ${n.ex.name}, ${load(n.kg, n.reps, n.ex.name)}", "workout")
+        val b = base(ctx, "rest", tx("Dinlenme"), tx("Sıradaki: {0}, {1}", n.ex.title, load(n.kg, n.reps, n.ex.name)), "workout")
             .setPriority(NotificationCompat.PRIORITY_LOW).setAutoCancel(false).setOngoing(true).setOnlyAlertOnce(true).setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
             .setWhen(r.end).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
             .setTimeoutAfter((r.end - System.currentTimeMillis()).coerceAtLeast(1000) + 3000)
-            .addAction(0, "+15 sn", act(ctx, "add", Kind.REST)).addAction(0, "Geç", act(ctx, "skip", Kind.REST))
+            .addAction(0, tx("+15 sn"), act(ctx, "add", Kind.REST)).addAction(0, tx("Geç"), act(ctx, "skip", Kind.REST))
             .setRequestPromotedOngoing(true)
         post(ctx, REST_RUNNING, b)
     }
@@ -181,21 +181,21 @@ object Reminders {
     fun show(ctx: Context, kind: Kind) {
         val st = Store.state; val today = Store.today; val s = st.settings
         val day = if (st.planOn(today) != null) today else st.nextPlanned(today)
-        val name = day?.let { st.planOn(it)?.name } ?: "Antrenman"
+        val name = day?.let { st.planOn(it)?.title } ?: tx("Antrenman")
         val free = st.planOn(plus(today, 1)) == null // yarın doluysa taşınacak yer yok
         val b = when (kind) {
-            Kind.TRAIN -> base(ctx, kind.channel, "Antrenman vakti", "Bugün $name. Plakan seni bekliyor.", "start")
-                .addAction(0, "Başla", open(ctx, "start")).apply { if (free) addAction(0, "Yarına taşı", act(ctx, "move", kind)) }
-            Kind.LATE -> base(ctx, kind.channel, "Bugünün plakası hâlâ boş", "Tamamına vaktin yoksa 6 setlik kısa antrenman da sayılır.", "today")
-                .addAction(0, "Kısa başla", open(ctx, "short")).apply { if (free) addAction(0, "Yarına taşı", act(ctx, "move", kind)) }
-            Kind.RUST -> base(ctx, kind.channel, "Dünkü plakan paslandı", if (st.openOn(today)) "Temizlemek için bugün son gün. 6 set yeter." else "Temizlemek için bugün son gün.", "today")
-                .addAction(0, "Telafi et", open(ctx, "recover")).addAction(0, "Paslı kalsın", act(ctx, "close", kind))
-            Kind.CREATINE -> base(ctx, kind.channel, "Kreatin vakti", "${s.creatineDose} kreatinini iç. Dinlenme günleri de dahil.", "today")
-                .addAction(0, "Aldım", act(ctx, "take", kind)).addAction(0, "15 dk ertele", act(ctx, "snooze", kind))
-            Kind.PROTEIN -> base(ctx, kind.channel, "Protein vakti", "Antrenman bitti, ${s.proteinDose} protein tozunu hazırla.", "today")
-                .addAction(0, "Aldım", act(ctx, "take", kind)).addAction(0, "15 dk ertele", act(ctx, "snooze", kind))
-            Kind.WEIGH -> base(ctx, kind.channel, "Tartılma günü", "Kahvaltıdan önce tartıl, grafiğin güncel kalsın.", "weight")
-                .addAction(0, "Kilomu gir", open(ctx, "weight")).addAction(0, "15 dk ertele", act(ctx, "snooze", kind))
+            Kind.TRAIN -> base(ctx, kind.channel, tx("Antrenman vakti"), tx("Bugün {0}. Plakan seni bekliyor.", name), "start")
+                .addAction(0, tx("Başla"), open(ctx, "start")).apply { if (free) addAction(0, tx("Yarına taşı"), act(ctx, "move", kind)) }
+            Kind.LATE -> base(ctx, kind.channel, tx("Bugünün plakası hâlâ boş"), tx("Tamamına vaktin yoksa 6 setlik kısa antrenman da sayılır."), "today")
+                .addAction(0, tx("Kısa başla"), open(ctx, "short")).apply { if (free) addAction(0, tx("Yarına taşı"), act(ctx, "move", kind)) }
+            Kind.RUST -> base(ctx, kind.channel, tx("Dünkü plakan paslandı"), if (st.openOn(today)) tx("Temizlemek için bugün son gün. 6 set yeter.") else tx("Temizlemek için bugün son gün."), "today")
+                .addAction(0, tx("Telafi et"), open(ctx, "recover")).addAction(0, tx("Paslı kalsın"), act(ctx, "close", kind))
+            Kind.CREATINE -> base(ctx, kind.channel, tx("Kreatin vakti"), tx("{0} kreatinini iç. Dinlenme günleri de dahil.", tx(s.creatineDose)), "today")
+                .addAction(0, tx("Aldım"), act(ctx, "take", kind)).addAction(0, tx("15 dk ertele"), act(ctx, "snooze", kind))
+            Kind.PROTEIN -> base(ctx, kind.channel, tx("Protein vakti"), tx("Antrenman bitti, {0} protein tozunu hazırla.", tx(s.proteinDose)), "today")
+                .addAction(0, tx("Aldım"), act(ctx, "take", kind)).addAction(0, tx("15 dk ertele"), act(ctx, "snooze", kind))
+            Kind.WEIGH -> base(ctx, kind.channel, tx("Tartılma günü"), tx("Kahvaltıdan önce tartıl, grafiğin güncel kalsın."), "weight")
+                .addAction(0, tx("Kilomu gir"), open(ctx, "weight")).addAction(0, tx("15 dk ertele"), act(ctx, "snooze", kind))
             Kind.REST, Kind.CUSTOM -> return
         }
         post(ctx, kind.ordinal + 1, b)
@@ -209,7 +209,7 @@ object Reminders {
             val regular = weekday(today) in r.days && r.sent != today && millis(today, r.time) <= now + 1000
             if (!regular && (st.snooze[key] ?: Long.MAX_VALUE) > now + 1000) continue
             val snooze = PendingIntent.getBroadcast(ctx, r.id.hashCode(), Intent(ctx, ReminderReceiver::class.java).setAction("csnooze.${r.id}"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-            post(ctx, r.id.hashCode(), base(ctx, "custom2", r.title, "Saat ${r.time}", "today").addAction(0, "15 dk ertele", snooze))
+            post(ctx, r.id.hashCode(), base(ctx, "custom2", r.title, tx("Saat {0}", r.time), "today").addAction(0, tx("15 dk ertele"), snooze))
             Store.update { s -> s.copy(snooze = s.snooze - key, custom = s.custom.map { if (it.id == r.id && regular) it.copy(sent = today) else it }) }
         }
     }

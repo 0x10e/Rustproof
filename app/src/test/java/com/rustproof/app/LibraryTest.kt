@@ -17,8 +17,7 @@ class LibraryTest : UiBase() {
             for (t in 0L..12_000L step 37) assertTrue(m.a, phase(h.kind, h.ms, t) in 0f..1f)
             val c = cycle(h.kind, h.ms); for (t in listOf(0L, 400L, 1900L)) assertEquals(m.a, phase(h.kind, h.ms, t), phase(h.kind, h.ms, t + c), 1e-4f)
             if (m.k !in setOf("tum", "kardiyo", "esneme")) assertTrue(m.a, h.main[0] or h.main[1] != 0)
-            for (q in listOf("a", "k", "ca", "ck")) App.ctx.assets.open("kucuk/$q$i.webp").close()
-            if (m.c != null) App.ctx.assets.open("cizim/${m.c}.webp").close()
+            for (q in listOf("a", "k")) App.ctx.assets.open("kucuk/$q$i.webp").close()
         }
         fun main(name: String) = Body.motion(Library.indexOf(name)).main.map { it != 0 } // sol, sağ
         assertEquals(listOf(true, true), main("Bench press")); assertEquals(listOf(true, false), main("Tek kol dambıl row")); assertEquals(listOf(false, true), main("Midye"))
@@ -56,9 +55,7 @@ class LibraryTest : UiBase() {
         assertEquals("Makas", Store.state.program[1]!!.exercises.last().name)
         desc("Geri"); see("Makas") // arama yerinde duruyor
         rule.onNodeWithContentDescription("${Library.all.size} hareket içinde ara").performTextReplacement(""); settle()
-        tap("Bütün kaslar"); shot("$on-4-kas"); tap("Ön bacak"); tap("Squat"); shot("$on-5-squat"); see("Parmağını üstünde kaydırarak da çevirebilirsin."); tap("Arkadan"); desc("Durdur"); see("Yavaş"); rule.onNodeWithText("Everkinetic, CC BY-SA 4.0").assertDoesNotExist()
-        tap("2B çizim"); assertEquals(FigureMode.DRAWING, Store.state.settings.figure); shot("$on-5-squat-2b")
-        rule.onNodeWithText("Everkinetic, CC BY-SA 4.0").performScrollTo(); shot("$on-6-cizim"); desc("Geri")
+        tap("Bütün kaslar"); shot("$on-4-kas"); tap("Ön bacak"); tap("Squat"); shot("$on-5-squat"); see("Parmağını üstünde kaydırarak da çevirebilirsin."); tap("Arkadan"); desc("Durdur"); see("Yavaş"); desc("Geri")
         tap("Gelişim"); rule.onNodeWithText("Vücut kitle indeksi").performScrollTo(); tap("Vücut kitle indeksi")
         rule.onNodeWithContentDescription("Boyun kaç santim?").performTextReplacement("180"); tap("Tamam"); assertEquals(180, Store.state.settings.heightCm)
         rule.onNodeWithText("Boy").performScrollTo(); shot("$on-7-indeks")
@@ -80,7 +77,7 @@ class LibraryTest : UiBase() {
         rule.mainClock.autoAdvance = true; settle()
     }
 }
-@org.robolectric.annotation.Config(sdk = [31], qualifiers = "w360dp-h640dp-xhdpi")
+@org.robolectric.annotation.Config(sdk = [31], qualifiers = "tr-rTR-w360dp-h640dp-xhdpi")
 class LibrarySmallTest : UiBase() {
     @Test fun kucuk() {
         Figure.frozen = .55f; org.robolectric.RuntimeEnvironment.setFontScale(1.3f); sample(ThemeMode.DARK); tap("Hareketler"); shot("k5-liste"); tap("Bench press"); shot("k6-bench"); Figure.frozen = null

@@ -12,7 +12,7 @@ Android için ücretsiz, reklamsız, hesapsız antrenman takibi.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/afis-koyu.webp">
-  <img src="docs/afis-acik.webp" width="100%" alt="Squat, bench press, barfiks, Romanian deadlift ve omuz press yapan karakterler. Kırmızı bir çizgi geçtikçe 3B karakter 2B çizime dönüşüyor.">
+  <img src="docs/afis-acik.webp" width="100%" alt="Squat, bench press, barfiks, Romanian deadlift ve omuz press yapan karakterler. Çalışan kaslar kırmızı.">
 </picture>
 
 </div>
@@ -22,7 +22,7 @@ Android için ücretsiz, reklamsız, hesapsız antrenman takibi.
 <table>
 <tr>
 <td width="33%"><img src="docs/antrenman.webp" alt="Antrenman ekranı: set tamamlandıkça plaka doluyor"></td>
-<td width="33%"><img src="docs/hareket.webp" alt="Hareket sayfası: karakter dönüyor, 2B çizime geçiyor"></td>
+<td width="33%"><img src="docs/hareket.webp" alt="Hareket sayfası: karakter her yönden dönüyor"></td>
 <td width="33%"><img src="docs/kutuphane.webp" alt="Hareket kütüphanesinde arama"></td>
 </tr>
 <tr>
@@ -35,7 +35,7 @@ Android için ücretsiz, reklamsız, hesapsız antrenman takibi.
 - **Program kurar.** Gününe, hedefine, ekipmanına ve vücut ölçülerine göre önerir. Hazır türlerden seçebilir ya da kendin kurabilirsin.
 - **Yazdığın programı okur.** Yapıştır ya da fotoğrafını çek. Fotoğraf telefonda okunur, bir yere gönderilmez.
 - **Hatırlatır.** Antrenman, kreatin, protein, tartı ve kendi eklediklerin.
-- **3B karakter ya da 2B çizim.** İkisi de aynı bedenden çizilir, ikisi de döner.
+- **Türkçe ve İngilizce.** Ekranlar, hareket adları ve anlatımlar iki dilde. Telefonun diline uyar, ayarlardan değişir.
 - **Beyaz ve siyah tema**, gerçek salon sesleri, titreşim, rekorlar, vücut kitle indeksi, yedek alma.
 
 ## Kurulum
@@ -77,7 +77,7 @@ Kendi derlediğin APK senin anahtarınla imzalanır, bu yüzden buradan indirile
 
 Python 3 ile `numpy`, `scipy` ve `pillow`, küçük resimler için Chrome gerekir.
 
-1. `tools/library/data/*.txt` içine üç satır ekle: `ad|İngilizcesi|kas|yardımcı kaslar|ekipman|birim|kalıp`, adımlar ` / ` ile ayrılmış, `! dikkat`.
+1. `tools/library/data/*.txt` içine üç satır ekle: `ad|İngilizcesi|kas|yardımcı kaslar|ekipman|birim|kalıp`, adımlar ` / ` ile ayrılmış, `! dikkat`. İngilizcesini aynı adlı dosyayla `data/en` içine yaz.
 2. Kalıplar `anims.py`, `anims2.py` ve `anims3.py`, makineler `makine.py` içinde. Uygun olan yoksa yenisini yaz.
 3. Üret ve denetle:
 
@@ -103,21 +103,21 @@ python tools/karakter/gorunur.py                   # çalışan kas hareketin ke
 - `Builder.kt` program önerisi, `PlanText.kt` yazılmış programı anlama, `Scan.kt` fotoğraf. Web karşılığı `web/kur.js`; kurallar değişirse ikisi birlikte değişmeli.
 - `tools/library/body.py` eklemli manken. `tools/karakter` bedeni mankenin pozlarına giydirir. Beden MakeHuman'dan, kas bölgeleri BodyParts3D'nin gerçek kaslarından Blender'da çıkar; düzenlenebilir hali `tools/karakter/blender/karakter.blend`.
 - `Body.kt` ve `web/uc.js` aynı veriyi aynı gölgelendiriciyle çizer, `LibraryTest` ikisinin aynı kaldığını denetler. Dosya biçimleri `uc.js` başında.
-- `tools/program` hazır programlar ve eş adlar, `tools/logo.py` ikon ve açılış, `tools/make_sounds.py` sesler, `tools/readme` bu sayfadaki canlandırmalar.
+- `tools/program` hazır programlar ve eş adlar, `tools/logo.py` ikon ve açılış, `tools/make_sounds.py` sesler, `tools/dil` İngilizce sözlük, `tools/readme` bu sayfadaki canlandırmalar.
 </details>
 
 ## Lisans
 
-Kod [MIT](LICENSE). İçindeki başka eserler kendi lisanslarıyla gelir, tam liste [NOTICE.md](NOTICE.md) içinde: MakeHuman bedeni (CC0), BodyParts3D kasları (CC BY 4.0), Everkinetic çizimleri (CC BY-SA 4.0), Archivo yazı tipi (OFL) ve CC0 ses kayıtları.
+Kod [MIT](LICENSE). İçindeki başka eserler kendi lisanslarıyla gelir, tam liste [NOTICE.md](NOTICE.md) içinde: MakeHuman bedeni (CC0), BodyParts3D kasları (CC BY 4.0), Archivo yazı tipi (OFL) ve CC0 ses kayıtları.
 
 ---
 
 ## English
 
-Rustproof is a free workout tracker for Android 12+, with no ads and no account. The interface is in Turkish.
+Rustproof is a free workout tracker for Android 12+, with no ads and no account. It speaks English and Turkish: it follows your phone, and you can switch in the settings.
 
-Every set fills a slice of a weight plate. Finish the workout and the plate is yours; skip it and the plate rusts. It has 679 animated exercises you can rotate, slow down and scrub, as a 3D character or a 2D drawing. It builds programs from your schedule, goal, equipment and body measurements, reads a program you paste or photograph (on the device), and sends reminders for training, creatine, protein and weigh-ins.
+Every set fills a slice of a weight plate. Finish the workout and the plate is yours; skip it and the plate rusts. It has 679 animated exercises you can rotate, slow down and scrub, each with step by step instructions. It builds programs from your schedule, goal, equipment and body measurements, reads a program you paste or photograph (on the device), and sends reminders for training, creatine, protein and weigh-ins.
 
 Your data stays on the phone. The only network request is a version check against GitHub, at most once a day, which you can turn off.
 
-Get the APK from [Releases](https://github.com/0x10e/Rustproof/releases/latest), or open `web/index.html` in a browser. Exercise names are searchable in English. The code is MIT; see [NOTICE.md](NOTICE.md) for bundled third-party work.
+Get the APK from [Releases](https://github.com/0x10e/Rustproof/releases/latest), or open `web/index.html` in a browser. The code is MIT; see [NOTICE.md](NOTICE.md) for bundled third-party work.

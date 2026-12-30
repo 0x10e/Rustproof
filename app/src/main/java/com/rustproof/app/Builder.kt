@@ -5,9 +5,9 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.math.floor
 
-enum class Level(val label: String, val note: String) { NEW("Yeni", "6 aydan az"), MID("Orta", "6 ay ile 2 yıl arası"), PRO("İleri", "2 yıldan fazla") }
-enum class Goal(val key: String, val label: String, val note: String) { MUSCLE("kas", "Kas", "Orta ağırlık, 8-12 tekrar"), STRENGTH("guc", "Güç", "Ağır, az tekrar"), FIT("form", "Form", "Kasını korur, sonunda yürüyüş var") }
-enum class Gear(val key: String, val label: String, val note: String) { GYM("salon", "Salon", "Halter, makine ve kablo"), DUMBBELL("dambil", "Dambıl", "Dambıl ve sehpa"), BODY("vucut", "Aletsiz", "Vücut ağırlığı. Barfiks ve row için bar gerekir") }
+enum class Level(private val tr: String, private val not: String) { NEW("Yeni", "6 aydan az"), MID("Orta", "6 ay ile 2 yıl arası"), PRO("İleri", "2 yıldan fazla"); val label get() = tx(tr); val note get() = tx(not) }
+enum class Goal(val key: String, private val tr: String, private val not: String) { MUSCLE("kas", "Kas", "Orta ağırlık, 8-12 tekrar"), STRENGTH("guc", "Güç", "Ağır, az tekrar"), FIT("form", "Form", "Kasını korur, sonunda yürüyüş var"); val label get() = tx(tr); val note get() = tx(not) }
+enum class Gear(val key: String, private val tr: String, private val not: String) { GYM("salon", "Salon", "Halter, makine ve kablo"), DUMBBELL("dambil", "Dambıl", "Dambıl ve sehpa"), BODY("vucut", "Aletsiz", "Vücut ağırlığı. Barfiks ve row için bar gerekir"); val label get() = tx(tr); val note get() = tx(not) }
 
 /** Fotoğraftan ölçülen oranlar: uyluk ve kolun gövdeye oranı. */
 @Serializable data class Ratios(val leg: Double, val arm: Double)
@@ -19,7 +19,9 @@ enum class Gear(val key: String, val label: String, val note: String) { GYM("sal
 
 @Serializable class Scheme(val set: List<Int>, @SerialName("tekrar") val reps: Int)
 @Serializable class DayPlan(val ad: String, val renk: PlateColor, val y: List<String>)
-@Serializable class Split(val id: String, val ad: String, val n: String, val yer: List<String>, val gun: Map<Int, List<DayPlan>>) {
+@Serializable class Split(val id: String, @SerialName("ad") private val tr: String, @SerialName("n") private val not: String, val yer: List<String>, val gun: Map<Int, List<DayPlan>>) {
+    val ad get() = tx(tr)
+    val n get() = tx(not)
     val counts get() = gun.keys.sorted()
 }
 /** tools/program/build.py çıktısı. Web sürümü de aynı veriyi okur. */
@@ -40,10 +42,13 @@ class Draft(val title: String, val why: List<String>, val program: Map<Int, Work
                 w.copy(name = if (w.name == PlanText.name(w.exercises) || Regex("Antrenman [A-G]").matches(w.name)) PlanText.name(ex) ?: w.name else w.name, exercises = ex)
             }
         }
-        val n = notes + hit.associateWith { typed }; val odd = n.values.count { it.isEmpty() }
-        return Draft(title, why.mapNotNull { if ("kütüphanede yok" in it) if (odd > 0) "$odd hareket kütüphanede yok, yazdığın adla eklendi." else null else it }, p, n, split, written, own)
+        val n = notes + hit.associateWith { typed }
+        return Draft(title, why.mapNotNull { if (it == missing(notes)) missing(n) else it }, p, n, split, written, own)
     }
 }
+
+/** Kütüphanede bulunamayan hareketlerin notu, hepsi bulunduysa null. */
+fun missing(notes: Map<String, String>) = notes.values.count { it.isEmpty() }.let { if (it > 0) tx("{0} hareket kütüphanede yok, yazdığın adla eklendi.", it) else null }
 
 object Builder {
     val data: PlanData by lazy { Json { ignoreUnknownKeys = true }.decodeFromString(PlanData.serializer(), App.ctx.assets.open("programlar.json").use { it.readBytes().decodeToString() }) }
@@ -69,11 +74,11 @@ object Builder {
 
     /** Yazıyla istenen tür, yer ve gün sayısı bir araya gelmiyorsa nedenini söyler. */
     fun refuse(id: String?, p: Profile): String? {
-        val s = id?.let(::split); val where = when (p.gear) { Gear.GYM -> "salonda"; Gear.DUMBBELL -> "dambılla"; Gear.BODY -> "aletsiz" }
-        if (s != null && p.gear.key !in s.yer) return "${s.ad} programı $where olmuyor. Başka bir tür dene."
+        val s = id?.let(::split); val where = when (p.gear) { Gear.GYM -> tx("salonda"); Gear.DUMBBELL -> tx("dambılla"); Gear.BODY -> tx("aletsiz") }
+        if (s != null && p.gear.key !in s.yer) return tx("{0} programı {1} olmuyor. Başka bir tür dene.", s.ad, where)
         val n = if (s != null) s.counts else data.tur.filter { p.gear.key in it.yer }.flatMap { it.counts }.distinct().sorted()
-        val list = if (n.size > 1) n.dropLast(1).joinToString(", ") + " ya da " + n.last() else n.joinToString()
-        return if (p.days.size in n || p.days.size == 1 && (s == null || s.id == "tum")) null else "${s?.let { it.ad + " programı" } ?: "$where program".replaceFirstChar { it.uppercaseChar() }} haftada $list gün olur. Gün sayısını değiştir."
+        val list = if (n.size > 1) n.dropLast(1).joinToString(", ") + tx(" ya da ") + n.last() else n.joinToString()
+        return if (p.days.size in n || p.days.size == 1 && (s == null || s.id == "tum")) null else tx("{0} haftada {1} gün olur. Gün sayısını değiştir.", s?.let { tx("{0} programı", it.ad) } ?: tx("{0} program", where).replaceFirstChar { it.uppercaseChar() }, list)
     }
 
     fun recommend(p: Profile): String {
@@ -91,26 +96,26 @@ object Builder {
     fun why(id: String, p: Profile, cm: Int?, kg: Double?): List<String> = buildList {
         val n = p.days.size
         if (id == recommend(p)) add(when (id) {
-            "tum" -> "Haftada $n günde her kası sık çalıştırmanın en iyi yolu tüm vücut."
-            "ustalt" -> "4 günde her kas haftada iki kez çalışır, arada dinlenir."
-            "icb" -> if (n == 3) "Günlerin art arda. Kaslar ayrıldığı için dinlenmeye zaman kalır." else "6 günde her kas haftada iki kez çalışır."
-            "karma" -> "5 günde her kas haftada iki kez çalışır, tek bir güne yığılmaz."
-            else -> "Hedefin güç olduğu için squat, bench, deadlift ve press üzerine kurulu."
+            "tum" -> tx("Haftada {0} günde her kası sık çalıştırmanın en iyi yolu tüm vücut.", n)
+            "ustalt" -> tx("4 günde her kas haftada iki kez çalışır, arada dinlenir.")
+            "icb" -> if (n == 3) tx("Günlerin art arda. Kaslar ayrıldığı için dinlenmeye zaman kalır.") else tx("6 günde her kas haftada iki kez çalışır.")
+            "karma" -> tx("5 günde her kas haftada iki kez çalışır, tek bir güne yığılmaz.")
+            else -> tx("Hedefin güç olduğu için squat, bench, deadlift ve press üzerine kurulu.")
         }) else add(split(id).n)
         val t = traits(cm, kg, p)
         // Ölçü, seçilen hareketleri gerçekten değiştirdiyse söylenir.
         fun changed(k: String) = k in t && picks(id, p, t) != picks(id, p, t - k)
         if (p.gear == Gear.GYM) {
-            if (changed("uzunbacak")) add("Bacakların uzun: squat yerine gövden dik kalan hareketler öne alındı.")
-            if ("kisabacak" in t) add("Bacakların kısa: squat sana rahat gelir.")
-            if (id == "guc" && "uzunkol" in t) add("Kolların uzun: deadlift sana rahat gelir.") else if (changed("uzunkol")) add("Kolların uzun: itişte dambıl öne alındı.")
-            if (changed("kisakol")) add("Kolların kısa: yerden deadlift yerine Romanian deadlift seçildi.")
+            if (changed("uzunbacak")) add(tx("Bacakların uzun: squat yerine gövden dik kalan hareketler öne alındı."))
+            if ("kisabacak" in t) add(tx("Bacakların kısa: squat sana rahat gelir."))
+            if (id == "guc" && "uzunkol" in t) add(tx("Kolların uzun: deadlift sana rahat gelir.")) else if (changed("uzunkol")) add(tx("Kolların uzun: itişte dambıl öne alındı."))
+            if (changed("kisakol")) add(tx("Kolların kısa: yerden deadlift yerine Romanian deadlift seçildi."))
         }
-        if (changed("agir")) add("Barfiks ve şınavın kolay halleri seçildi.")
-        if (p.level == Level.NEW && n >= 5) add("Yeni başlıyorsan 3 gün tüm vücut daha iyi toparlatır. Gün azaltmanı öneririm.")
+        if (changed("agir")) add(tx("Barfiks ve şınavın kolay halleri seçildi."))
+        if (p.level == Level.NEW && n >= 5) add(tx("Yeni başlıyorsan 3 gün tüm vücut daha iyi toparlatır. Gün azaltmanı öneririm."))
         if (cm != null && kg != null) { val b = Bmi(kg, cm).value
-            if (b >= 27 && p.level == Level.NEW && p.goal != Goal.FIT) add("Vücut kitle indeksin ${num(b)}. Yağ yakmak istiyorsan hedefi Form yap.")
-            if (b < 18.5 && p.goal == Goal.FIT) add("Vücut kitle indeksin ${num(b)}. Hedefi Kas yapmak daha uygun.") }
+            if (b >= 27 && p.level == Level.NEW && p.goal != Goal.FIT) add(tx("Vücut kitle indeksin {0}. Yağ yakmak istiyorsan hedefi Form yap.", num(b)))
+            if (b < 18.5 && p.goal == Goal.FIT) add(tx("Vücut kitle indeksin {0}. Hedefi Kas yapmak daha uygun.", num(b))) }
     }
 
     /** Güç programında art arda gelen iki güne bench ile deadlift düşer; squat tek kalan günde, deadlift ondan önceki gün olmaz. */

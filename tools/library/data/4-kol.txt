@@ -260,7 +260,7 @@ Eğimli skull crusher|Incline Skull Crusher|triceps||EZ bar|tekrar|skull('ez',32
 Eğimli sehpaya uzan, EZ barı omuzlarının üstünde tut. / Yalnız dirseklerini bükerek barı alnının arkasına indir. / Kollarını düzelt.
 ! Barı alnına değil biraz arkasına indir.
 Vücut ağırlığıyla triceps extension|Bodyweight Triceps Extension|triceps|karin,omuz|Vücut ağırlığı|tekrar|agirliksizext()
-Bel hizasındaki sabit barı dar tut, vücudun düz şekilde yaslan. / Dirseklerini bükerek başını barın altına indir. / Kollarını düzelterek geri it.
+Bel hizasındaki sabit barı dar tut, vücudun düz şekilde yaslan. / Dirseklerini bükerek alnını bara yaklaştır. / Kollarını düzelterek geri it.
 ! Bar ne kadar alçaksa o kadar zordur. Kalçan düşmesin.
 Kablo bilek curl|Cable Wrist Curl|onkol||Kablo|tekrar|kablobilek()
 Alt makaranın önünde otur, ön kollarını uyluğuna daya, barı avuçların yukarı bakacak şekilde tut. / Bileklerini yukarı kıvır. / Yavaşça aşağı bırak.

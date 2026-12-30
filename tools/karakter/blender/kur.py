@@ -1,5 +1,5 @@
 """Blender içinde çalışır: karakteri kurar ve karakter.blend olarak kaydeder. model.py çağırır.
-Nesneler: Govde (kas kabartısı işlenmiş beden), Sac (bukleler), Iskelet (27 kemik). Eksenler Blender'ınki: Z yukarı, -Y ön, metre."""
+Nesneler: Govde (kas kabartısı işlenmiş beden), Sac (saç tutamları), Iskelet (27 kemik). Eksenler Blender'ınki: Z yukarı, -Y ön, metre."""
 import bpy,sys,math
 import numpy as np
 a=sys.argv[sys.argv.index('--')+1:];g=np.load(a[0]);P=g['P'].astype(float);T=g['T'];W=g['W'];U=g['U']/20.;D=g['d']/40.;KEM=[str(k) for k in g['KEM']];OB={str(k):i for i,k in enumerate(g['OBEK'])};yuz=g['yuz'];don=g['don'];n=len(P)
@@ -56,7 +56,7 @@ if goz.any():
     for s in(1,-1):
         m=goz&(P[:,0]*s>0);c=(P[m].min(0)+P[m].max(0))/2;v=P[m]-c;aci=np.degrees(np.arccos(np.clip(v[:,2]/np.linalg.norm(v,axis=1),-1,1)));i=np.where(m)[0];t=np.tile([.86,.835,.81],(len(i),1));iris=1-yum(aci,24,27);hal=yum(aci,18,24)*iris;t=t*(1-iris[:,None])+np.array([.27,.16,.09])*iris[:,None];t=t*(1-.55*hal[:,None]);bb=1-yum(aci,9.5,12);t=t*(1-bb[:,None])+.02*bb[:,None];t=np.where(((np.abs(v[:,1]/1.4-.30)<.10)&(np.abs(v[:,0]/1.4+.12)<.10)&(v[:,2]>0))[:,None],.95,t);R[i,:3]=t;R[i,3]=1
 R[kirp]=[*(SAC*1.1),.8]
-# ---------- saç: kenarları kısa, üstü kıvırcık ----------
+# ---------- saç: kısa ve düz, üstü öne ve yana taranmış ----------
 c=np.array([0,157.,2.6]);fi=np.degrees(np.arctan2(x,z-c[2]));alt=np.interp(fi,[0,22,42,56,66,76,84,92,106,118,135,180],[162.3,162.2,161.6,160.2,157.4,154.2,154.4,158.3,158.2,154,151.4,150.2]);ust=np.interp(fi,[0,40,70,95,130,180],[162.2,161.6,160.9,160.4,159.6,158.8])
 kulak=(x>7.35)&(z>-1.5)&(z<5)&(y<159);sac=yum(y-alt,-.15,.5)*yk*~kulak;tepe=yum(y-ust,-.9,.9)*sac
 sur(sac*(.55+.45*yum(y-alt,.4,3.2)),SAC,.96);P+=N*(sac*.16+tepe*.75)[:,None]
@@ -66,18 +66,17 @@ for i in aday:
     if all(np.linalg.norm(P[i]-P[j])>1.0 for j in kok):kok.append(i)
 HP=[];HT=[];HR=[];nk=0;HAL=10;YAN=4
 for i in kok:
-    p,nn=P[i],Nk[i];f=np.degrees(np.arctan2(abs(p[0]),p[2]-c[2]));on=1-yum(f,25,80)
-    ak=np.array([p[0]*.10,-.25,1.])*on+np.array([p[0]*.22,-.55,-.35])*(1-on)+rs.normal(0,.35,3);ak-=nn*(ak@nn);ak/=np.linalg.norm(ak)+1e-9;L=rs.uniform(2.6,3.6)*(1+.2*on);yon=rs.choice([-1,1]);faz=rs.uniform(0,6.28);tur=rs.uniform(.9,1.35);rad=rs.uniform(.42,.58);kal=rs.uniform(.46,.60);renk=SAC*rs.uniform(.8,1.35)
-    t=np.linspace(0,1,HAL);yol=[p-nn*.45];
-    for q in t[1:]:u=nn*(1-1.05*q)+ak*(.35+1.05*q)+np.array([0,-.35*q,0]);yol.append(yol[-1]+u/np.linalg.norm(u)*L/(HAL-1))
-    yol=np.array(yol);tan=np.gradient(yol,axis=0);tan/=np.linalg.norm(tan,axis=1,keepdims=True);e1=np.cross(tan,ak+nn*.3);e1/=np.linalg.norm(e1,axis=1,keepdims=True)+1e-9;e2=np.cross(tan,e1);an=faz+yon*t*tur*6.283;mer=yol+(e1*np.cos(an)[:,None]+e2*np.sin(an)[:,None])*(rad*yum(t,0,.3))[:,None]
-    tn=np.gradient(mer,axis=0);tn/=np.linalg.norm(tn,axis=1,keepdims=True)+1e-9;b1=np.cross(tn,e2);b1/=np.linalg.norm(b1,axis=1,keepdims=True)+1e-9;b2=np.cross(tn,b1);kk=kal*(1-.55*t**3)
+    p,nn=P[i],Nk[i];on=yum(p[2],-8,-2);yan=(1-yum(nn[1],.15,.65))*(1-.8*yum(p[2],6.5,9.5));ong=yum(p[2],4,9)*(1-yum(p[0],-1,4))
+    ak=np.array([.35+.55*ong+2.4*on*(1-on),on-1,on*(1-.5*ong)])*(1-yan)+np.array([0,-1.,.35*on])*yan+rs.normal(0,.09,3);ak-=nn*(ak@nn);ak/=np.linalg.norm(ak)+1e-9;L=rs.uniform(3.2,4.2);kal=rs.uniform(.72,.92);renk=SAC*rs.uniform(.8,1.3);kabar=rs.uniform(.34,.46)+.12*ong
+    t=np.linspace(0,1,HAL);mer=[p-nn*.30]
+    for q in t[1:]:u=ak+nn*(kabar-.85*q);mer.append(mer[-1]+u/np.linalg.norm(u)*L/(HAL-1))   # tutam kafanın üstüne yatar
+    mer=np.array(mer);tn=np.gradient(mer,axis=0);tn/=np.linalg.norm(tn,axis=1,keepdims=True)+1e-9;b1=np.cross(tn,nn);b1/=np.linalg.norm(b1,axis=1,keepdims=True)+1e-9;b2=np.cross(tn,b1)*.40;kk=kal*(1-.8*t**3)
     for h in range(HAL):
         for s in range(YAN):w=s/YAN*6.283;HP.append(mer[h]+(b1[h]*math.cos(w)+b2[h]*math.sin(w))*kk[h]);HR.append([*(renk*(.55+.75*t[h])),1])
     for h in range(HAL-1):
         for s in range(YAN):q=nk+h*YAN+s;q2=nk+h*YAN+(s+1)%YAN;HT+=[[q,q2,q+YAN],[q2,q2+YAN,q+YAN]]
     o=nk+(HAL-1)*YAN;HT+=[[o,o+1,o+2],[o,o+2,o+3]];nk+=HAL*YAN
-HP,HT,HR=np.array(HP),np.array(HT),np.array(HR);print('curls',len(kok),'hair points',len(HP),'total',n+len(HP))
+HP,HT,HR=np.array(HP),np.array(HT),np.array(HR);print('hair locks',len(kok),'hair points',len(HP),'total',n+len(HP))
 # ---------- Blender sahnesi ----------
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.unit_settings.system='METRIC';kol=bpy.data.collections.new('COL_Karakter');sc.collection.children.link(kol)
 bl=lambda p:np.stack([p[:,0],-p[:,2],p[:,1]],1)/100

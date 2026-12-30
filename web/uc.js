@@ -50,7 +50,7 @@ float cizgi(float x){float w=max(fwidth(x),.012);return smoothstep(-w,w,x);}
 float iz(float x,float k){return 1.-smoothstep(k-.6,k+.6,abs(x)/max(fwidth(x),1e-4));}
 /* 2B görünüm. uCizim 2: şişirilmiş gövdenin arka yüzü, dış çizgi olur. 1: düz boya, kas ve şort sınırına ince çizgi, ışığın gelmediği yüze tek ton. */
 vec3 duz(vec3 n,vec3 v){
- if(uCizim==2)return uGovde==1?uCizgi*(1.-.7*smoothstep(.5,.9,vC.a)):uCizgi;   // bukleler tek tek çevrelenmesin
+ if(uCizim==2)return uGovde==1?uCizgi*(1.-.7*smoothstep(.5,.9,vC.a)):uCizgi;   // saç tutamları tek tek çevrelenmesin
  vec3 r=uRenk;float l=0.;
  if(uGovde==1){
   float a=cizgi(vK.x),y=cizgi(vK.y);r=mix(mix(mix(mix(r,vC.rgb,smoothstep(.5,.9,vC.a)),uRenkDon,cizgi(vK.z)),uSol,y),uAna,a);

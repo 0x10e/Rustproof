@@ -4,6 +4,12 @@ Newest first, grouped by date.
 
 ## 2026-12-30
 
+### Unreleased
+
+**Changed**
+
+- The character has short, straight hair swept to the side instead of curly hair. List pictures and README images are redrawn to match.
+
 ### 1.3.1
 
 **Changed**

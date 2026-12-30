@@ -10,7 +10,7 @@ BL=os.environ.get('BLENDER') or (sorted(glob.glob('C:/Program Files/Blender Foun
 def blender(betik,*a,dosya=None):
     r=subprocess.run([BL,'-b',*([dosya] if dosya else ['--factory-startup']),'--python-exit-code','1','--python',G.YOL+'/blender/'+betik,'--',*a],capture_output=True,text=True,encoding='utf8',errors='replace')
     if r.returncode:raise SystemExit(r.stdout[-3000:]+r.stderr[-3000:])
-    print('\n'.join(l for l in r.stdout.splitlines() if l[:4] in('eye ','curl','MODE')))
+    print('\n'.join(l for l in r.stdout.splitlines() if l[:4] in('eye ','hair','MODE')))
 def kur():
     m=G.pisir(False);J=m['J'];P=m['P'];A=G.harita(P,m['W'])
     import anatomi

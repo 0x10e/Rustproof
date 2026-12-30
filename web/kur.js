@@ -18,28 +18,43 @@ const fits=p=>D.tur.filter(t=>t.yer.includes(p.gear)&&(t.gun[p.days.length]||p.d
 function refuse(id,p){const s=id&&split(id),yer={salon:tr('salonda'),dambil:tr('dambılla'),vucut:tr('aletsiz')}[p.gear];if(s&&!s.yer.includes(p.gear))return tr('{0} programı {1} olmuyor. Başka bir tür dene.',tr(s.ad),yer);
  const c=s?counts(s):[...new Set(D.tur.filter(t=>t.yer.includes(p.gear)).flatMap(counts))].sort((a,b)=>a-b),l=c.length>1?c.slice(0,-1).join(', ')+tr(' ya da ')+c.at(-1):c.join('');
  return c.includes(p.days.length)||p.days.length===1&&(!s||s.id==='tum')?null:tr('{0} haftada {1} gün olur. Gün sayısını değiştir.',s?tr('{0} programı',tr(s.ad)):(w=>w.charAt(0).toUpperCase()+w.slice(1))(tr('{0} program',yer)),l)}
-function recommend(p){const n=p.days.length,g=p.goal==='guc'&&p.gear==='salon',id=n<=2?'tum':n===3?(inRow(p.days)>=3&&p.gear!=='vucut'?'icb':g?'guc':'tum'):n===4?(g?'guc':'ustalt'):n===5?'karma':'icb',f=fits(p);return f.some(t=>t.id===id)?id:f[0]?.id||'tum'}
+/* Yaş, cinsiyet, süre ve ağrı: Builder.kt ile aynı kurallar */
+const genc=p=>!!p.yas&&p.yas<18,yasli=p=>p.yas>=65,kacin=p=>new Set((p.agri||[]).flatMap(k=>D.kacin[k])),yuru=p=>p.sure===30?10:15;
+const setSay=(rol,p,extra,days)=>!p.lv&&days>4?2:D.sema[p.goal][rol].set[p.lv]+(rol==='m'&&p.lv===1&&extra?1:0);
+const dakika=(l,p)=>5+l.reduce((a,s)=>a+s*2.25+1,0)+(p.goal==='form'?yuru(p):0);
+function oran(n,p){const o=D.kat[n]?.[p.lv];if(o===undefined)return null;const f=(p.cins!=='k'?1:['onbacak','arkabacak','kalca','baldir'].includes(find(n)?.k)?.8:.65)*(yasli(p)?.7:genc(p)?.8:p.yas>=50?.85:1);return n==='Destekli barfiks'||n==='Destekli dips'?Math.min(.8,o/f):o*f}
+function recommend(p){const n=p.days.length,g=p.goal==='guc'&&p.gear==='salon'&&!p.agri?.length&&!genc(p)&&!yasli(p),id=n<=2?'tum':n===3?(inRow(p.days)>=3&&p.gear!=='vucut'?'icb':g?'guc':'tum'):n===4?(g?'guc':'ustalt'):n===5?'karma':'icb',f=fits(p);return f.some(t=>t.id===id)?id:f[0]?.id||'tum'}
 function why(id,p,cm,kg){const o=[],n=p.days.length,t=traits(cm,kg,p),ad=q=>JSON.stringify(picks(id,p,q).map(x=>[...x[1]])),degisti=k=>t.has(k)&&ad(t)!==ad(new Set([...t].filter(q=>q!==k)));
  o.push(id===recommend(p)?{tum:tr('Haftada {0} günde her kası sık çalıştırmanın en iyi yolu tüm vücut.',n),ustalt:tr('4 günde her kas haftada iki kez çalışır, arada dinlenir.'),icb:n===3?tr('Günlerin art arda. Kaslar ayrıldığı için dinlenmeye zaman kalır.'):tr('6 günde her kas haftada iki kez çalışır.'),karma:tr('5 günde her kas haftada iki kez çalışır, tek bir güne yığılmaz.')}[id]||tr('Hedefin güç olduğu için squat, bench, deadlift ve press üzerine kurulu.'):tr(split(id).n));
- if(p.gear==='salon'){if(degisti('uzunbacak'))o.push(tr('Bacakların uzun: squat yerine gövden dik kalan hareketler öne alındı.'));if(t.has('kisabacak'))o.push(tr('Bacakların kısa: squat sana rahat gelir.'));if(id==='guc'&&t.has('uzunkol'))o.push(tr('Kolların uzun: deadlift sana rahat gelir.'));else if(degisti('uzunkol'))o.push(tr('Kolların uzun: itişte dambıl öne alındı.'));if(degisti('kisakol'))o.push(tr('Kolların kısa: yerden deadlift yerine Romanian deadlift seçildi.'))}
+ if(p.gear==='salon'){if(degisti('uzunbacak'))o.push(tr('Bacakların uzun: squat yerine gövden dik kalan hareketler öne alındı.'));if(t.has('kisabacak')&&!p.agri?.some(k=>k!=='omuz'))o.push(tr('Bacakların kısa: squat sana rahat gelir.'));if(id==='guc'&&t.has('uzunkol')&&!p.agri?.includes('bel'))o.push(tr('Kolların uzun: deadlift sana rahat gelir.'));else if(degisti('uzunkol'))o.push(tr('Kolların uzun: itişte dambıl öne alındı.'));if(degisti('kisakol'))o.push(tr('Kolların kısa: yerden deadlift yerine Romanian deadlift seçildi.'))}
  if(degisti('agir'))o.push(tr('Barfiks ve şınavın kolay halleri seçildi.'));
+ const ag=p.agri||[],ps=q=>JSON.stringify(picks(id,q,t).map(x=>[...x[1]])),bs=q=>JSON.stringify(Object.values(build(id,q,cm,kg)).map(w=>w.ex.map(e=>[e.n,e.s])));
+ for(const [k,y] of [['diz',tr('Dizin için dizi çok büken squat ve lunge gibi hareketler çıkarıldı.')],['bel',tr('Belin için beli yoran çekiş ve squatlar çıkarıldı.')],['omuz',tr('Omzun için baş üstü itişler ve omzu zorlayan hareketler çıkarıldı.')]])if(ag.includes(k)&&ps(p)!==ps({...p,agri:ag.filter(q=>q!==k)}))o.push(y);
+ if(ag.length)o.push(tr('Hareket ağrı yaparsa bırak. Ağrın sürüyorsa doktora görün.'));
+ if(genc(p))o.push(tr('18 yaşından küçüksün: ağırlıklar hafif tutuldu. En ağır tek tekrarı deneme, yanında bir antrenör ya da yetişkin olsun.'));else if(yasli(p))o.push(tr('65 yaş ve üstü için hafif başlangıç ve daha kolay hareketler seçildi. Başlamadan önce doktoruna danış.'));else if(p.yas>=50)o.push(tr('50 yaş ve üstü için ağırlıklar daha hafif başlar. Isınmaya 10 dakika ayır.'));
+ if(p.cins==='k')o.push(tr('Başlangıç ağırlıkları kadınlara göre ayarlandı.'));
+ if(p.sure&&bs(p)!==bs({...p,sure:0}))o.push(tr('Antrenmanlar yaklaşık {0} dakikaya sığsın diye kısaltıldı.',p.sure));
  if(!p.lv&&n>=5)o.push(tr('Yeni başlıyorsan 3 gün tüm vücut daha iyi toparlatır. Gün azaltmanı öneririm.'));
- if(cm&&kg){const b=bmi(kg,cm);if(b>=27&&!p.lv&&p.goal!=='form')o.push(tr('Vücut kitle indeksin {0}. Yağ yakmak istiyorsan hedefi Form yap.',nf(b)));if(b<18.5&&p.goal==='form')o.push(tr('Vücut kitle indeksin {0}. Hedefi Kas yapmak daha uygun.',nf(b)))}
+ if(cm&&kg&&!genc(p)){const b=bmi(kg,cm);if(b>=27&&!p.lv&&p.goal!=='form')o.push(tr('Vücut kitle indeksin {0}. Yağ yakmak istiyorsan hedefi Form yap.',nf(b)));if(b<18.5&&p.goal==='form')o.push(tr('Vücut kitle indeksin {0}. Hedefi Kas yapmak daha uygun.',nf(b)))}
  return o}
-function options(slot,p,t){for(const k of ['agir','uzunbacak','uzunkol','kisakol'])if(t.has(k)&&!(!p.lv&&slot==='kalca')){const l=D.beden[k]?.[p.gear]?.[slot];if(l)return l}const y=D.yuva[slot];return!p.lv&&y[p.gear+'_yeni']||y[p.gear]||[]}
+function options(slot,p,t){const l=olagan(slot,yasli(p)?{...p,lv:0}:p,t);if(!p.agri?.length)return l;const no=kacin(p);return[...l,...(D.yedek[slot]?.[p.gear]||[])].filter(n=>!no.has(n))}
+function olagan(slot,p,t){for(const k of ['agir','uzunbacak','uzunkol','kisakol'])if(t.has(k)&&!(!p.lv&&slot==='kalca')){const l=D.beden[k]?.[p.gear]?.[slot];if(l)return l}const y=D.yuva[slot];return!p.lv&&y[p.gear+'_yeni']||y[p.gear]||[]}
 function round(kg,q,k){const f=(a,m)=>Math.max(m,Math.floor(kg/a)*a);return q==='Dambıl'?kg<10?f(1,2):f(2,0):q==='Halter'||q==='Smith'?f(2.5,k==='biceps'?10:20):q==='EZ bar'?f(2.5,10):f(2.5,2.5)}
-function exercise(n,rol,p,extra,days,kg,best){const c=D.sema[p.goal][rol],m=find(n),lv=p.lv,s=!lv&&days>4?2:c.set[lv]+(rol==='m'&&lv===1&&extra?1:0),v=m?.q==='Vücut ağırlığı';
- const r=m?.u==='sn'?[20,30,45][lv]:v&&/barfiks/i.test(n)?[5,6,8][lv]:v?[8,12,15][lv]:c.tekrar,o=D.kat[n];
- return{id:nid(),n,s,r,kg:o?round(best?.kg>0?(n==='Destekli barfiks'||n==='Destekli dips'?best.kg:Math.min(best.kg*(1+Math.min(best.r,12)/30)/(1+(r+2)/30),best.kg*1.1)):o[lv]*kg,m?.q,m?.k):0}}
+function exercise(n,rol,p,extra,days,kg,best){const c=D.sema[p.goal][rol],m=find(n),lv=p.lv,s=setSay(rol,p,extra,days),v=m?.q==='Vücut ağırlığı';
+ const r=m?.u==='sn'?[20,30,45][lv]:v&&/barfiks/i.test(n)?[5,6,8][lv]:v?[8,12,15][lv]:genc(p)||yasli(p)?Math.max(8,c.tekrar):c.tekrar,o=oran(n,p);
+ return{id:nid(),n,s,r,kg:o?round(best?.kg>0?(n==='Destekli barfiks'||n==='Destekli dips'?best.kg:Math.min(best.kg*(1+Math.min(best.r,12)/30)/(1+(r+2)/30),best.kg*1.1)):o*kg,m?.q,m?.k):0}}
 /* güç programı: art arda iki güne bench ile deadlift düşer, squat tek kalan günde */
 function sirala(id,d,plan){if(id!=='guc'||d.length!==3)return plan;const [sq,dl,be]=plan,a=[0,1,2].filter(i=>(d[(i+1)%3]-d[i]+7)%7===1);if(!a.length)return plan;const b=a.length===1?a[0]:a.find(i=>!a.includes((i+2)%3)),q=a.length===1?[be,dl,sq]:[sq,be,dl];return d.map((_,i)=>q[(i-b+3)%3])}
 /* her günün hareketleri: ad -> rol. Şablonda sondaki ilk elenir, kalanlar büyükten küçüğe dizilir */
-function picks(id,p,t){const s=split(id),days=[...p.days].sort((a,b)=>a-b),lv=p.lv,n=days.length;
- return sirala(id,days,s.gun[n]||s.gun[counts(s)[0]].slice(0,n)).map(d=>{const used=new Map();for(const y of d.y){const x=y.split(':');if(used.size===6+lv-(!lv&&n>4?1:0))break;const l=x[3]?[x[3]]:options(x[0],p,t),a=+x[1],m=l.map((_,j)=>l[(a+j)%l.length]).find(q=>!used.has(q));if(m)used.set(m,x[2])}
+function picks(id,p,t){const s=split(id),days=[...p.days].sort((a,b)=>a-b),lv=p.lv,n=days.length,no=kacin(p);
+ return sirala(id,days,s.gun[n]||s.gun[counts(s)[0]].slice(0,n)).map(d=>{const used=new Map();for(const y of d.y){const x=y.split(':');if(used.size===6+lv-(!lv&&n>4?1:0))break;const l=x[3]&&!no.has(x[3])?[x[3]]:options(x[0],p,t),a=+x[1],m=l.map((_,j)=>l[(a+j)%l.length]).find(q=>!used.has(q));if(m)used.set(m,x[2])}
+  while(p.sure&&used.size>3&&dakika([...used.values()].map(r=>setSay(r,p,id==='guc'||n<=D.ek,n)),p)>p.sure)used.delete([...used.keys()].at(-1));
   return[d,new Map([...used].sort((a,b)=>'msi'.indexOf(a[1])-'msi'.indexOf(b[1])))]})}
-function build(id,p,cm,kg,best={}){const days=[...p.days].sort((a,b)=>a-b),lv=p.lv,o={},base=Math.min(kg??60,cm?25*cm/100*cm/100:85);
- picks(id,p,traits(cm,kg,p)).forEach(([d,used],i)=>{const al=new Set(used.keys()),ex=[...used].map(([n,rol])=>{const az=!(best[n]?.kg>0)&&D.kat[n]&&D.kat[n][lv]*base<16,ad=az&&D.hafif[n]?.find(q=>!al.has(q))||n;al.add(ad);return exercise(ad,rol,p,id==='guc'||days.length<=D.ek,days.length,base,best[ad])});
-  if(p.goal==='form')ex.push({id:nid(),n:p.gear==='salon'?'Tempolu yürüyüş':'Açık hava yürüyüşü',s:1,r:15,kg:0});o[days[i]]={name:d.ad,color:RENK[d.renk],ex}});return o}
+function build(id,p,cm,kg,best={}){const days=[...p.days].sort((a,b)=>a-b),no=kacin(p),o={},base=Math.min(kg??60,cm?25*cm/100*cm/100:85);
+ picks(id,p,traits(cm,kg,p)).forEach(([d,used],i)=>{const al=new Set(used.keys()),ex=[...used].map(([n,rol])=>{const az=!(best[n]?.kg>0)&&D.kat[n]&&oran(n,p)*base<16,ad=az&&D.hafif[n]?.find(q=>!al.has(q)&&!no.has(q))||n;al.add(ad);return exercise(ad,rol,p,id==='guc'||days.length<=D.ek,days.length,base,best[ad])});
+  while(p.sure&&dakika(ex.map(e=>e.s),p)>p.sure){const m=Math.max(...ex.map(e=>e.s));if(m<=2)break;ex.findLast(e=>e.s===m).s--}
+  const ad=d.y.some(s=>no.has(s.split(':')[3]))&&gunAdi(ex)||d.ad;
+  if(p.goal==='form')ex.push({id:nid(),n:p.gear==='salon'?'Tempolu yürüyüş':'Açık hava yürüyüşü',s:1,r:yuru(p),kg:0});o[days[i]]={name:ad,color:RENK[d.renk],ex}});return o}
 const draft=(id,p,cm,kg,best,extra=[])=>{const k=id||recommend(p);return{title:tr(split(k).ad),why:[...extra,...why(k,p,cm,kg)],prog:build(k,p,cm,kg,best),split:k,notes:{}}};
 const BUYUK=['gogus','sirt','omuz','onbacak','arkabacak','kalca','biceps','triceps','karin','baldir'];
 function weekly(ps){const n={};for(const e of ps.flatMap(x=>x.ex)){const m=find(e.n);if(m){n[m.k]=(n[m.k]||0)+e.s;for(const y of m.y)n[y]=(n[y]||0)+e.s/2}}return Object.keys(n).length?BUYUK.map(k=>[tr(KAS[k]),n[k]||0]):[]}

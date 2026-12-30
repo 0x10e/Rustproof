@@ -17,6 +17,13 @@ class BuilderUiTest : UiBase() {
         assertFalse(Store.state.onboarded)
     }
 
+    @Test fun kisiselBilgiler() {
+        clean(); tap("Bana göre öner"); tap("45 dk"); tap("Kadın"); tap("Yaş"); rule.onNodeWithContentDescription("Kaç yaşındasın?").performTextReplacement("55"); tap("Tamam")
+        rule.onNodeWithContentDescription("Diz").performScrollTo(); desc("Diz"); shot("b1-agri")
+        Store.state.settings.profile.let { assertEquals(55, it.age); assertEquals(Sex.FEMALE, it.sex); assertEquals(45, it.minutes); assertEquals(setOf(Sore.KNEE), it.sore) }
+        tap("Programı göster"); see("Dizin için"); see("50 yaş"); shot("b3-kisisel")
+    }
+
     @Test fun turSec() {
         clean { it.copy(onboarded = true, program = Plans.threeDay()) }
         tap("Program"); tap("Program oluştur"); tap("Türünü seç"); shot("b4-turler"); tap("Üst / alt"); shot("b5-tur")

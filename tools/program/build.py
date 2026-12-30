@@ -37,6 +37,21 @@ BEDEN = {
  'kisakol': dict(salon=dict(kalca='Romanian deadlift|Hip thrust|Trap bar deadlift')),
  'agir': dict(salon=dict(dikey_cekis='Lat pulldown|Nötr tutuş lat pulldown|Destekli barfiks'), vucut=dict(yatay_itis='Eller yüksekte şınav|Diz üstünde şınav', egimli_itis='Diz üstünde şınav|Eller yüksekte şınav', dikey_cekis='Ters row|Ters row|Aktif asılma', biceps='', triceps='', dikey_itis='', yan_omuz='Duvarda kol kaydırma|Yüzüstü W kaldırma')),
 }
+# Ağrıyan yeri zorlayan, programa konmayan hareketler ve boşalan yuvaya gelenler. Karşılığı olmayan yuva atlanır.
+KACIN = dict(
+ diz='Squat|Ön squat|Hack squat|Goblet squat|Dambıl squat|Vücut ağırlığı squat|Leg press|Split squat|Bulgar split squat|Lunge|Geri lunge|Yürüyerek lunge|Yana lunge|Step up|Leg extension|Tek bacak extension|Duvarda oturuş',
+ bel='Squat|Ön squat|Kutu squat|Deadlift|Trap bar deadlift|Romanian deadlift|Dambıl Romanian deadlift|Dambıl deadlift|Barbell row|Çift dambıl row|Omuz press|Calf raise|Kablo crunch|Ters crunch|Yatarak bacak kaldırma|Asılarak diz çekme',
+ omuz='Bench press|Dar tutuş bench press|Dambıl bench press|Eğimli bench press|Eğimli dambıl press|Şınav|Ayaklar yüksekte şınav|Dar şınav|Elmas şınav|Pike şınav|Cable fly|Alt makara fly|Pec deck|Dambıl fly|Eğimli dambıl fly|Omuz press|Dambıl omuz press|Arnold press|Makinede omuz press|Yana açış|Oturarak yana açış|Kablo yana açış|Makinede yana açış|Barfiks|Ters tutuş barfiks|Nötr tutuş barfiks|Destekli barfiks|Lat pulldown|Aktif asılma|Asılarak diz çekme|Eğimli dambıl curl|Baş üstü kablo extension|Baş üstü dambıl extension|Skull crusher')
+YEDEK = {
+ 'yatay_itis': dict(salon='Nötr tutuş dambıl press', dambil='Nötr tutuş dambıl press', vucut='Eller yüksekte şınav|Diz üstünde şınav'),
+ 'egimli_itis': dict(salon='Nötr tutuş eğimli press', vucut='Diz üstünde şınav|Eller yüksekte şınav'),
+ 'yan_omuz': dict(salon='Duvarda kol kaydırma|Yüzüstü W kaldırma', dambil='Duvarda kol kaydırma|Yüzüstü W kaldırma', vucut='Duvarda kol kaydırma|Yüzüstü W kaldırma'),
+ 'dikey_cekis': dict(vucut='Ters row'),
+ 'squat': dict(salon='Leg press|Kutu squat', dambil='Goblet squat|Dambıl hip thrust', vucut='Vücut ağırlığı hip thrust'),
+ 'kalca': dict(salon='Glute bridge|Tek bacak glute bridge', dambil='Dambıl hip thrust|Glute bridge'),
+ 'bacak2': dict(salon='Tek bacak hip thrust|Glute bridge', dambil='Tek bacak glute bridge|Glute bridge', vucut='Glute bridge'),
+ 'karin': dict(salon='Ölü böcek|Yan plank', dambil='Ölü böcek|Yan plank', vucut='Ölü böcek|Yan plank'),
+}
 # Bir günün hareketleri: yuva, seçenek, rol (m ana, s ikincil, i tek eklem). En sondaki ilk elenir.
 G = lambda ad, renk, t: dict(ad=ad, renk=renk, y=t.split())
 # Aynı gün ya da ertesi gün kalça menteşesi (squat, deadlift) varsa eğilerek row yerine destekli row gelir: bel iki kez yorulmasın.
@@ -87,10 +102,12 @@ for satir in '''.3 .45 .65: Bench press
 .45 .7 1: Deadlift|Trap bar deadlift
 .3 .5 .75: Romanian deadlift
 .35 .65 1: Hip thrust
+.3 .5 .75: Kutu squat
+.15 .25 .4: Dambıl hip thrust
 .2 .3 .42: Omuz press
 .25 .4 .55: Eğimli bench press
 .28 .45 .6: Barbell row
-.13 .2 .3: Dambıl bench press|Yerde dambıl press
+.13 .2 .3: Dambıl bench press|Yerde dambıl press|Nötr tutuş dambıl press
 .11 .18 .27: Eğimli dambıl press|Nötr tutuş eğimli press
 .09 .15 .22: Dambıl omuz press|Arnold press
 .05 .08 .12: Yana açış|Oturarak yana açış|Arka omuz açış|Yüzüstü arka omuz açış
@@ -133,7 +150,7 @@ for satir in '''.3 .45 .65: Bench press
 
 # Boş bar (20 kg) bile ağır gelecekse yerine geçen hareketler.
 HAFIF = {'Bench press': 'Dambıl bench press|Makinede göğüs press', 'Eğimli bench press': 'Eğimli dambıl press|Makinede eğimli press', 'Dar tutuş bench press': 'Triceps pushdown|Baş üstü kablo extension', 'Omuz press': 'Dambıl omuz press|Makinede omuz press',
- 'Squat': 'Goblet squat|Leg press', 'Ön squat': 'Goblet squat|Leg press', 'Barbell row': 'Göğüs destekli row|Cable row|Makinede row', 'Romanian deadlift': 'Dambıl Romanian deadlift|Glute bridge', 'Deadlift': 'Dambıl deadlift|Dambıl Romanian deadlift', 'Trap bar deadlift': 'Dambıl deadlift|Dambıl Romanian deadlift', 'Hip thrust': 'Glute bridge|Tek bacak glute bridge'}
+ 'Squat': 'Goblet squat|Leg press', 'Ön squat': 'Goblet squat|Leg press', 'Barbell row': 'Göğüs destekli row|Cable row|Makinede row', 'Romanian deadlift': 'Dambıl Romanian deadlift|Glute bridge', 'Deadlift': 'Dambıl deadlift|Dambıl Romanian deadlift', 'Trap bar deadlift': 'Dambıl deadlift|Dambıl Romanian deadlift', 'Hip thrust': 'Glute bridge|Tek bacak glute bridge', 'Kutu squat': 'Glute bridge|Tek bacak glute bridge'}
 # Az günde aynı kasa az sıra geldiği için ana harekete bir set eklenir (orta düzey).
 EK_SET = 3
 YER = dict(tum=['salon', 'dambil', 'vucut'], ustalt=['salon', 'dambil', 'vucut'], icb=['salon', 'dambil'], karma=['salon', 'dambil'], bolge=['salon', 'dambil'], arnold=['salon', 'dambil'], guc=['salon'])
@@ -147,6 +164,7 @@ if __name__ == '__main__':
     tur = [dict(id=t['id'], ad=t['ad'], n=t['not_'], yer=YER[t['id']], gun={str(n): [dict(ad=d['ad'], renk=d['renk'], y=[coz(x) for x in d['y']]) for d in g] for n, g in t['gun'].items()}) for t in TUR]
     adlar = {a for v in yuva.values() for l in v.values() for a in l} | {a for v in beden.values() for d in v.values() for l in d.values() for a in l} | {x.split(':')[3] for t in tur for g in t['gun'].values() for d in g for x in d['y'] if x.count(':') > 2}
     hafif = {k: S(v) for k, v in HAFIF.items()}; adlar |= {a for l in hafif.values() for a in l} | {'Tempolu yürüyüş', 'Açık hava yürüyüşü'}; assert all(k in KAT for k in hafif)
+    kacin = {k: S(v) for k, v in KACIN.items()}; yedek = {k: {g: S(t) for g, t in v.items()} for k, v in YEDEK.items()}; adlar |= {a for l in kacin.values() for a in l} | {a for v in yedek.values() for l in v.values() for a in l}
     yok = [a for a in adlar if a not in LIB]; agsiz = [a for a in adlar if a in LIB and a not in KAT and LIB[a]['q'] != 'Vücut ağırlığı' and LIB[a]['k'] != 'kardiyo']
     assert not yok and not agsiz, (yok, agsiz)
     assert all(x.split(':')[0] in yuva for t in tur for g in t['gun'].values() for d in g for x in d['y'])
@@ -170,6 +188,6 @@ if __name__ == '__main__':
             if not x or x == '-': continue
             v = '' if a == '-' else a
             if soz.setdefault(x, v) != v: sys.exit(f'sozcuk.txt: {x} iki yerde: {soz[x]}, {v}')
-    s = json.dumps(dict(soz=soz, sinif=sinif, yazim=yazim, ek=EK_SET, yuva=yuva, beden=beden, tur=tur, sema={h: {k: dict(set=v[0], tekrar=v[1]) for k, v in x.items()} for h, x in SEMA.items()}, kat=KAT, hafif=hafif, es=es), ensure_ascii=False, separators=(',', ':'))
+    s = json.dumps(dict(soz=soz, sinif=sinif, yazim=yazim, ek=EK_SET, yuva=yuva, beden=beden, tur=tur, sema={h: {k: dict(set=v[0], tekrar=v[1]) for k, v in x.items()} for h, x in SEMA.items()}, kat=KAT, hafif=hafif, kacin=kacin, yedek=yedek, es=es), ensure_ascii=False, separators=(',', ':'))
     (KOK / 'app/src/main/assets/programlar.json').write_text(s, encoding='utf8'); (KOK / 'web/programlar.js').write_text('window.PROGRAMLAR=' + s + ';\n', encoding='utf8')
     print(len(adlar), 'hareket,', len(es), 'eş ad,', len(s), 'bayt')

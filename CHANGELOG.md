@@ -6,6 +6,12 @@ Newest first, grouped by date.
 
 - A push or a published release now refreshes the GitHub profile (`.github/workflows/profile-refresh.yml`).
 
+### 1.6
+
+**Added**
+
+- "Suggest one for me" now also asks for age, sex, time per workout and where it hurts (knee, lower back, shoulder). Age and sex set the starting weights, time shortens the workouts, and exercises that strain a painful area are replaced or removed. The program explains each of these choices.
+
 ### 1.5
 
 **Added**

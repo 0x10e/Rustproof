@@ -9,13 +9,20 @@ enum class Level(private val tr: String, private val not: String) { NEW("Yeni", 
 enum class Goal(val key: String, private val tr: String, private val not: String) { MUSCLE("kas", "Kas", "Orta ağırlık, 8-12 tekrar"), STRENGTH("guc", "Güç", "Ağır, az tekrar"), FIT("form", "Form", "Kasını korur, sonunda yürüyüş var"); val label get() = tx(tr); val note get() = tx(not) }
 enum class Gear(val key: String, private val tr: String, private val not: String) { GYM("salon", "Salon", "Halter, makine ve kablo"), DUMBBELL("dambil", "Dambıl", "Dambıl ve sehpa"), BODY("vucut", "Aletsiz", "Vücut ağırlığı. Barfiks ve row için bar gerekir"); val label get() = tx(tr); val note get() = tx(not) }
 
+enum class Sex(private val tr: String) { FEMALE("Kadın"), MALE("Erkek"), NONE("Belirtmem"); val label get() = tx(tr) }
+enum class Sore(val key: String, private val tr: String, private val not: String) { KNEE("diz", "Diz", "Squat ve lunge çıkar"), BACK("bel", "Bel", "Yerden ve öne eğilerek çekiş çıkar"), SHOULDER("omuz", "Omuz", "Baş üstü itiş çıkar"); val label get() = tx(tr); val note get() = tx(not) }
+
 /** Fotoğraftan ölçülen oranlar: uyluk ve kolun gövdeye oranı. */
 @Serializable data class Ratios(val leg: Double, val arm: Double)
 /** Program oluştururken verilen cevaplar. Boy ve kilo ayrı durur, onları Gelişim ekranı da kullanır. */
 @Serializable data class Profile(
     val level: Level = Level.NEW, val goal: Goal = Goal.MUSCLE, val gear: Gear = Gear.GYM, val days: Set<Int> = setOf(1, 3, 5),
     val spanCm: Int? = null, val legCm: Int? = null, val photo: Ratios? = null,
-)
+    val age: Int? = null, val sex: Sex = Sex.NONE, val sore: Set<Sore> = emptySet(), /** Bir antrenmana ayrılan süre, 0 ise sınır yok. */ val minutes: Int = 0,
+) {
+    val young get() = age != null && age < 18
+    val old get() = age != null && age >= 65
+}
 
 @Serializable class Scheme(val set: List<Int>, @SerialName("tekrar") val reps: Int)
 @Serializable class DayPlan(val ad: String, val renk: PlateColor, val y: List<String>)
@@ -27,7 +34,7 @@ enum class Gear(val key: String, private val tr: String, private val not: String
 /** tools/program/build.py çıktısı. Web sürümü de aynı veriyi okur. */
 @Serializable class PlanData(
     val ek: Int, val yuva: Map<String, Map<String, List<String>>>, val beden: Map<String, Map<String, Map<String, List<String>>>>,
-    val tur: List<Split>, val sema: Map<String, Map<String, Scheme>>, val kat: Map<String, List<Double>>, val hafif: Map<String, List<String>>, val es: Map<String, String>,
+    val tur: List<Split>, val sema: Map<String, Map<String, Scheme>>, val kat: Map<String, List<Double>>, val hafif: Map<String, List<String>>, val kacin: Map<String, List<String>>, val yedek: Map<String, Map<String, List<String>>>, val es: Map<String, String>,
     val soz: Map<String, String>, val sinif: Map<String, String>, val yazim: Map<String, String>,
 )
 
@@ -82,7 +89,7 @@ object Builder {
     }
 
     fun recommend(p: Profile): String {
-        val n = p.days.size; val strong = p.goal == Goal.STRENGTH && p.gear == Gear.GYM
+        val n = p.days.size; val strong = p.goal == Goal.STRENGTH && p.gear == Gear.GYM && p.sore.isEmpty() && !p.young && !p.old
         val id = when {
             n <= 2 -> "tum"
             n == 3 -> if (inRow(p.days) >= 3 && p.gear != Gear.BODY) "icb" else if (strong) "guc" else "tum"
@@ -107,13 +114,25 @@ object Builder {
         fun changed(k: String) = k in t && picks(id, p, t) != picks(id, p, t - k)
         if (p.gear == Gear.GYM) {
             if (changed("uzunbacak")) add(tx("Bacakların uzun: squat yerine gövden dik kalan hareketler öne alındı."))
-            if ("kisabacak" in t) add(tx("Bacakların kısa: squat sana rahat gelir."))
-            if (id == "guc" && "uzunkol" in t) add(tx("Kolların uzun: deadlift sana rahat gelir.")) else if (changed("uzunkol")) add(tx("Kolların uzun: itişte dambıl öne alındı."))
+            if ("kisabacak" in t && Sore.KNEE !in p.sore && Sore.BACK !in p.sore) add(tx("Bacakların kısa: squat sana rahat gelir."))
+            if (id == "guc" && "uzunkol" in t && Sore.BACK !in p.sore) add(tx("Kolların uzun: deadlift sana rahat gelir.")) else if (changed("uzunkol")) add(tx("Kolların uzun: itişte dambıl öne alındı."))
             if (changed("kisakol")) add(tx("Kolların kısa: yerden deadlift yerine Romanian deadlift seçildi."))
         }
         if (changed("agir")) add(tx("Barfiks ve şınavın kolay halleri seçildi."))
+        for (s in Sore.entries) if (s in p.sore && picks(id, p, t) != picks(id, p.copy(sore = p.sore - s), t)) add(when (s) {
+            Sore.KNEE -> tx("Dizin için dizi çok büken squat ve lunge gibi hareketler çıkarıldı.")
+            Sore.BACK -> tx("Belin için beli yoran çekiş ve squatlar çıkarıldı.")
+            Sore.SHOULDER -> tx("Omzun için baş üstü itişler ve omzu zorlayan hareketler çıkarıldı.")
+        })
+        if (p.sore.isNotEmpty()) add(tx("Hareket ağrı yaparsa bırak. Ağrın sürüyorsa doktora görün."))
+        if (p.young) add(tx("18 yaşından küçüksün: ağırlıklar hafif tutuldu. En ağır tek tekrarı deneme, yanında bir antrenör ya da yetişkin olsun."))
+        else if (p.old) add(tx("65 yaş ve üstü için hafif başlangıç ve daha kolay hareketler seçildi. Başlamadan önce doktoruna danış."))
+        else if (p.age != null && p.age >= 50) add(tx("50 yaş ve üstü için ağırlıklar daha hafif başlar. Isınmaya 10 dakika ayır."))
+        if (p.sex == Sex.FEMALE) add(tx("Başlangıç ağırlıkları kadınlara göre ayarlandı."))
+        if (p.minutes > 0 && build(id, p, cm, kg).values.map { w -> w.exercises.map { it.name to it.sets } } != build(id, p.copy(minutes = 0), cm, kg).values.map { w -> w.exercises.map { it.name to it.sets } }) add(tx("Antrenmanlar yaklaşık {0} dakikaya sığsın diye kısaltıldı.", p.minutes))
         if (p.level == Level.NEW && n >= 5) add(tx("Yeni başlıyorsan 3 gün tüm vücut daha iyi toparlatır. Gün azaltmanı öneririm."))
-        if (cm != null && kg != null) { val b = Bmi(kg, cm).value
+        // Yetişkin sınırları çocuk ve gençlere uymaz.
+        if (cm != null && kg != null && !p.young) { val b = Bmi(kg, cm).value
             if (b >= 27 && p.level == Level.NEW && p.goal != Goal.FIT) add(tx("Vücut kitle indeksin {0}. Yağ yakmak istiyorsan hedefi Form yap.", num(b)))
             if (b < 18.5 && p.goal == Goal.FIT) add(tx("Vücut kitle indeksin {0}. Hedefi Kas yapmak daha uygun.", num(b))) }
     }
@@ -136,31 +155,51 @@ object Builder {
             for (slot in d.y) {
                 val x = slot.split(':')
                 if (used.size == 6 + lv - (if (lv == 0 && n > 4) 1 else 0)) break
-                val list = if (x.size > 3) listOf(x[3]) else options(x[0], p.gear, p.level, t)
+                val list = if (x.size > 3 && x[3] !in avoid(p)) listOf(x[3]) else options(x[0], p, t)
                 val at = x[1].toInt()
                 list.indices.map { list[(at + it) % list.size] }.firstOrNull { it !in used }?.let { used[it] = x[2] }
             }
+            while (p.minutes > 0 && used.size > 3 && time(used.values.map { sets(it, p, id == "guc" || n <= data.ek, n) }, p) > p.minutes) used.remove(used.keys.last())
             d to used.entries.sortedBy { "msi".indexOf(it.value) }.associate { it.key to it.value }
         }
     }
 
+    private fun avoid(p: Profile): Set<String> = p.sore.flatMap { data.kacin.getValue(it.key) }.toSet()
+    private fun sets(role: String, p: Profile, extra: Boolean, days: Int) = if (p.level == Level.NEW && days > 4) 2 else data.sema.getValue(p.goal.key).getValue(role).set[p.level.ordinal] + if (role == "m" && p.level == Level.MID && extra) 1 else 0
+    private fun walk(p: Profile) = if (p.minutes == 30) 10 else 15
+    /** Antrenmanın yaklaşık dakikası: ısınma 5, set başına dinlenmeyle 2,25, alet değiştirme 1. */
+    private fun time(sets: List<Int>, p: Profile) = 5 + sets.sumOf { it * 2.25 + 1 } + if (p.goal == Goal.FIT) walk(p) else 0
+    /** Rekoru olmayan harekette başlangıç ağırlığının yaş ve cinsiyete göre payı. Destekli harekette zayıf olana daha çok yardım gerekir. */
+    private fun rate(n: String, p: Profile): Double? {
+        val r = data.kat[n]?.get(p.level.ordinal) ?: return null
+        val f = (if (p.sex != Sex.FEMALE) 1.0 else if (Library.find(n)?.k in setOf("onbacak", "arkabacak", "kalca", "baldir")) .8 else .65) * (if (p.old) .7 else if (p.young) .8 else if (p.age != null && p.age >= 50) .85 else 1.0)
+        return if (Library.assisted(n)) (r / f).coerceAtMost(.8) else r * f
+    }
+
     fun build(id: String, p: Profile, cm: Int?, kg: Double?, best: Map<String, Best> = emptyMap()): Map<Int, Workout> {
-        val days = p.days.sorted(); val lv = p.level.ordinal
+        val days = p.days.sorted(); val no = avoid(p)
         // Kuvveti fazla yağ üretmez: ağırlık hesabı normal kilonun üst sınırını aşmaz.
         val base = (kg ?: 60.0).coerceAtMost(if (cm != null) 25.0 * cm / 100 * cm / 100 else 85.0)
         return days.zip(picks(id, p, traits(cm, kg, p))).associate { (w, pick) ->
             val (d, used) = pick; val taken = used.keys.toHashSet()
             val ex = used.map { (n, role) ->
                 // Boş bar bile ağır gelecekse aynı işi yapan daha hafif hareket gelir.
-                val low = (best[n]?.kg ?: 0.0) <= 0 && data.kat[n].let { it != null && it[lv] * base < 16 }
-                val name = (if (low) data.hafif[n]?.firstOrNull { it !in taken } else null) ?: n; taken += name
+                val low = (best[n]?.kg ?: 0.0) <= 0 && rate(n, p).let { it != null && it * base < 16 }
+                val name = (if (low) data.hafif[n]?.firstOrNull { it !in taken && it !in no } else null) ?: n; taken += name
                 exercise(name, role, p, id == "guc" || days.size <= data.ek, days.size, base, best[name])
-            }
-            w to Workout(d.ad, d.renk, if (p.goal == Goal.FIT) ex + Exercise(if (p.gear == Gear.GYM) "Tempolu yürüyüş" else "Açık hava yürüyüşü", 1, 15, 0.0) else ex)
+            }.toMutableList()
+            while (p.minutes > 0 && time(ex.map { it.sets }, p) > p.minutes) { val i = ex.indices.reversed().maxBy { ex[it].sets }; if (ex[i].sets <= 2) break; ex[i] = ex[i].copy(sets = ex[i].sets - 1) }
+            // Güne adını veren hareket ağrı yüzünden çıktıysa gün yeniden adlandırılır.
+            val name = if (d.y.any { s -> s.split(':').getOrNull(3) in no }) PlanText.name(ex) ?: d.ad else d.ad
+            w to Workout(name, d.renk, if (p.goal == Goal.FIT) ex + Exercise(if (p.gear == Gear.GYM) "Tempolu yürüyüş" else "Açık hava yürüyüşü", 1, walk(p), 0.0) else ex)
         }
     }
 
-    private fun options(slot: String, gear: Gear, lv: Level, traits: Set<String>): List<String> {
+    private fun options(slot: String, p: Profile, traits: Set<String>): List<String> {
+        val l = usual(slot, p.gear, if (p.old) Level.NEW else p.level, traits); if (p.sore.isEmpty()) return l
+        val no = avoid(p); return (l + data.yedek[slot]?.get(p.gear.key).orEmpty()).filter { it !in no }
+    }
+    private fun usual(slot: String, gear: Gear, lv: Level, traits: Set<String>): List<String> {
         for (t in listOf("agir", "uzunbacak", "uzunkol", "kisakol")) if (t in traits && !(lv == Level.NEW && slot == "kalca")) // yeni başlayana deadlift öne alınmaz
              data.beden[t]?.get(gear.key)?.get(slot)?.let { return it }
         val y = data.yuva.getValue(slot)
@@ -169,17 +208,16 @@ object Builder {
 
     private fun exercise(n: String, role: String, p: Profile, extra: Boolean, days: Int, kg: Double, best: Best?): Exercise {
         val sc = data.sema.getValue(p.goal.key).getValue(role); val lv = p.level.ordinal; val m = Library.find(n)
-        val sets = if (p.level == Level.NEW && days > 4) 2 else sc.set[lv] + if (role == "m" && p.level == Level.MID && extra) 1 else 0
         val reps = when {
             m?.u == "sn" -> listOf(20, 30, 45)[lv]
             "barfiks" in n.lowercase() && m?.q == "Vücut ağırlığı" -> listOf(5, 6, 8)[lv]
             m?.q == "Vücut ağırlığı" -> listOf(8, 12, 15)[lv]
-            else -> sc.reps
+            else -> if (p.young || p.old) maxOf(sc.reps, 8) else sc.reps
         }
         // Rekor varsa ondan hesaplanan ağırlık, yoksa vücut ağırlığına göre bilerek hafif bir başlangıç.
-        val rate = data.kat[n]
-        val raw = when { rate == null -> 0.0; best != null && best.kg > 0 -> if (Library.assisted(n)) best.kg else minOf(best.kg * (1 + minOf(best.reps, 12) / 30.0) / (1 + (reps + 2) / 30.0), best.kg * 1.1); else -> rate[lv] * kg }
-        return Exercise(n, sets, reps, if (rate == null) 0.0 else round(raw, m?.q, m?.k))
+        val rate = rate(n, p)
+        val raw = when { rate == null -> 0.0; best != null && best.kg > 0 -> if (Library.assisted(n)) best.kg else minOf(best.kg * (1 + minOf(best.reps, 12) / 30.0) / (1 + (reps + 2) / 30.0), best.kg * 1.1); else -> rate * kg }
+        return Exercise(n, sets(role, p, extra, days), reps, if (rate == null) 0.0 else round(raw, m?.q, m?.k))
     }
 
     /** Spor salonunda gerçekten takılabilen ağırlığa indirir. */

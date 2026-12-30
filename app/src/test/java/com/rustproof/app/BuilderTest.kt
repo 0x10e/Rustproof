@@ -48,6 +48,22 @@ class BuilderTest {
         assertTrue(Builder.build("guc", Profile(Level.MID, Goal.STRENGTH), 180, 80.0, mapOf("Squat" to Best(60.0, 30, 60.0, "2026-01-01"))).values.flatMap { it.exercises }.first { it.name == "Squat" }.kg <= 66.0)
     }
 
+    @Test fun kisiyeGoreProgram() {
+        val yer = Sore.entries; val agri = listOf(emptySet(), setOf(yer[0]), setOf(yer[1]), setOf(yer[2]), yer.toSet())
+        for (s in Builder.data.tur) for ((c, _) in s.gun) for (g in Gear.entries) if (g.key in s.yer) for (l in Level.entries) for (h in Goal.entries) for (a in agri) for ((yas, dk) in listOf(16 to 30, 40 to 45, 55 to 60, 70 to 30)) {
+            val p = Profile(l, h, g, Builder.spread(c).toSet(), age = yas, sex = Sex.FEMALE, sore = a, minutes = dk); val no = a.flatMap { Builder.data.kacin.getValue(it.key) }
+            for (d in Builder.build(s.id, p, 165, 60.0).values) {
+                val e = d.exercises; val t = 5 + e.sumOf { if (Library.find(it.name)!!.k == "kardiyo") it.reps.toDouble() else it.sets * 2.25 + 1 }; val ad = "${s.id} $c $g $l $h $a $yas ${e.map { it.name to it.sets }}"
+                assertTrue(ad, e.size in 3..9 && e.none { it.name in no } && e.map { it.name }.toSet().size == e.size); assertTrue("$t dk $ad", t <= dk + 2); assertTrue(ad, d.name.length <= 24)
+                for (x in e) { val m = Library.find(x.name)!!; assertEquals(ad, m.q == "Vücut ağırlığı" || m.k == "kardiyo", x.kg == 0.0); if (g == Gear.BODY) assertTrue(ad, m.q == "Vücut ağırlığı" || m.k == "kardiyo"); if (g == Gear.DUMBBELL) assertTrue(ad, m.q == "Dambıl" || m.q == "Vücut ağırlığı" || m.k == "kardiyo")
+                    if (yas != 40 && yas != 55 && x.kg > 0) assertTrue(ad, x.reps >= 8) }
+            }
+        }
+        fun kg(p: Profile, n: String) = Builder.build("tum", p, 180, 80.0).values.flatMap { it.exercises }.first { it.name == n }.kg
+        val o = Profile(Level.MID); assertTrue(kg(o.copy(sex = Sex.FEMALE), "Bench press") < kg(o, "Bench press")); assertTrue(kg(o.copy(age = 55), "Bench press") < kg(o, "Bench press")); assertEquals(kg(o, "Bench press"), kg(o.copy(age = 30, sex = Sex.MALE), "Bench press"), 0.0)
+        val g = Profile(Level.MID, Goal.STRENGTH); assertEquals("guc", Builder.recommend(g)); for (q in listOf(g.copy(age = 16), g.copy(age = 70), g.copy(sore = setOf(Sore.BACK)))) assertEquals("tum", Builder.recommend(q))
+        assertTrue(Builder.why("tum", o.copy(age = 16), 160, 80.0).none { "kitle" in it }); assertTrue(Builder.why("tum", o.copy(sore = setOf(Sore.KNEE), minutes = 30), 180, 80.0).let { w -> w.any { "Dizin" in it } && w.any { "30 dakika" in it } })
+    }
     @Test fun gunSirasiVeZorluk() {
         fun guc(vararg d: Int) = Builder.build("guc", Profile(Level.MID, Goal.STRENGTH, Gear.GYM, d.toSet()), 180, 80.0).mapValues { it.value.name.substringBefore(' ') }
         assertEquals(mapOf(1 to "Squat", 3 to "Deadlift", 5 to "Bench"), guc(1, 3, 5)); assertEquals(mapOf(1 to "Bench", 2 to "Deadlift", 4 to "Squat"), guc(1, 2, 4)); assertEquals(mapOf(1 to "Squat", 4 to "Bench", 5 to "Deadlift"), guc(1, 4, 5))

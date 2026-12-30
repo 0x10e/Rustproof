@@ -29,7 +29,7 @@ private fun show(d: Draft) { Nav.draft = d; Nav.open(Page.Preview) }
 
 @Composable
 fun StartRows() {
-    ListRow(tx("Bana göre öner"), tx("Gününe, hedefine ve vücut ölçüne göre"), trail = { Chev() }) { Nav.open(Page.Setup(null)) }; Line()
+    ListRow(tx("Bana göre öner"), tx("Yaşına, boyuna, kilona ve hedefine göre"), trail = { Chev() }) { Nav.open(Page.Setup(null)) }; Line()
     ListRow(tx("Türünü seç"), tx("Tüm vücut, üst alt, itiş çekiş bacak ve diğerleri"), trail = { Chev() }) { Nav.open(Page.Types) }; Line()
     ListRow(tx("Kendim kurarım"), tx("Günlerini ve hareketlerini tek tek seç"), trail = { Chev() }) { Nav.open(Page.Own) }; Line()
     ListRow(tx("Elimde program var"), tx("Yaz, yapıştır ya da fotoğrafını yükle"), trail = { Chev() }) { Nav.open(Page.Paste) }; Line()
@@ -63,6 +63,8 @@ fun SetupScreen(split: String?) {
             Text(tx("Hangi günler?"), Modifier.padding(top = 8.dp, bottom = 8.dp), style = Type.head)
             DayPick(p.days) { d -> if (d !in p.days && p.days.size == 6) Nav.say(tx("En az bir gün dinlen.")) else profile { it.copy(days = if (d in it.days) it.days - d else it.days + d) } }
             Hint(if (s != null && p.days.size !in s.gun) tx("Bu tür için {0} gün seç.", s.counts.joinToString(tx(" ya da "))) else if (p.days.isEmpty()) tx("En az bir gün seç.") else tx("Haftada {0} gün", p.days.size))
+            Section(tx("Antrenmana ne kadar vaktin var?"))
+            Segments(listOf(30 to tx("30 dk"), 45 to tx("45 dk"), 60 to tx("60 dk"), 0 to tx("Fark etmez")), p.minutes) { v -> profile { it.copy(minutes = v) } }
             Section(tx("Deneyimin"))
             Segments(Level.entries.map { it to it.label }, p.level) { v -> profile { it.copy(level = v) } }; Hint(p.level.note)
             Section(tx("Hedefin"))
@@ -71,16 +73,21 @@ fun SetupScreen(split: String?) {
             Segments(Gear.entries.filter { s == null || it.key in s.yer }.map { it to it.label }, p.gear) { v -> profile { it.copy(gear = v) } }; Hint(p.gear.note)
             Section(tx("Vücudun"))
             Hint(tx("Zorunlu değil. Başlangıç ağırlığını ve sana rahat gelecek hareketleri seçmeye yarar."))
+            Segments(Sex.entries.map { it to it.label }, p.sex, Modifier.padding(top = 16.dp, bottom = 8.dp)) { v -> profile { it.copy(sex = v) } }
+            ListRow(tx("Yaş"), value = p.age?.toString(), trail = { Chev() }) { sheet = "age" }; Line()
             ListRow(tx("Boy"), value = cm?.let { "$it cm" }, trail = { Chev() }) { sheet = "cm" }; Line()
             ListRow(tx("Kilo"), value = kg?.let { "${num(it)} kg" }, trail = { Chev() }) { sheet = "kg" }; Line()
             ListRow(tx("Kulaç"), tx("Kollar yana açık, parmak ucundan parmak ucuna"), p.spanCm?.let { "$it cm" }, trail = { Chev() }) { sheet = "span" }; Line()
             ListRow(if (Lang.en) "Inseam" else "İç bacak", tx("Kasıktan yere"), p.legCm?.let { "$it cm" }, trail = { Chev() }) { sheet = "leg" }; Line()
             BodyPhoto(p)
+            Section(tx("Ağrıyan yerin var mı?"))
+            for (s in Sore.entries) { ListRow(s.label, s.note, trail = { Toggle(s in p.sore, s.label) { on -> profile { it.copy(sore = if (on) it.sore + s else it.sore - s) } } }); Line() }
         }
         Btn(tx("Programı göster"), { show(Builder.draft(split, p, Store.state)) }, Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp, bottom = 16.dp), enabled = ok)
     }
     fun near() = if (cm != null) cm.toDouble() else null
     when (sheet) {
+        "age" -> NumberSheet(tx("Kaç yaşındasın?"), p.age?.toDouble(), tx("yaş"), false, 100.0, 10.0, onClose = { sheet = null }) { v -> profile { it.copy(age = v.toInt()) } }
         "cm" -> NumberSheet(tx("Boyun kaç santim?"), near(), "cm", false, 230.0, 120.0, onClose = { sheet = null }) { v -> Store.update { it.copy(settings = it.settings.copy(heightCm = v.toInt())) } }
         "kg" -> NumberSheet(tx("Bugün kaç kilosun?"), kg, "kg", true, 300.0, 30.0, onClose = { sheet = null }) { v -> Store.update { it.copy(weights = it.weights + (Store.today to v)) } }
         "span" -> NumberSheet(tx("Kulacın kaç santim?"), p.spanCm?.toDouble() ?: near(), "cm", false, 250.0, 110.0, onClose = { sheet = null }) { v -> profile { it.copy(spanCm = v.toInt()) } }

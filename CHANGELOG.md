@@ -4,6 +4,8 @@ Newest first, grouped by date.
 
 ## 2026-12-30
 
+- A push or a published release now refreshes the GitHub profile (`.github/workflows/profile-refresh.yml`).
+
 ### 1.5
 
 **Added**

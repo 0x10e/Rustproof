@@ -87,7 +87,7 @@ class EnglishScreensTest : UiBase() {
     }
     @Test fun ekranlar() {
         assertTrue(Lang.en); bak("en0-ilk"); sample(ThemeMode.LIGHT); bak("en1-bugun")
-        tap("Program"); bak("en2-program"); tap("Exercises"); bak("en3-hareketler"); tap("Progress"); bak("en4-gelisim"); tap("History"); bak("en5-gecmis")
+        tap("Program"); bak("en2-program"); tap("Exercises"); bak("en3-hareketler"); tap("Progress"); bak("en4-gelisim"); tap("Gains"); bak("en4-guc"); tap("1 month"); bak("en4-guc-ay"); tap("History"); bak("en5-gecmis")
         desc("Settings"); bak("en6-ayar"); rule.runOnUiThread { Nav.open(Page.Reminders) }; settle(); bak("en7-hatirlatma")
         rule.runOnUiThread { Nav.stack.clear(); Nav.open(Page.Info(Library.indexOf("Bench press"))) }; settle(); bak("en8-inceleme")
         rule.runOnUiThread { Nav.stack.clear(); Nav.open(Page.Types) }; settle(); bak("en9-turler")

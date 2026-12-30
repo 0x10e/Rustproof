@@ -34,6 +34,7 @@ Android için ücretsiz, reklamsız, hesapsız antrenman takibi.
 
 - **Program kurar.** Gününe, hedefine, ekipmanına ve vücut ölçülerine göre önerir. Hazır türlerden seçebilir ya da kendin kurabilirsin.
 - **Yazdığın programı okur.** Yapıştır ya da fotoğrafını çek. Fotoğraf telefonda okunur, bir yere gönderilmez.
+- **Güç ve kas farkını gösterir.** Haftada ve ayda kaç kilo fark attığını toplamda, hareket hareket ve kas kas görürsün.
 - **Hatırlatır.** Antrenman, kreatin, protein, tartı ve kendi eklediklerin.
 - **Türkçe ve İngilizce.** Ekranlar, hareket adları ve anlatımlar iki dilde. Telefonun diline uyar, ayarlardan değişir.
 - **Beyaz ve siyah tema**, gerçek salon sesleri, titreşim, rekorlar, vücut kitle indeksi, yedek alma.
@@ -116,7 +117,7 @@ Kod [MIT](LICENSE). İçindeki başka eserler kendi lisanslarıyla gelir, tam li
 
 Rustproof is a free workout tracker for Android 12+, with no ads and no account. It speaks English and Turkish: it follows your phone, and you can switch in the settings.
 
-Every set fills a slice of a weight plate. Finish the workout and the plate is yours; skip it and the plate rusts. It has 679 animated exercises you can rotate, slow down and scrub, each with step by step instructions. It builds programs from your schedule, goal, equipment and body measurements, reads a program you paste or photograph (on the device), and sends reminders for training, creatine, protein and weigh-ins.
+Every set fills a slice of a weight plate. Finish the workout and the plate is yours; skip it and the plate rusts. It has 679 animated exercises you can rotate, slow down and scrub, each with step by step instructions. It builds programs from your schedule, goal, equipment and body measurements, reads a program you paste or photograph (on the device), shows how many kilos you gained per week and month for each exercise and muscle, and sends reminders for training, creatine, protein and weigh-ins.
 
 Your data stays on the phone. The only network request is a version check against GitHub, at most once a day, which you can turn off.
 

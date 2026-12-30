@@ -149,6 +149,38 @@ class LogicTest {
         val s = base.copy(custom = listOf(Reminder("Su", "00:30", setOf(2), id = "x")))
         assertEquals(ms("2026-12-22T00:30:00"), Reminders.nextTimes(s, mon, ms("2026-12-22T00:10:00"))[Kind.CUSTOM])
     }
+    private fun lifts(vararg l: Pair<String, Map<Int, Lift>>) = base.copy(lifts = l.associate { (n, m) -> n to m.mapKeys { plus(mon, it.key) } })
+    @Test fun `hafta ve ay farki onceki donemin en iyi setine gore`() {
+        val s = lifts("Bench press" to mapOf(-40 to Lift(50.0, 8), -10 to Lift(57.5, 8), -8 to Lift(60.0, 8), -3 to Lift(62.5, 8), 0 to Lift(65.0, 6)))
+        val h = s.gains(mon, 7).moves.single(); assertEquals(60.0, h.from.kg, 0.0); assertEquals(5.0, h.kg, 0.0); assertTrue(h.up)
+        assertEquals((65 * 1.2 / (60 * (1 + 8 / 30.0)) - 1) * 100, h.percent!!, 1e-6)
+        assertEquals(15.0, s.gains(mon, 30).kg, 0.0)
+    }
+    @Test fun `onceki donemde yapilmayan hareket son gununle, yenisi ilk gunuyle karsilasir`() {
+        val s = lifts("Squat" to mapOf(-50 to Lift(90.0, 5), -20 to Lift(80.0, 5), 0 to Lift(85.0, 5)), "Bench press" to mapOf(-2 to Lift(40.0, 8), 0 to Lift(42.5, 8)), "Leg press" to mapOf(0 to Lift(100.0, 8)), "Deadlift" to mapOf(-9 to Lift(100.0, 5)))
+        val g = s.gains(mon, 7); assertEquals(mapOf("Squat" to 5.0, "Bench press" to 2.5), g.moves.associate { it.name to it.kg })
+        assertTrue(lifts("Squat" to mapOf(0 to Lift(85.0, 5), 2 to Lift(95.0, 5))).gains(mon, 7).moves.isEmpty())
+        assertTrue(AppState().gains(mon, 7).moves.isEmpty())
+    }
+    @Test fun `destekli, agirliksiz ve sureli hareketin farki`() {
+        val g = lifts("Destekli barfiks" to mapOf(-7 to Lift(30.0, 8), 0 to Lift(25.0, 8)), "Dips" to mapOf(-7 to Lift(0.0, 10), 0 to Lift(0.0, 8)), "Plank" to mapOf(-7 to Lift(0.0, 40), 0 to Lift(0.0, 60))).gains(mon, 7).moves.associateBy { it.name }
+        assertEquals(5.0, g.getValue("Destekli barfiks").kg, 0.0); assertTrue(g.getValue("Destekli barfiks").up); assertEquals((45.0 / 40 - 1) * 100, g.getValue("Destekli barfiks").percent!!, 1e-6)
+        assertEquals(-2, g.getValue("Dips").reps); assertTrue(g.getValue("Dips").down); assertTrue(g.getValue("Dips").percent!! < 0)
+        assertEquals(20, g.getValue("Plank").reps); assertNull(g.getValue("Plank").percent)
+    }
+    @Test fun `kasin setleri sayilir, eski kayitta gunluklerden bulunur`() {
+        val s = base.all(mon).finish(mon); assertEquals(3, s.lifts["Bench press"]!![mon]!!.sets)
+        assertEquals(5, s.gains(mon, 7).muscles.first { it.muscle == "gogus" }.sets)
+        val old = s.copy(lifts = s.lifts.mapValues { (_, d) -> d.mapValues { it.value.copy(sets = 0) } })
+        assertEquals(5, old.gains(mon, 7).muscles.first { it.muscle == "gogus" }.sets)
+        val lost = old.copy(sessions = emptyMap()); assertTrue(lost.gains(mon, 7).muscles.isEmpty())
+        val next = lost.copy(lifts = lost.lifts.mapValues { (_, d) -> d + (plus(mon, 7) to Lift(62.5, 8, 4)) }).gains(plus(mon, 7), 7).muscles.single()
+        assertEquals(8, next.sets); assertNull(next.before); assertTrue(next.percent!! > 0)
+    }
+    @Test fun `vucut kilosunun farki`() {
+        val s = base.copy(weights = mapOf(plus(mon, -20) to 78.0, plus(mon, -8) to 79.0, mon to 80.5))
+        assertEquals(1.5, s.gains(mon, 7).body!!, 1e-9); assertEquals(2.5, s.gains(mon, 30).body!!, 1e-9); assertNull(s.gains(plus(mon, 20), 7).body)
+    }
     @Test fun `plaka hesabi`() {
         assertEquals(listOf(20.0), platesPerSide(60.0)); assertEquals(listOf(25.0, 5.0, 2.5), platesPerSide(85.0))
         assertEquals(emptyList<Double>(), platesPerSide(20.0)); assertNull(platesPerSide(61.0)); assertNull(platesPerSide(10.0))

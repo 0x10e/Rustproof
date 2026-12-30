@@ -10,13 +10,14 @@ class ScreensLightTest : UiBase() {
         tap("Program"); shot("s1-program"); tap("Gelişim"); shot("s2-kilo")
         tap("Kilo ekle"); shot("s3-kilo-ekle"); rule.onNodeWithContentDescription("Bugün kaç kilosun?").performTextReplacement("77,4"); tap("Tamam")
         assertEquals(77.4, Store.state.weights[Store.today]!!, 0.0)
-        tap("Kaldırdığım"); shot("s4-kaldir"); tap("Geçmiş"); shot("s5-gecmis")
+        tap("Kaldırdığım"); shot("s4-kaldir"); tap("Güç ve kas"); shot("s4-guc"); tap("1 ay"); shot("s4-guc-ay")
+        tap("Leg press"); see("Rekorların"); tap("Geçmiş"); shot("s5-gecmis")
     }
 }
 class ScreensDarkTest : UiBase() {
     @Test fun hepsi() {
         sample(ThemeMode.DARK); shot("d1-bugun"); tap("Devam et"); tap("Seti tamamla"); shot("d2-antrenman"); desc("Antrenmandan çık")
-        tap("Gelişim"); tap("Kaldırdığım"); shot("d3-kaldir"); tap("Geçmiş"); shot("d4-gecmis")
+        tap("Gelişim"); tap("Kaldırdığım"); shot("d3-kaldir"); tap("Güç ve kas"); shot("d3-guc"); tap("Geçmiş"); shot("d4-gecmis")
         desc("Ayarlar"); shot("d5-ayarlar"); tap("Hatırlatma ayarları"); shot("d6-hatirlatma")
         tap("Hatırlatma ekle"); rule.onNodeWithContentDescription("Ne hatırlatayım? Örneğin su iç").performTextInput("Su iç"); settle(); shot("d7-ekle"); tap("Kaydet")
         assertEquals("Su iç", Store.state.custom.single().title); see("Su iç");
@@ -38,6 +39,6 @@ class SmallPhoneTest : UiBase() {
     @Test fun kucukEkranBuyukYazi() {
         org.robolectric.RuntimeEnvironment.setFontScale(1.3f)
         sample(ThemeMode.LIGHT); shot("k1-bugun"); tap("Devam et"); tap("Seti tamamla"); shot("k2-antrenman"); desc("Antrenmandan çık")
-        tap("Gelişim"); shot("k3-kilo"); desc("Ayarlar"); tap("Hatırlatma ayarları"); shot("k4-hatirlatma")
+        tap("Gelişim"); shot("k3-kilo"); tap("Güç ve kas"); shot("k3-guc"); desc("Ayarlar"); tap("Hatırlatma ayarları"); shot("k4-hatirlatma")
     }
 }

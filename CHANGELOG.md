@@ -4,6 +4,16 @@ Newest first, grouped by date.
 
 ## 2026-12-30
 
+### 1.5
+
+**Added**
+
+- Strength and muscle tracking. The new "Gains" tab in Progress shows how many kilos you gained or lost in the last week or month: in total, for each exercise and for each muscle, with a bar for each of the last six weeks or months. It also shows the sets per muscle and the change in body weight. Older workouts are included.
+
+**Fixed**
+
+- On small screens with large text, a one-word tab name shrinks to fit instead of breaking in the middle.
+
 ### 1.4
 
 **Added**

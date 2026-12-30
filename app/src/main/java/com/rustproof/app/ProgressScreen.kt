@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -36,14 +37,22 @@ private class Pt(val day: String, val v: Double, val note: String)
 
 @Composable
 fun ProgressScreen() {
-    var body by remember { mutableStateOf(true) }
+    var tab by remember { mutableIntStateOf(0) }
     var range by remember { mutableIntStateOf(90) }
-    LaunchedEffect(Nav.askWeight) { if (Nav.askWeight) body = true }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
+    var days by remember { mutableIntStateOf(7) }
+    var pick by remember { mutableStateOf<String?>(null) }
+    val scroll = rememberScrollState()
+    LaunchedEffect(Nav.askWeight) { if (Nav.askWeight) tab = 0 }
+    LaunchedEffect(tab) { scroll.scrollTo(0) }
+    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
         Header(tx("Gelişim")) { Nav.open(Page.Settings) }
-        Segments(listOf(true to tx("Vücut kilom"), false to tx("Kaldırdığım")), body) { body = it }
+        Segments(listOf(0 to tx("Vücut kilom"), 1 to tx("Kaldırdığım"), 2 to tx("Güç ve kas")), tab) { tab = it }
         Spacer(Modifier.height(24.dp))
-        if (body) BodyWeight(range) { range = it } else Lifts(range) { range = it }
+        when (tab) {
+            0 -> BodyWeight(range) { range = it }
+            1 -> Lifts(range, pick, { pick = it }) { range = it }
+            else -> Strength(days, { days = it }) { pick = it; tab = 1 }
+        }
     }
 }
 
@@ -114,9 +123,8 @@ private fun BmiBlock(kg: Double?, cm: Int?, onHeight: () -> Unit) {
 }
 
 @Composable
-private fun ColumnScope.Lifts(range: Int, onRange: (Int) -> Unit) {
+private fun ColumnScope.Lifts(range: Int, pick: String?, onPick: (String) -> Unit, onRange: (Int) -> Unit) {
     val st = Store.state; val today = Store.today
-    var pick by remember { mutableStateOf<String?>(null) }
     var sheet by remember { mutableStateOf(false) }
     val names = st.lifts.filterValues { it.isNotEmpty() }.keys.sortedBy(::moveName)
     if (names.isEmpty()) {
@@ -139,12 +147,81 @@ private fun ColumnScope.Lifts(range: Int, onRange: (Int) -> Unit) {
     Ranges(range, onRange)
     Section(tx("Rekorların"))
     for ((name, r) in st.best.entries.sortedByDescending { it.value.kg }) {
-        ListRow(moveName(name), if (r.kg != r.first) "${signed(r.kg - r.first)} kg, ${shortDate(r.at)}" else shortDate(r.at), load(r.kg, r.reps, name)) { pick = name }
+        ListRow(moveName(name), if (r.kg != r.first) "${signed(r.kg - r.first)} kg, ${shortDate(r.at)}" else shortDate(r.at), load(r.kg, r.reps, name)) { onPick(name) }
         Line()
     }
     if (sheet) Sheet({ sheet = false }) {
         Text(tx("Hareket seç"), style = Type.head)
-        LazyColumn(Modifier.heightIn(max = 460.dp)) { items(names) { x -> ListRow(moveName(x), trail = { if (x == n) Icon(Icons.check, tx("Seçili"), Modifier.size(20.dp)) }, modifier = Modifier.heightIn(min = 52.dp)) { pick = x; sheet = false } } }
+        LazyColumn(Modifier.heightIn(max = 460.dp)) { items(names) { x -> ListRow(moveName(x), trail = { if (x == n) Icon(Icons.check, tx("Seçili"), Modifier.size(20.dp)) }, modifier = Modifier.heightIn(min = 52.dp)) { onPick(x); sheet = false } } }
+    }
+}
+
+/** Güç ve kas: son hafta ya da ayın bir öncekine göre farkı. */
+@Composable
+private fun ColumnScope.Strength(days: Int, onDays: (Int) -> Unit, onMove: (String) -> Unit) {
+    val st = Store.state; val today = Store.today; val p = pal
+    val all = remember(st.lifts, st.weights, st.program, today, days) { (0..5).map { i -> plus(today, -days * i) }.map { it to st.gains(it, days) }.takeWhile { (d) -> st.lifts.values.any { l -> l.keys.any { it <= d } } } }
+    val g = all.firstOrNull()?.second
+    val good = if (p.dark) Color(0xFF2FA862) else PlateColor.GREEN.ink.main
+    fun tone(v: Double) = if (v > .04) good else if (v < -.04) p.rust else p.muted
+    if (g == null || g.moves.isEmpty()) {
+        Text(tx("Henüz karşılaştırma yok"), style = Type.head)
+        Text(tx("Aynı hareketi iki ayrı günde yapınca kaç kilo fark attığın burada görünür."), Modifier.padding(top = 4.dp), style = Type.body, color = p.muted)
+    } else {
+        Text("${signed(g.kg)} kg", style = Type.hero)
+        Text(tx("Son {0} günde hareketlerinin toplam farkı.", days) + " " + tx("{0} hareketin {1} tanesinde güçlendin.", g.moves.size, g.moves.count { it.up }) + (g.percent?.let { " " + tx("Ortalama güç farkın {0}.", percent(it)) } ?: ""), Modifier.padding(top = 4.dp), style = Type.meta, color = p.muted)
+        val bars = all.filter { it.second.moves.isNotEmpty() }.reversed()
+        if (bars.size > 1) Bars(bars.map { shortDate(it.first) to it.second.kg })
+    }
+    Segments(modifier = Modifier.padding(top = 16.dp), options = listOf(7 to tx("1 hafta"), 30 to tx("1 ay")), selected = days, onSelect = onDays)
+    if (g == null || g.moves.isEmpty()) return
+    Section(tx("Kasların"))
+    for (m in g.muscles) {
+        ListRow(Library.muscles.getValue(m.muscle), m.sets?.let { s -> if (m.before == null) tx("{0} set", s) else if (days == 7) tx("{0} set, önceki hafta {1}", s, m.before) else tx("{0} set, önceki ay {1}", s, m.before) },
+            trail = m.percent?.let { v -> { Text(percent(v), style = Type.item, color = tone(v)) } })
+        Line()
+    }
+    g.body?.let { b ->
+        ListRow(tx("Vücut kilon"), if (days > 7) g.percent?.let { bodyNote(b, it) } else null, trail = { Text("${signed(b)} kg", style = Type.item) })
+        Line()
+    }
+    Text(tx("Kas kütlesi antrenmandan ölçülemez. Yüzde, o kası çalıştıran hareketlerdeki güç farkıdır. Gücün ve setlerin artıyorsa kasın da büyüyor olması muhtemeldir."), Modifier.padding(top = 16.dp), style = Type.meta, color = p.muted)
+    Section(tx("Hareketlerin"))
+    for (m in g.moves) {
+        val from = load(m.from.kg, m.from.reps, m.name); val to = load(m.to.kg, m.to.reps, m.name)
+        ListRow(moveName(m.name), if (from == to) to else "$from → $to", trail = {
+            Text(if (m.kg != 0.0) "${signed(m.kg)} kg" else if (m.reps != 0) "${signed(m.reps.toDouble())} ${tx(Library.unit(m.name))}" else tx("Değişmedi"), style = Type.item, color = if (m.up) good else if (m.down) p.rust else p.muted)
+        }) { onMove(m.name) }
+        Line()
+    }
+}
+/** İşaret ile yüzde satır sonunda ayrılmasın diye aralarında görünmez birleştirici var. */
+private fun percent(v: Double) = signed(v).let { s -> val n = s.trimStart('+', '−'); s.dropLast(n.length) + "\u2060" + tx("%{0}", n) }
+/** Vücut kilosu ile gücün birlikte ne söylediği. Tahmindir, kesin konuşmaz. */
+private fun bodyNote(kg: Double, power: Double): String? = when {
+    kg >= .3 && power >= .5 -> tx("Kilon da gücün de artmış. Aldığın kilonun bir kısmı muhtemelen kas.")
+    kg >= .3 -> tx("Kilon artmış ama gücün artmamış. Aldığın kilonun çoğu kas olmayabilir.")
+    kg <= -.3 && power >= -.5 -> tx("Kilo verirken gücünü korumuşsun. Kasını da koruyor olman muhtemel.")
+    kg <= -.3 -> tx("Kilon da gücün de azalmış. Kas da kaybediyor olabilirsin.")
+    power >= .5 -> tx("Kilon aynı kalmış, gücün artmış. Yavaş yavaş kas kazanıyor olabilirsin.")
+    else -> null
+}
+
+/** Dönem dönem kilo farkı. Sonuncusu şimdiki dönemdir. */
+@Composable
+private fun Bars(all: List<Pair<String, Double>>) {
+    val p = pal; val tm = rememberTextMeasurer(); val lab = Type.label.copy(color = p.muted); val now = Type.label.copy(color = p.ink)
+    Canvas(Modifier.fillMaxWidth().padding(top = 24.dp).height(160.dp).semantics { contentDescription = all.joinToString(", ") { (d, v) -> "$d ${signed(v)} kg" } }) {
+        val top = 20.dp.toPx(); val bottom = size.height - 24.dp.toPx(); val under = if (all.any { it.second < 0 }) 20.dp.toPx() else 0f
+        val hi = maxOf(0.0, all.maxOf { it.second }); val lo = minOf(0.0, all.minOf { it.second }); val k = (bottom - under - top) / (hi - lo).coerceAtLeast(1.0).toFloat()
+        val zero = top + hi.toFloat() * k; val each = size.width / all.size; val w = minOf(40.dp.toPx(), each * .7f)
+        all.forEachIndexed { i, (d, v) ->
+            val x = each * (i + .5f); val last = i == all.lastIndex; val h = v.toFloat() * k; val s = if (last) now else lab
+            val y = if (v < 0) zero else zero - h
+            drawRoundRect(if (last) p.ink else p.raised, Offset(x - w / 2, y), Size(w, abs(h).coerceAtLeast(2.dp.toPx())), CornerRadius(4.dp.toPx()))
+            val a = tm.measure(signed(v), s); drawText(a, topLeft = Offset(x - a.size.width / 2, if (v < 0) zero - h + 2.dp.toPx() else y - a.size.height - 2.dp.toPx()))
+            val b = tm.measure(d, s); drawText(b, topLeft = Offset(x - b.size.width / 2, size.height - b.size.height))
+        }
     }
 }
 

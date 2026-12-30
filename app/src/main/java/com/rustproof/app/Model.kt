@@ -24,7 +24,8 @@ fun newId(): String = UUID.randomUUID().toString().take(8)
 @Serializable data class Session(val log: Map<String, Map<Int, SetLog>> = emptyMap(), val short: Boolean = false, val startedAt: Long = 0)
 @Serializable data class Record(val name: String, val color: PlateColor, val status: Status, val sets: Int, val total: Int, val volume: Double, val prs: Int = 0, val minutes: Int = 0)
 @Serializable data class Best(val kg: Double, val reps: Int, val first: Double, val at: String)
-@Serializable data class Lift(val kg: Double, val reps: Int)
+/** sets: o gün hareketin kaç seti yapıldı. Eski kayıtlarda 0, yani bilinmiyor. */
+@Serializable data class Lift(val kg: Double, val reps: Int, val sets: Int = 0)
 @Serializable data class Supplements(val creatine: Boolean = false, val protein: Boolean = false)
 @Serializable data class Pause(val from: String, val to: String)
 @Serializable data class Rest(val end: Long, val length: Long)
@@ -66,6 +67,22 @@ class Bmi(kg: Double, val cm: Int) {
 data class Stats(val done: Int, val planned: Int, val perfectWeeks: Int) {
     val percent get() = if (planned == 0) 0 else (done * 100.0 / planned).roundToInt()
 }
+
+/** Bir hareketin önceki ve bu dönemdeki en iyi seti. Farklar güçlenme yönünde artıdır: destekli harekette yardımın azalması kazançtır. */
+class Gain(val name: String, val from: Lift, val to: Lift, val percent: Double?) {
+    val kg get() = if (Library.assisted(name)) from.kg - to.kg else to.kg - from.kg
+    val reps get() = to.reps - from.reps
+    val up get() = better(name, to.kg, to.reps, from.kg, from.reps)
+    val down get() = better(name, from.kg, from.reps, to.kg, to.reps)
+}
+/** Bir kasın bu ve önceki dönemdeki setleri, bilinmiyorsa boş. percent: o kasın hareketlerindeki ortalama güç farkı. */
+class MuscleGain(val muscle: String, val sets: Int?, val before: Int?, val percent: Double?)
+/** body: vücut kilosundaki fark. */
+class Gains(val moves: List<Gain>, val muscles: List<MuscleGain>, val body: Double?) {
+    val kg = moves.sumOf { it.kg }
+    val percent = moves.mapNotNull { it.percent }.mean()
+}
+private fun List<Double>.mean() = if (isEmpty()) null else average()
 
 /**
  * Uygulamanın bütün verisi. Değişmez: her işlem yeni bir kopya döndürür, geri alma da bu yüzden bedava.
@@ -165,7 +182,7 @@ data class AppState(
             else if (better(x.ex.name, x.kg, x.reps, b.kg, b.reps)) best = best + (x.ex.name to b.copy(kg = x.kg, reps = x.reps, at = day))
             val h = lifts[x.ex.name] ?: emptyMap()
             val t = h[day]
-            if (t == null || better(x.ex.name, x.kg, x.reps, t.kg, t.reps)) lifts = lifts + (x.ex.name to (h + (day to Lift(x.kg, x.reps))))
+            if (t == null || better(x.ex.name, x.kg, x.reps, t.kg, t.reps)) lifts = lifts + (x.ex.name to (h + (day to Lift(x.kg, x.reps, done.count { it.ex.name == x.ex.name }))))
         }
         val minutes = if (s.startedAt in 1..now) ((now - s.startedAt) / 60000).toInt().coerceIn(1, 300) else 0
         val status = if (s.short || done.size < all.size * .7) Status.SHORT else Status.DONE
@@ -269,6 +286,42 @@ data class AppState(
         return Stats(recent.count { it.status != Status.MISSED }, recent.size, weeks)
     }
 
+    /**
+     * Son [days] günün önceki [days] güne göre farkı. Önceki dönemde yapılmamış hareket en son yapıldığı günle, yeni hareket ilk günüyle karşılaştırılır.
+     * Yüzde tek tekrarda kaldırılabilecek kilonun tahmininden (Epley) gelir, böylece aynı kiloda artan tekrar da sayılır.
+     */
+    fun gains(today: String, days: Int): Gains {
+        val start = plus(today, 1 - days); val before = plus(start, -days); val me = weightNow(today) ?: 70.0
+        fun best(n: String, l: Collection<Lift>) = l.reduceOrNull { a, b -> if (better(n, b.kg, b.reps, a.kg, a.reps)) b else a }
+        val used = lifts.filterKeys { Library.find(it)?.k !in setOf("kardiyo", "esneme") }
+        val moves = used.mapNotNull { (n, all) ->
+            val now = all.filterKeys { it in start..today }; val to = best(n, now.values) ?: return@mapNotNull null
+            val old = all.filterKeys { it < start }
+            val from = best(n, old.filterKeys { it >= before }.values) ?: old.maxByOrNull { it.key }?.value ?: now.minBy { it.key }.value.takeIf { now.size > 1 } ?: return@mapNotNull null
+            // Ağırlıksız ve destekli hareketlerde kaldırılan, vücudun kendisidir.
+            val help = Library.assisted(n); val own = if (help || from.kg == 0.0 || to.kg == 0.0) me else 0.0
+            fun power(l: Lift) = (own + if (help) -l.kg else l.kg).coerceAtLeast(1.0) * (1 + l.reps / 30.0)
+            Gain(n, from, to, if (Library.unit(n) == "tekrar") (power(to) / power(from) - 1) * 100 else null)
+        }.sortedWith(compareByDescending<Gain> { it.percent ?: 0.0 }.thenBy { moveName(it.name) })
+        val ids = program.values.flatMap { it.exercises }.groupBy({ it.name }, { it.id })
+        fun sets(names: Set<String>, from: String, to: String): Int? {
+            var sum = 0
+            for (n in names) for ((d, l) in used.getValue(n)) if (d in from..to) {
+                val c = if (l.sets > 0) l.sets else ids[n].orEmpty().distinct().sumOf { id -> sessions[d]?.log?.get(id)?.values?.count { it.done } ?: 0 }
+                if (c == 0) return null
+                sum += c
+            }
+            return sum
+        }
+        val muscles = used.keys.groupBy { Library.find(it)?.k }.mapNotNull { (k, l) ->
+            if (k == null || l.none { n -> used.getValue(n).keys.any { it in start..today } }) return@mapNotNull null
+            MuscleGain(k, sets(l.toSet(), start, today), sets(l.toSet(), before, plus(start, -1)), moves.filter { it.name in l }.mapNotNull { it.percent }.mean())
+        }.filter { it.sets != null || it.percent != null }.sortedBy { Library.names.keys.indexOf(it.muscle) }
+        val w = weights.filterKeys { it <= today }; val now = w.filterKeys { it >= start }.maxByOrNull { it.key }?.value
+        val then = (w.filterKeys { it < start }.maxByOrNull { it.key } ?: w.minByOrNull { it.key }.takeIf { w.size > 1 })?.value
+        return Gains(moves, muscles, if (now == null || then == null) null else now - then)
+    }
+
     /** Gece yarısından sonra içilen protein, yeni günün değil biten antrenmanın proteinidir. */
     fun proteinDay(today: String, hour: Int): String {
         val y = plus(today, -1); val r = history[y]?.status
@@ -332,7 +385,7 @@ object Plans {
                 val kg = from + floor((e.kg - from) * ((o + 55) / 45.0).coerceAtMost(1.0) / 2.5) * 2.5
                 val c = if (short) 2 else e.sets
                 n += c; vol += c * e.reps * kg
-                lifts[e.name] = (lifts[e.name] ?: emptyMap()) + (k to Lift(kg, e.reps))
+                lifts[e.name] = (lifts[e.name] ?: emptyMap()) + (k to Lift(kg, e.reps, c))
                 val b = best[e.name]
                 if (b == null) best[e.name] = Best(kg, e.reps, kg, k) else if (kg > b.kg) { prs++; best[e.name] = b.copy(kg = kg, at = k) }
             }

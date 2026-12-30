@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -47,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -132,7 +134,8 @@ fun <T> Segments(options: List<Pair<T, String>>, selected: T?, modifier: Modifie
         val on = v == selected
         val c by animateColorAsState(if (on) pal.bg else pal.ink, tween(200), label = "yazi")
         Box(Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(8.dp)).selectableItem(on) { onSelect(v) }.padding(4.dp), Alignment.Center) {
-            Text(l, style = Type.item.copy(fontSize = Type.meta.fontSize), color = c, textAlign = TextAlign.Center)
+            // Büyük yazıda tek kelime ortasından bölünmesin, sığana kadar küçülsün.
+            Text(l, style = Type.item.copy(fontSize = Type.meta.fontSize), color = c, textAlign = TextAlign.Center, maxLines = if (' ' in l) 3 else 1, autoSize = TextAutoSize.StepBased(9.sp, Type.meta.fontSize, .5.sp))
         }
     }
     }

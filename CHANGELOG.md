@@ -4,7 +4,7 @@ Newest first, grouped by date.
 
 ## 2026-12-30
 
-### Unreleased
+### 1.3.2
 
 **Changed**
 

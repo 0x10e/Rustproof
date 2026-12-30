@@ -16,10 +16,12 @@ class LibraryTest : UiBase() {
             val h = Body.motion(i); assertTrue(m.a, h.ends.isNotEmpty() && h.kind in 0..3 && (h.kind != 1 || h.ms > 0) && h.yaw == Body.head(i).yaw && h.parts.all { it.type in 0..2 && (it.type != 1 || it.a in Body.shapes.indices) && it.stuff in 0..6 })
             for (t in 0L..12_000L step 37) assertTrue(m.a, phase(h.kind, h.ms, t) in 0f..1f)
             val c = cycle(h.kind, h.ms); for (t in listOf(0L, 400L, 1900L)) assertEquals(m.a, phase(h.kind, h.ms, t), phase(h.kind, h.ms, t + c), 1e-4f)
-            if (m.k !in setOf("tum", "kardiyo", "esneme")) assertTrue(m.a, h.main != 0)
+            if (m.k !in setOf("tum", "kardiyo", "esneme")) assertTrue(m.a, h.main[0] or h.main[1] != 0)
             for (q in listOf("a", "k", "ca", "ck")) App.ctx.assets.open("kucuk/$q$i.webp").close()
             if (m.c != null) App.ctx.assets.open("cizim/${m.c}.webp").close()
         }
+        fun main(name: String) = Body.motion(Library.indexOf(name)).main.map { it != 0 } // sol, sağ
+        assertEquals(listOf(true, true), main("Bench press")); assertEquals(listOf(true, false), main("Tek kol dambıl row")); assertEquals(listOf(false, true), main("Midye"))
         for (p in listOf(Plans.threeDay(), Plans.fourDay())) for (e in p.values.flatMap { it.exercises }) assertTrue(e.name, Library.indexOf(e.name) >= 0)
         assertEquals(Library.indexOf("Dambıl bench press"), Library.search("dambil BENCH", null, null).first { Library.all[it].a == "Dambıl bench press" })
         assertTrue(Library.search("zzz", null, null).isEmpty())

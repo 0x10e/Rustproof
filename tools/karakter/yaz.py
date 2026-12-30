@@ -49,7 +49,7 @@ def bir(x):
     if tek:n=1
     tip=2 if tek else 1 if a.dongu else 3 if x['kas']=='esneme' and x['birim']=='sn' else 0
     bit=lambda l:sum(1<<G.KASLAR.index(k) for k in l if k in G.KASLAR)
-    ana,yan=G.boya(x)
+    boya=[bit(l) for l in G.yanlar(*G.boya(x),veri.TARAF.get(x['en'],''))]
     alt=lambda b:(b&65535)-(65536 if b&32768 else 0);zem=any(f==5 for pc in PP[0] for f,_ in pc);pts=[]
     for J in JJ:
         for k,r in(('he2',11),('nos',4),('elL',5),('elR',5),('haL',7),('haR',7),('knL',6),('knR',6),('toL',4),('toR',4),('hlL',4),('hlR',4),('pel',11),('shL',7),('shR',7)):
@@ -66,7 +66,7 @@ def bir(x):
         if t[1] in(5,6):pts[yb:]=[np.clip(p,alt_,ust_) for p in pts[yb:]]
         else:g=np.array(pts[yb:]);alt_,ust_=np.minimum(alt_,g.min(0)-8),np.maximum(ust_,g.max(0)+8)
     pts=np.array(pts);d=poz.YON;uc=pts[np.unique([np.argmax(pts@v) for v in d])]
-    H=[n,tip,a.sure or 0,el['L'],el['R'],a.yaw*10,a.pitch*10,alt(bit(ana)),alt(bit(yan)),int(zem),len(uc),len(E),bit(ana)>>16,bit(yan)>>16]
+    H=[n,tip,a.sure or 0,el['L'],el['R'],a.yaw*10,a.pitch*10,alt(boya[0]),alt(boya[2]),int(zem),len(uc),len(E),boya[0]>>16,boya[2]>>16,alt(boya[1]),alt(boya[3]),boya[1]>>16,boya[3]>>16]
     o=[i16(H),i16(uc*50).ravel()]
     for k in range(len(G.KEM)):
         q=ayni(np.array([poz.quat(Q[i][k][0]) for i in range(n)]));t=np.array([Q[i][k][1] for i in range(n)]);o.append(fark(np.concatenate([q*32767,t*50],1).T))

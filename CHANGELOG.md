@@ -2,6 +2,25 @@
 
 Newest first, grouped by date.
 
+## 2026-12-30
+
+### Unreleased
+
+**Changed**
+
+- One-sided exercises colour only the side that works: the pressing arm, the standing leg, the opposite oblique in side bends and suitcase carries, the top leg in clamshells, the stretched leg in stretches. In lunges the rear thigh is shown as a helper.
+- Incline presses and flies show the whole chest as the working muscle. Only a thin upper strip was red before, and it was hidden behind the shoulder.
+- About 90 exercises open from a new angle, so the working muscle can be seen. Before, kettlebell deadlifts opened from the front and lateral raises from behind.
+
+**Fixed**
+
+- The first exercise opened after starting the app could show an empty space for a moment before the character appeared.
+- The camera angle written for internal rotation exercises was never used.
+
+**Added**
+
+- `tools/karakter/gorunur.py` lists exercises whose working muscle is hard to see from their own camera angle.
+
 ## 2026-12-29
 
 ### 1.3

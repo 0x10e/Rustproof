@@ -18,7 +18,7 @@ for e in ek:q=KON[0].copy();q[el]=e;KON.append(q)
 h=oku('hareket');sayi=np.frombuffer(h,'<i4',1)[0];BAS=np.frombuffer(h,'<i4',sayi+1,4);H=np.frombuffer(h,'<i2',-1,4+(sayi+1)*4)
 def kanal(p,k,n):return np.cumsum(H[p:p+k*n].reshape(k,n).astype(int),1).T.astype(float),p+k*n
 def hareket(i):
-    p=BAS[i];b=H[p:p+14].astype(int);p+=14+3*b[10];K=[];P=[]
+    p=BAS[i];b=H[p:p+18].astype(int);p+=18+3*b[10];K=[];P=[]
     for _ in range(nb):c,p=kanal(p,7,b[0]);K.append(c)
     for _ in range(b[11]):t,m,k,x,y=H[p:p+5].astype(int);c,p=kanal(p+5,(6,7,10)[t],k);P.append((t,m,x/50.,y/50.,x,c))
     assert p==BAS[i+1];return b,K,P
@@ -60,12 +60,12 @@ def deri(sol,sag,ad,bit):
     """ellerin biçimine göre gövde ağı ve çalışan kas malzemesi"""
     if (sol,sag) not in AGLAR:
         me=G0.data.copy();me.name=f'Govde {sol}{sag}';m=len(me.vertices);P=KON[sol][:m].copy();R=KON[sag][:m];s_=P[:,0]<0;P[s_]=R[s_];me.vertices.foreach_set('co',(np.stack([P[:,0],-P[:,2],P[:,1]],1)/100).astype('f4').ravel());me.update();AGLAR[sol,sag]=me
-    me=AGLAR[sol,sag];m=len(me.vertices);ana=[k for k in range(nk-1) if bit>>k&1];v=me.attributes.new('kas '+ad,'FLOAT','POINT');v.data.foreach_set('value',(np.clip(KU[:m,ana].max(1)*4+.5,0,1) if ana else np.zeros(m)).astype('f4'))
+    me=AGLAR[sol,sag];m=len(me.vertices);v=me.attributes.new('kas '+ad,'FLOAT','POINT');v.data.foreach_set('value',np.clip(np.max([np.minimum(KU[:m,k],99 if bit[0]==bit[1] else y*KON[0][:m,0]) for q,y in((0,1),(1,-1)) for k in range(nk-1) if bit[q]>>k&1]or[np.full(m,-9.)],0)*4+.5,0,1).astype('f4'))
     t=bpy.data.materials['Ten'].copy();t.name='Ten '+ad;d=t.node_tree;b=d.nodes['Principled BSDF'];y=b.inputs['Base Color'].links[0].from_socket;k=d.nodes.new('ShaderNodeAttribute');k.attribute_name='kas '+ad;x=d.nodes.new('ShaderNodeMix');x.data_type='RGBA';x.inputs[7].default_value=(.62,.02,.018,1);d.links.new(k.outputs['Fac'],x.inputs[0]);d.links.new(y,x.inputs[6]);d.links.new(x.outputs[2],b.inputs['Base Color']);return me,t
 def kur(ad):
     i=AD.index(ad);b,K,P=hareket(i);tur,sure=b[1],b[2];sc=bpy.data.scenes.new(ad);sc.render.fps=FPS;dev=sure if tur==1 else 6100 if tur==3 else 3150;son=1 if tur==2 else round(dev*FPS/1000);sc.frame_start,sc.frame_end=1,max(son,1)
     kare=np.arange(1,son+2 if son>1 else 2,dtype=float);T=[evre(tur,sure,min((f-1)/son,1)*dev-(1e-6 if tur==1 and f>son else 0)) for f in kare]
-    isk=I0.copy();isk.name='Iskelet '+ad;isk.animation_data_clear();sc.collection.objects.link(isk);me,ten=deri(b[3],b[4],ad,b[7]&65535|b[12]<<16)
+    isk=I0.copy();isk.name='Iskelet '+ad;isk.animation_data_clear();sc.collection.objects.link(isk);me,ten=deri(b[3],b[4],ad,(b[7]&65535|b[12]<<16,b[14]&65535|b[16]<<16))
     for o,m in((G0,me),(S0,S0.data)):
         y=o.copy();y.data=m;y.name=o.name+' '+ad;y.parent=isk;sc.collection.objects.link(y)
         for q in y.modifiers:q.object=isk

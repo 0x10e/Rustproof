@@ -115,14 +115,17 @@ def boya(x):
     a,k=x['anim'],x['kas'];genel=k in('esneme','kardiyo','tum');ana=list(x['yan']) if genel else [k];yan=[] if genel else list(x['yan']);ad=x['en'].lower()
     if x.get('boya'):
         q=x['boya'].split('/');return q[0].split('+'),(q[1].split('+') if len(q)>1 and q[1] else [])
+    if ad=='suitcase carry':return ['yankarin','onkol','trapez'],['duzkarin']   # yana eğilmeye karşı yan karın direnir
     if genel:
         if 'karin' in ana and any(t in ad for t in('side','twist','rotation')):ana=[('yankarin' if t=='karin' else t) for t in ana]
         return ana,yan
     c=lambda l,e,y:[z for t in l for z in(y if t==e else [t])]
     if k=='gogus':
-        if any(t in ad for t in('incline','low cable')) and 'push up' not in ad or ad in('decline push up',):ana=['ustgogus'];yan=['altgogus']+yan
+        if ad=='low cable fly':ana=['ustgogus'];yan=['altgogus']+yan   # eğimli presste göğsün iki parçası da asıl çalışır, üst şerit kol kalkınca omzun altında kalır
         elif any(t in ad for t in('decline','dip','incline push')) or ad=='cable crossover':ana=['altgogus'];yan=['ustgogus']+yan
         yan=c(yan,'omuz',['onomuz'])
+    if ad=='copenhagen plank':return ana,['duzkarin','yankarin','omuz']
+    if 'side plank' in ad:return ['yankarin'],['duzkarin','ortakalca','onomuz']   # yanda kalçayı havada orta kalça kası tutar
     if ad=='scapular push up':return ['disli'],['altgogus','ortasirt']   # dişli kas kürek kemiğini öne iter
     if ad in('cable hip flexion','standing knee raise'):return ['rektus'],['duzkarin']+[t for t in yan if t!='karin']
     if k=='omuz' and ad.endswith(('external rotation','internal rotation')):return (['kurek'],['arkaomuz']) if 'external' in ad else (['onomuz'],['gogus','kanat'])   # kürekaltı kası önden de arkadan da görünmez
@@ -146,6 +149,15 @@ def boya(x):
     if 'tibialis' in ad:ana=['kaval'];yan=[]
     if k!='karin':yan=c(yan,'karin',['duzkarin'])
     return ana,[t for t in yan if t not in ana]
+def yanlar(ana,yan,kural=''):
+    """boya listelerini sol ve sağ yana ayırır, kural veri.TARAF'tan -> (ana sol, ana sağ, yan sol, yan sağ)"""
+    o=[list(ana),list(ana),list(yan),list(yan)]
+    for r in kural.split():
+        q,_,l=r.lstrip('+').partition(':');s=q=='R';l=l.split(',') if l else [k for k in ana+yan if k not in('karin','duzkarin','bel')]
+        if r[0]=='+':o[2+s]+=l;continue
+        assert set(l)<=set(ana+yan),(kural,ana,yan)
+        for g in(0,2):o[g+(not s)]=[k for k in o[g+(not s)] if k not in l]
+    return o
 # ---------- dinlenme duruşu: kemik boyları body.py ile aynı ----------
 def don(a,t):
     """a birim ekseni etrafında t radyan"""

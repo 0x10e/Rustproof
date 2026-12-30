@@ -89,6 +89,7 @@ python tools/karakter/bak.py a.jpg "Squat" "0,.5,1,1:90" 4    # kare kare bak (a
 python tools/karakter/saglik.py "Squat"            # beden kendi içine ya da yere giriyor mu
 python tools/karakter/denetle.py 3 "Squat"         # ekipman bedenin içinden geçiyor mu
 python tools/karakter/arakare.py                   # kareler arasında eklem kopuyor mu
+python tools/karakter/gorunur.py                   # çalışan kas hareketin kendi bakışından görünüyor mu
 ```
 
 İnsanların kullandığı başka adları `tools/program/esanlam.txt` içine yaz, sonra `python tools/program/build.py`.

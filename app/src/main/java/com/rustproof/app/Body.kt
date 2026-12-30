@@ -35,7 +35,8 @@ object Body {
     }
     class Shape(val pos: ShortArray, val tri: ShortArray, val nor: ByteArray)
     class Part(val type: Int, val stuff: Int, val n: Int, val a: Int, val b: Int, val ch: ShortArray)
-    class Motion(val n: Int, val kind: Int, val ms: Int, val hands: IntArray, val yaw: Float, val pitch: Float, val main: Int, val side: Int, val floor: Boolean, val ends: List<FloatArray>, val bones: List<ShortArray>, val parts: List<Part>)
+    /** main ve side: ana ve yardımcı kasların bitleri, sol ve sağ yan ayrı. */
+    class Motion(val n: Int, val kind: Int, val ms: Int, val hands: IntArray, val yaw: Float, val pitch: Float, val main: IntArray, val side: IntArray, val floor: Boolean, val ends: List<FloatArray>, val bones: List<ShortArray>, val parts: List<Part>)
     /** Oynatma için yeten baş kısım. */
     class Head(val kind: Int, val ms: Int, val yaw: Float, val pitch: Float)
 
@@ -49,13 +50,13 @@ object Body {
     fun head(i: Int): Head { val p = start(i); return Head(at(p + 1), at(p + 2), at(p + 5) / 10f, at(p + 6) / 10f) }
 
     fun motion(i: Int): Motion {
-        var p = start(i); val h = IntArray(14) { at(p + it) }; p += 14; val n = h[0]
+        var p = start(i); val h = IntArray(18) { at(p + it) }; p += 18; val n = h[0]
         val ends = List(h[10]) { FloatArray(3) { at(p++) / 50f } }
         fun channels(k: Int, n: Int) = ShortArray(k * n).also { o -> for (c in 0 until k) { var v = 0; for (f in 0 until n) { v = (v + at(p++)).toShort().toInt(); o[f * k + c] = v.toShort() } } }
         val bones = List(BONES) { channels(7, n) }
         val parts = List(h[11]) { val t = at(p); val s = at(p + 1); val m = at(p + 2); val a = at(p + 3); val b = at(p + 4); p += 5; Part(t, s, m, a, b, channels(WIDTH[t], m)) }
         check(p == start(i + 1)) { "hareket $i bozuk" }
-        return Motion(n, h[1], h[2], intArrayOf(h[3], h[4]), h[5] / 10f, h[6] / 10f, (h[7] and 0xffff) or (h[12] shl 16), (h[8] and 0xffff) or (h[13] shl 16), h[9] != 0, ends, bones, parts)
+        return Motion(n, h[1], h[2], intArrayOf(h[3], h[4]), h[5] / 10f, h[6] / 10f, intArrayOf((h[7] and 0xffff) or (h[12] shl 16), (h[14] and 0xffff) or (h[16] shl 16)), intArrayOf((h[8] and 0xffff) or (h[13] shl 16), (h[15] and 0xffff) or (h[17] shl 16)), h[9] != 0, ends, bones, parts)
     }
     fun warm() { skin; shapes; raw }
 }
@@ -231,9 +232,13 @@ class BodyRenderer {
     private fun select(i: Int) {
         if (i == now) return
         m = Body.motion(i); val s = skin; val pos = pad(s.pos); val nor = pad(s.nor); val mus = ByteArray(s.n * 4)
+        val single = m.main[0] != m.main[1] || m.side[0] != m.side[1]
         for (j in 0 until s.n) {
             var a = -127; var b = -127; val o = j * s.k
-            for (k in 0 until s.k - 2) { val v = s.muscle[o + k].toInt(); if (m.main shr k and 1 == 1 && v > a) a = v; if (m.side shr k and 1 == 1 && v > b) b = v }
+            for (q in 0..(if (single) 1 else 0)) {
+                val edge = if (single) (if (q == 0) 1 else -1) * s.pos[j * 3] / 5 else 127 // gövdenin orta çizgisine uzaklık
+                for (k in 0 until s.k - 2) { val v = min(s.muscle[o + k].toInt(), edge); if (m.main[q] shr k and 1 == 1 && v > a) a = v; if (m.side[q] shr k and 1 == 1 && v > b) b = v }
+            }
             mus[j * 4] = a.toByte(); mus[j * 4 + 1] = b.toByte(); mus[j * 4 + 2] = s.muscle[o + s.k - 2]; mus[j * 4 + 3] = s.muscle[o + s.k - 1]
         }
         for (e in 0 until s.e) {
@@ -344,8 +349,8 @@ object Stage {
         check(EGL14.eglMakeCurrent(dpy, idle, idle, ctx)) { "egl seçimi" }
         paint = BodyRenderer()
     }
-    /** Gölgelendiricileri ekran açılmadan derler, ilk hareket beklemeden görünür. */
-    fun warm() { hand.post { if (!broken) try { open() } catch (e: Throwable) { fail(e) } } }
+    /** Gölgelendiricileri ekran açılmadan derler, ilk hareket beklemeden görünür. Sürücü asıl işi ilk çizime bırakır, onun için görünmeyen bir kare de çizilir. */
+    fun warm() { hand.post { if (!broken) try { open(); paint!!.draw(1, 1, Shot(0, 0f, false, 0f, 0f, false)) } catch (e: Throwable) { fail(e) } } }
     /** Bağlam kaybolursa (sürücü yeniden başlarsa) her şey baştan kurulur. */
     private fun drop() {
         EGL14.eglMakeCurrent(dpy, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)

@@ -2,7 +2,7 @@
    uc-veri.js: window.UCV = {govde, sekil, hareket} (deflate + base64). Hepsi küçük uçlu; eksenler X sola, Y yukarı, Z öne, santimetre.
    govde:   int32 [nokta, üçgen, kas, el noktası, kemik]; int16 konum×100; int16 gevşek el, düz el konumları; u16 el noktası no; u16 üçgen; u8 kemik×4; u8 ağırlık×4; int8 kas uzaklığı×20; int8 normal; int8 gevşek, düz el normali; u8 renk (sRGB) + ten rengine karışma oranı
    sekil:   int32 adet; her biri int32 [nokta, üçgen], int16 konum×50, u16 üçgen, int8 normal, 4'e tamamlanır
-   hareket: int32 adet, adet+1 başlangıç (int16 cinsinden); her biri int16 [kare, tür, süre, sol el, sağ el, yön×10, eğim×10, ana kas, yan kas, zemin, uç, parça, ana üst bitler, yan üst bitler], uç noktalar×50,
+   hareket: int32 adet, adet+1 başlangıç (int16 cinsinden); her biri int16 [kare, tür, süre, sol el, sağ el, yön×10, eğim×10, ana kas, yan kas, zemin, uç, parça, ana üst bitler, yan üst bitler (buraya kadar sol yan); sağ yanın ana, yan, ana üst, yan üst bitleri], uç noktalar×50,
             27 kemik × 7 kanal (dönüş×32767, konum×50; ilk değer + farklar), parçalar [tür, malzeme, kare, a, b] + kanallar:
             tür 0 çubuk: iki uç, a ve b yarıçap×50; 1 şekil: dönüş, konum, a şekil no; 2 kutu: dönüş, konum, yarı ölçü×50, a kenar yuvarlağı×50 */
 (()=>{
@@ -104,8 +104,8 @@ function govdeOku(b){
  return{n,t,k,e,P:al(Int16Array,n*3),Pg:al(Int16Array,e*3),Pd:al(Int16Array,e*3),el:al(Uint16Array,e),T:al(Uint16Array,t*3),B:al(Uint8Array,n*4),W:al(Uint8Array,n*4),K:al(Int8Array,n*k),N:al(Int8Array,n*3),Ng:al(Int8Array,e*3),Nd:al(Int8Array,e*3),C:al(Uint8Array,n*4)}}
 function sekilOku(b){const I=new DataView(b),n=I.getInt32(0,true),o=[];let p=4;for(let i=0;i<n;i++){const v=I.getInt32(p,true),t=I.getInt32(p+4,true);p+=8;const P=new Int16Array(b.slice(p,p+v*6));p+=v*6;const T=new Uint16Array(b.slice(p,p+t*6));p+=t*6;const N=new Int8Array(b.slice(p,p+v*3));p+=v*3;p+=(4-p%4)%4;o.push({P,T,N})}return o}
 function hareketOku(b,i){
- const I=new Int32Array(b,0,1)[0],of=new Int32Array(b,4,I+1),S=new Int16Array(b,4+(I+1)*4);let p=of[i];const H=[...S.subarray(p,p+14)];p+=14;
- const m={n:H[0],tur:H[1],sure:H[2],el:[H[3],H[4]],yon:H[5]/10,egim:H[6]/10,ana:H[7]&65535|H[12]<<16,yan:H[8]&65535|H[13]<<16,zemin:H[9],uc:[],parca:[]};
+ const I=new Int32Array(b,0,1)[0],of=new Int32Array(b,4,I+1),S=new Int16Array(b,4+(I+1)*4);let p=of[i];const H=[...S.subarray(p,p+18)];p+=18;
+ const m={n:H[0],tur:H[1],sure:H[2],el:[H[3],H[4]],yon:H[5]/10,egim:H[6]/10,ana:[H[7]&65535|H[12]<<16,H[14]&65535|H[16]<<16],yan:[H[8]&65535|H[13]<<16,H[15]&65535|H[17]<<16],zemin:H[9],uc:[],parca:[]};
  for(let j=0;j<H[10];j++,p+=3)m.uc.push([S[p]/50,S[p+1]/50,S[p+2]/50]);
  const kanal=(k,n)=>{const o=new Float32Array(k*n);for(let c=0;c<k;c++){let v=0;for(let f=0;f<n;f++){v=(v+S[p++])<<16>>16;o[f*k+c]=v}}return o};
  m.kemik=[];for(let j=0;j<KEMIK;j++)m.kemik.push(kanal(7,m.n));
@@ -143,8 +143,8 @@ class Sahne{
   const B=this.GB=1024;this.td=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.td);g.texStorage2D(g.TEXTURE_2D,1,g.DEPTH_COMPONENT24,B,B);for(const[a,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_COMPARE_MODE,g.COMPARE_REF_TO_TEXTURE],[g.TEXTURE_COMPARE_FUNC,g.LEQUAL]])g.texParameteri(g.TEXTURE_2D,a,v);
   this.fd=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,this.fd);g.framebufferTexture2D(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.TEXTURE_2D,this.td,0);g.drawBuffers([g.NONE]);g.bindFramebuffer(g.FRAMEBUFFER,null)}
  sec(i){ // hareket seç: el biçimleri ve kas boyaları tampona yazılır
-  if(this.no===i)return this.m;this.no=i;const m=this.m=hareketOku(V.H,i),G=V.G,g=this.g,P=G.P.slice(),N=new Int8Array(G.n*4),K=new Int8Array(G.n*4);
-  for(let j=0;j<G.n;j++){N[j*4]=G.N[j*3];N[j*4+1]=G.N[j*3+1];N[j*4+2]=G.N[j*3+2];let a=-127,b=-127;for(let k=0;k<G.k-2;k++){const s=G.K[j*G.k+k];if(m.ana>>k&1&&s>a)a=s;if(m.yan>>k&1&&s>b)b=s}K[j*4]=a;K[j*4+1]=b;K[j*4+2]=G.K[j*G.k+G.k-2];K[j*4+3]=G.K[j*G.k+G.k-1]}
+  if(this.no===i)return this.m;this.no=i;const m=this.m=hareketOku(V.H,i),G=V.G,g=this.g,P=G.P.slice(),N=new Int8Array(G.n*4),K=new Int8Array(G.n*4),tek=m.ana[0]!==m.ana[1]||m.yan[0]!==m.yan[1];
+  for(let j=0;j<G.n;j++){N[j*4]=G.N[j*3];N[j*4+1]=G.N[j*3+1];N[j*4+2]=G.N[j*3+2];let a=-127,b=-127;for(let q=0;q<=tek;q++){const x=tek?(q?-.2:.2)*P[j*3]:127;for(let k=0;k<G.k-2;k++){const s=Math.min(G.K[j*G.k+k],x);if(m.ana[q]>>k&1&&s>a)a=s;if(m.yan[q]>>k&1&&s>b)b=s}}K[j*4]=a;K[j*4+1]=b;K[j*4+2]=G.K[j*G.k+G.k-2];K[j*4+3]=G.K[j*G.k+G.k-1]}
   for(let e=0;e<G.e;e++){const j=G.el[e],s=m.el[P[j*3]>0?0:1];if(!s)continue;const Q=s===1?G.Pg:G.Pd,M=s===1?G.Ng:G.Nd;for(let k=0;k<3;k++){P[j*3+k]=Q[e*3+k];N[j*4+k]=M[e*3+k]}}
   for(const[b,v]of[[this.bP,P],[this.bN,N],[this.bK,K]]){g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferSubData(g.ARRAY_BUFFER,0,v)}return m}
  /* t 0..1 hareketin yeri; yon, egim derece; koyu tema mı; cizim: 2B görünüm, cizgi: çizgi kalınlığı (piksel) */

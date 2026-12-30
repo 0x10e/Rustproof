@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><canvas id="c" width="240" height="240"></canvas><pre id="o"></pre>
+<script src="../../web/uc-veri.js"></script><script src="../../web/uc.js"></script>
+<script>
+// gorunur.py için: her hareketin ana kasının, kendi bakışında ve 12 yönde kaç noktada göründüğü (2B çizimde ana kas düz kırmızı)
+UC.hazir().then(()=>{const q=new URLSearchParams(location.search),s=new UC.Sahne(document.getElementById('c'),{sakla:1}),g=s.g,B=new Uint8Array(240*240*4),O=[];
+ const say=(i,yon,egim)=>{let n=0;for(const t of[0,.5,1]){s.ciz(i,t,{yon,egim,cizim:true,cizgi:.01});g.readPixels(0,0,240,240,g.RGBA,g.UNSIGNED_BYTE,B);for(let p=0;p<B.length;p+=4)if(B[p]-B[p+1]>110&&B[p]>150)n++}return n};
+ for(let i=+q.get('b');i<+q.get('s');i++){const m=UC.bilgi(i),r=[say(i,m.yon,m.egim)];for(let k=0;k<12;k++)r.push(say(i,k*30-180,m.egim));O.push([i,m.yon,m.egim,...r].join(' '))}
+ document.getElementById('o').textContent='TAMAM\n'+O.join('\n')+'\nSON'}).catch(e=>document.getElementById('o').textContent='HATA '+e.stack)
+</script>
